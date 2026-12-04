@@ -1,17 +1,20 @@
-<script setup lang="ts">
-const v: any = "33";
-</script>
+<script setup lang="ts"></script>
 
 <template>
-  <div>
-    <p class="text">Footer {{ v }}</p>
-    <Icon class="icon" name="mdi:github" size="24" color="black" />
-  </div>
+	<footer class="app-footer">
+		<p class="app-footer__placeholder">Footer</p>
+	</footer>
 </template>
 
 <style scoped lang="scss">
-.text {
-  font-family: "Din Pro", sans-serif;
-  font-weight: 400;
+.app-footer {
+	flex-shrink: 0;
+	width: 100%;
+	margin-top: auto;
+}
+
+.app-footer__placeholder {
+	margin: 0;
+	font-family: var(--font-family-base);
 }
 </style>

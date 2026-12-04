@@ -55,3 +55,11 @@ Rules/skills для Cursor лежат в **[`.cursor/`](../../.cursor/)** у к�
 | [repo/architecture.md](../repo/architecture.md) | зафиксированная структура репо |
 
 Индекс документации: [../README.md](../README.md).
+
+## Открытые темы (2026-12-04)
+
+| Тема | Файл |
+|------|------|
+| Правила агента: документация | [entries/2026-12-04-agent-documentation-rules.md](./entries/2026-12-04-agent-documentation-rules.md) |
+| Design skills (Figma, anti-slop, Apple/Vercel) | [entries/2026-12-04-agent-design-skills.md](./entries/2026-12-04-agent-design-skills.md) |
+| Sprite, svgo, `@nuxt/image` | [entries/2026-12-04-agent-sprites-nuxt-image.md](./entries/2026-12-04-agent-sprites-nuxt-image.md) |

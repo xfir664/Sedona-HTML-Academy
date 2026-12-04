@@ -1,69 +1,127 @@
 // ============================================================================
-// ТИПОГРАФИКА — глобальные классы для заголовков, текста и подзаголовков.
+// ТИПОГРАФИКА
 //
-// Использование:
-//   <h1 class="title title--base">Заголовок</h1>
-//   <p class="text text--primary">Текст</p>
-//   <h2 class="subtitle subtitle--secondary">Подзаголовок</h2>
-//
-// Добавление нового варианта:
-//   Добавьте ключ в нужный map, класс сгенерируется через @each.
+// 1) Классы .sedona-* — 1:1 со стилями Figma (PT Sans, фиксированные px).
+// 2) .title--*, .text--*, .subtitle--* — адаптивные варианты шаблона.
 // ============================================================================
 
 @use "sass:map";
 @use "./var.scss" as *;
 @use "./mixins" as *;
 
+// --- Figma / Sedona (desktop-first) ----------------------------------------
+
+@mixin sedona-type($size, $lh, $weight: var(--fw-regular), $color: var(--c-text)) {
+	margin: 0;
+	color: $color;
+	font-family: var(--font-family-base);
+	font-size: $size;
+	font-weight: $weight;
+	line-height: $lh;
+}
+
+.sedona-h1 {
+	@include sedona-type(var(--fs-heading-1), var(--lh-heading-1), var(--fw-bold));
+}
+
+.sedona-h2 {
+	@include sedona-type(var(--fs-heading-2), var(--lh-heading-2), var(--fw-bold));
+}
+
+.sedona-h3 {
+	@include sedona-type(var(--fs-heading-3), var(--lh-heading-3), var(--fw-bold));
+}
+
+.sedona-h4 {
+	@include sedona-type(var(--fs-heading-4), var(--lh-heading-4), var(--fw-bold));
+}
+
+.sedona-text-phone {
+	@include sedona-type(var(--fs-text-phone), var(--lh-text-phone), var(--fw-regular));
+}
+
+.sedona-text-basic {
+	@include sedona-type(var(--fs-text-basic), var(--lh-text-basic), var(--fw-regular));
+}
+
+.sedona-text-blocks {
+	@include sedona-type(var(--fs-text-blocks), var(--lh-text-blocks), var(--fw-regular));
+}
+
+.sedona-text-input {
+	@include sedona-type(var(--fs-text-input), var(--lh-text-input), var(--fw-regular));
+}
+
+.sedona-text-small {
+	@include sedona-type(var(--fs-text-small), var(--lh-text-small), var(--fw-regular));
+}
+
+.sedona-text-second {
+	@include sedona-type(var(--fs-text-basic), var(--lh-text-basic), var(--fw-regular), var(--c-text-second));
+}
+
+.sedona-btn-text-sm {
+	@include sedona-type(var(--fs-btn-small), var(--lh-btn-small), var(--fw-bold));
+	text-transform: uppercase;
+}
+
+.sedona-btn-text-lg {
+	@include sedona-type(var(--fs-btn-big), var(--lh-btn-big), var(--fw-bold));
+	text-transform: uppercase;
+}
+
+// --- Шаблонные адаптивные варианты (ориентир — Figma на desktop) -----------
+
 $title-variants: (
 	base: (
 		mob: 24px,
 		tab: 28px,
-		desk: 33px,
-		lh: 1.3,
+		desk: 30px,
+		lh: 1.2,
 		color: var(--c-text),
 		weight: 700,
 	),
 	primary: (
 		mob: 20px,
 		tab: 24px,
-		desk: 28px,
-		lh: 1.3,
+		desk: 24px,
+		lh: 1.17,
 		color: var(--c-primary),
 		weight: 700,
 	),
 	secondary: (
 		mob: 18px,
 		tab: 20px,
-		desk: 24px,
-		lh: 1.3,
-		color: var(--c-base-text),
-		weight: 600,
+		desk: 20px,
+		lh: 1.2,
+		color: var(--c-text-second),
+		weight: 700,
 	),
 );
 $subtitle-variants: (
 	base: (
 		mob: 18px,
 		tab: 20px,
-		desk: 23px,
-		lh: 1.4,
+		desk: 24px,
+		lh: 1.17,
 		color: var(--c-text),
-		weight: 600,
+		weight: 700,
 	),
 	primary: (
 		mob: 16px,
 		tab: 18px,
 		desk: 20px,
-		lh: 1.4,
+		lh: 1.2,
 		color: var(--c-primary),
-		weight: 600,
+		weight: 700,
 	),
 	secondary: (
 		mob: 16px,
 		tab: 18px,
-		desk: 20px,
-		lh: 1.4,
-		color: var(--c-base-text),
-		weight: 500,
+		desk: 18px,
+		lh: 1.17,
+		color: var(--c-text-second),
+		weight: 400,
 	),
 );
 $text-variants: (
@@ -71,7 +129,7 @@ $text-variants: (
 		mob: 14px,
 		tab: 16px,
 		desk: 16px,
-		lh: 1.6,
+		lh: 1.31,
 		color: var(--c-text),
 		weight: 400,
 	),
@@ -79,21 +137,23 @@ $text-variants: (
 		mob: 14px,
 		tab: 16px,
 		desk: 16px,
-		lh: 1.6,
+		lh: 1.31,
 		color: var(--c-primary),
 		weight: 400,
 	),
 	secondary: (
 		mob: 13px,
 		tab: 14px,
-		desk: 14px,
-		lh: 1.6,
-		color: var(--c-base-text),
+		desk: 18px,
+		lh: 1.17,
+		color: var(--c-text-second),
 		weight: 400,
 	),
 );
 
 .title {
+	font-family: var(--font-family-base);
+
 	@each $name, $config in $title-variants {
 		&--#{$name} {
 			@include typography-variant($config);
@@ -102,6 +162,8 @@ $text-variants: (
 }
 
 .text {
+	font-family: var(--font-family-base);
+
 	@each $name, $config in $text-variants {
 		&--#{$name} {
 			@include typography-variant($config);
@@ -110,6 +172,8 @@ $text-variants: (
 }
 
 .subtitle {
+	font-family: var(--font-family-base);
+
 	@each $name, $config in $subtitle-variants {
 		&--#{$name} {
 			@include typography-variant($config);

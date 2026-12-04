@@ -1,8 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <NuxtRouteAnnouncer />
-  <NuxtWelcome />
+	<div>
+		<h1>Главная страница</h1>
+	</div>
 </template>
 
 <style scoped lang="scss"></style>

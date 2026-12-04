@@ -25,19 +25,13 @@ body {
 	height: 100%;
 	margin: 0;
 	background-color: var(--c-page-bg);
-	font-size: var(--fs-base);
-	line-height: var(--lh-normal);
 	color: var(--c-text);
+	font-family: var(--font-family-base);
+	font-size: var(--fs-text-small);
+	font-weight: var(--fw-regular);
+	line-height: var(--lh-text-small);
 
 	& > #__nuxt {
 		height: 100%;
-	}
-
-	@media (min-width: var.$breakpoint-tablet) {
-		font-size: var(--fs-md);
-	}
-
-	@media (min-width: var.$breakpoint-desktop) {
-		font-size: var(--fs-lg);
 	}
 }

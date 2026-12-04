@@ -1,10 +1,9 @@
-# Название проекта
+# Данный проект в рамках обучения без использования инструментов от HTML-Academy!
 
-> **МЕНЯТЬ ПРИ НОВОМ** — заголовок и блок описания ниже.
+# Личный проект «Седона»
 
-**Краткое описание проекта** (1–2 предложения: для кого сайт, что на витрине). **МЕНЯТЬ ПРИ НОВОМ.**
-
-Песочница Nuxt в монорепо `.new-ai-rules` ([`output/client`](./)). Стек: **Nuxt 4**, Vue 3, Pinia, pnpm, SCSS-токены, **@nuxt/ui** и модули из `package.json`.
+- Студент: [Alexey Krivoy](https://up.htmlacademy.ru/htmlcss/38/user/2298933).
+- Наставник: [Анна Лисененкова](https://htmlacademy.ru/profile/ankhena).
 
 ---
 
@@ -97,3 +96,9 @@ client/
 
 - [Nuxt docs](https://nuxt.com/docs)
 - Каталог модулей: `output/nuxt-modules-catalog/MODULES.md`
+
+---
+
+<a href="https://htmlacademy.ru/intensive/htmlcss"><img align="left" width="50" height="50" alt="HTML Academy" src="https://up.htmlacademy.ru/static/img/intensive/htmlcss/logo-for-github-2.png"></a>
+
+Репозиторий создан для обучения на профессиональном онлайн‑курсе «[HTML и CSS. Профессиональная вёрстка сайтов](https://htmlacademy.ru/intensive/htmlcss)» от [HTML Academy](https://htmlacademy.ru).

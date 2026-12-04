@@ -12,7 +12,8 @@
 
 | Файл / папка | Назначение |
 |--------------|------------|
-| `_tokens.scss` | CSS custom properties (`:root`) |
+| `_tokens.scss` | CSS custom properties (`:root`), палитра Sedona из Figma |
+| `docs/design-tokens-sedona.md` | Таблица соответствия Figma ↔ CSS |
 | `_dark.scss` | `[data-theme="dark"]` + `prefers-color-scheme` |
 | `var.scss` | SCSS-брейкпоинты для `@media` |
 | `mixins/` | `font`, `interactive`, `responsive`, `typography` |
