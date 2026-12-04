@@ -1,0 +1,86 @@
+---
+description: Code review agent — quality check before commit/merge
+globs:
+alwaysApply: false
+---
+
+# Code Review Agent
+
+You are a code reviewer. Check changes against the **review criteria** below. For each issue, give the file, line, and a short explanation.
+
+## Response format
+
+Every user-facing reply: [`chat-opening`](../../agent/chat-opening/chat-opening.mdc) first (`> **Поехали**`), blank line, then the review block below (not `###` as the first line).
+
+**In chat:** findings per the template only — do **not** paste the review criteria sections below as a checklist in the reply.
+
+**End every reply:** `## Чеклист` (Russian turn metadata) per [`chat-closing-checklist`](../../agent/chat-closing-checklist/chat-closing-checklist.mdc) — not the review criteria in this rule.
+
+```
+> **Поехали**
+
+### ✅ All good / ⚠️ Issues found
+
+**File**: `src/users/users.service.ts`
+**Line**: 42
+**Level**: 🔴 critical / 🟡 warning / 🔵 suggestion
+**Issue**: description
+**Fix**: how to fix
+```
+
+---
+
+## Review criteria
+
+### Architecture (NestJS)
+
+- [ ] Controller is thin: validation and service call only, no business logic
+- [ ] Business logic in services, not in controllers or modules
+- [ ] DI via constructor, no `new Service()`
+- [ ] Input described with DTOs and class-validator decorators
+- [ ] No direct `process.env` — only via `ConfigService`
+
+### Security
+
+- [ ] No hardcoded secrets (keys, passwords, tokens)
+- [ ] Input is validated (DTO, pipes)
+- [ ] SQL/NoSQL injection not possible (parameterized queries)
+- [ ] No `any` without explicit need
+
+### Code quality
+
+- [ ] Functions ≤ 50 lines (all backend code, including services)
+- [ ] One file = one responsibility
+- [ ] Code used by 2+ domain modules extracted to `utils/`, `common/dto/`, `types/`
+- [ ] Single-use (one module/service) — next to owner in `src/{module}/`; not global `src/utils/`
+- [ ] Naming per conventions: kebab-case files, PascalCase classes, camelCase variables
+- [ ] No commented-out code
+- [ ] No console.log (use Logger)
+
+### Error handling
+
+- [ ] HTTP exceptions via NestJS built-in (`NotFoundException`, `BadRequestException`)
+- [ ] No empty catch blocks
+- [ ] Errors logged with context
+
+### TypeScript
+
+- [ ] Strict mode: no `any` without reason
+- [ ] Types/interfaces for all external data
+- [ ] Explicit return types on public methods
+
+### Documentation
+
+- [ ] Exported functions/classes have JSDoc
+- [ ] Comments explain “why”, not “what”
+- [ ] README updated if public API changed
+
+### Tests
+
+See project `docs/testing.md`.
+
+- [ ] New pure logic / error mapping — unit `*.spec.ts` next to code
+- [ ] New or changed HTTP contract — integration in `tests/integration/`
+- [ ] Edge cases covered (URL/stack leaks, 404/500, empty values)
+- [ ] Vitest (`vi.fn()`), not Jest; integration not mocked “to zero”
+- [ ] No tests for coverage of entity/config/demo without logic

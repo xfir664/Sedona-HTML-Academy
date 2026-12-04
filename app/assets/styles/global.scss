@@ -1,0 +1,43 @@
+// ============================================================================
+// GLOBAL — reset и базовые стили body.
+// Цвета берутся из CSS Custom Properties (определены в _tokens.scss).
+// Брейкпоинты — из SCSS-переменных (var.scss), т.к. @media не поддерживает var().
+// ============================================================================
+
+@use "./var.scss" as var;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	height: 100%;
+}
+
+img {
+	max-width: 100%;
+	object-fit: contain;
+}
+
+body {
+	height: 100%;
+	margin: 0;
+	background-color: var(--c-page-bg);
+	font-size: var(--fs-base);
+	line-height: var(--lh-normal);
+	color: var(--c-text);
+
+	& > #__nuxt {
+		height: 100%;
+	}
+
+	@media (min-width: var.$breakpoint-tablet) {
+		font-size: var(--fs-md);
+	}
+
+	@media (min-width: var.$breakpoint-desktop) {
+		font-size: var(--fs-lg);
+	}
+}

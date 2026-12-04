@@ -1,0 +1,67 @@
+---
+description: Testing policy — pyramid, Vitest, public errors, commands
+alwaysApply: true
+---
+
+# Testing (shared)
+
+Stack details — in `testing.mdc` (Nuxt / Next). Full project guide: `docs/testing.md`.
+
+## Pyramid
+
+More **unit**, less **e2e**. E2E — critical user flows, not every click.
+
+| Layer | Tool | Where |
+| ---- | ---------- | --- |
+| Unit | Vitest | `*.spec.ts` next to util / hook / composable |
+| Integration | Vitest | `tests/integration/` — BFF chain / pure + fixture |
+| E2E | Playwright | `tests/e2e/` (when wired) |
+
+### unit / integration / e2e boundary (ideas from upstream `vitest-testing` + antfu `vitest`, adapted)
+
+- **Unit** — one module, no real HTTP/browser: pure BFF map, utils, schema; `environment: 'node'` by default; `*.spec.ts` next to code. Pinia/composable — only with non-trivial branching; mount — opt-in ([`vitest/SKILL.md`](../../../../downloads/github/skills/skills/vitest/SKILL.md), not mass RTL/VTL).
+- **Integration (Vitest)** — several modules + fixture/mock **driver** in `tests/integration/`; assert on pure output or buffer seam, **do not** import `server/api/*` / `app/api/*` just for error message text. Config/coverage/fixtures — vendor [`vitest-testing/SKILL.md`](../../../../downloads/github/claude-skills/plugins/vitest-testing/skills/vitest-testing/SKILL.md); template commands — `pnpm test`, not bun from upstream.
+- **E2e** — real browser, same-origin `/api/*` (BFF), critical flows; tier details — stack `testing.mdc` + [`playwright-testing-notes.md`](references/playwright-testing-notes.md).
+
+Test seams (mock drivers, no handler imports): [`testing-seams.md`](references/testing-seams.md).
+
+Browser smoke after UI (not a Playwright CI replacement): [`browser-qa/SKILL.md`](../../../skills/frontend/browser-qa/SKILL.md). Unit/integration discovery — agent `test-policy`; do not duplicate awesome `writing-tests` in full.
+
+## Must test
+
+- Pure helpers with branching and data mapping.
+- Contract “upstream → public JSON for UI” (unit on pure function); see [`bff-core.mdc`](../bff-core/bff-core.mdc).
+- `publicClientError` / `getPublicClientErrorMessage` when logic changes.
+- Critical scenarios (login, auth) — e2e smoke + happy path.
+
+## Optional
+
+- SCSS, layout, UI kit without new logic.
+- Demo pages without runtime logic.
+- Mount **every** component (Vue Test Utils / RTL).
+- Snapshot of entire DOM.
+
+## How to write (Vitest)
+
+Ideas from awesome `vitest-unit-testing-cursorrules`. When to write tests — agent [`test-policy`](../../../skills/agent/test-policy/SKILL.md); here — style only.
+
+- Test **behavior** and public messages, not implementation details.
+- UI errors — via `getPublicClientErrorMessage`, not raw fetch/`$fetch` message.
+- **Priority:** business logic, pure BFF map, utils with branching — not mount every component.
+- **`vi.mock` / `vi.hoisted`** — before importing the module under test; mock external APIs and heavy deps explicitly.
+- `describe` / `it`: clear names; Arrange → Act → Assert; **one scenario per `it()`**.
+- **~3–5** `it()` per file for a new feature (extend for real branches, not snapshot zoo).
+- Edge cases: empty values, wrong type, boundaries — where logic is non-trivial.
+- `vi.fn()`, `vi.spyOn()` — as needed.
+
+## Playwright (brief)
+
+API + UI tier, selectors, anti-patterns: [`playwright-testing-notes.md`](references/playwright-testing-notes.md). Stack: `testing.mdc` + e2e reference.
+
+## Commands
+
+```bash
+pnpm test
+```
+
+CI: `pnpm test`; e2e — separate or manual job if Playwright is not in CI yet.

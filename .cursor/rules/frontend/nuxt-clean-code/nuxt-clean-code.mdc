@@ -1,0 +1,31 @@
+---
+description: Clean code Nuxt — app/ paths, Vue, component colocation
+alwaysApply: true
+---
+
+# Clean code (Nuxt)
+
+Shared rules: `rules/frontend/clean-code-core/clean-code-core.mdc` (on deploy — in `.cursor/rules/`).
+
+## Extracting reusable code
+
+| What | Where | Condition |
+|-----|-----|---------|
+| Pure function (no Vue reactivity) | `app/utils/` | **2+** files |
+| Composable (ref, computed, watch) | `app/composables/` | **2+** files |
+| TypeScript type | `app/types/` | **2+** files |
+| TypeScript interface | `app/interface/` | **2+** files |
+
+File name in `utils/` = function name: `formatDate.ts` → `export function formatDate()`.
+
+## Colocation (Nuxt)
+
+- UI: `app/components/UI/MyName/`.
+- Feature component with local files (`fields.ts`, `scripts/useX.ts`, `_config.scss`): folder `…/ProductCard/ProductCard.vue` + neighbors.
+- While everything is one SFC — **do not** create a folder for its own sake.
+- One `.vue` = one component.
+
+## Naming
+
+- Components: PascalCase (`MyBtn.vue`, `AppHeader.vue`).
+- Variables: camelCase; util files: kebab-case or by function name.

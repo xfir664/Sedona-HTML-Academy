@@ -1,0 +1,54 @@
+---
+description: Code review Nuxt/Vue — architecture, styles, reactivity, UI states
+alwaysApply: false
+---
+
+# Code Review (Nuxt)
+
+Shared review criteria and response format: `rules/frontend/code-review-shared/code-review-shared.mdc`. Stack-specific criteria — in this file.
+
+Example path in response: `app/components/UI/MyBtn/MyBtn.vue`.
+
+## Architecture (Nuxt/Vue)
+
+- [ ] `<script setup lang="ts">` — Composition API, no Options API
+- [ ] Component does one thing (Single Responsibility)
+- [ ] Props: `defineProps<T>()`, emits: `defineEmits<T>()`
+- [ ] Business logic in composables, not components
+- [ ] Pinia — Setup Stores (`defineStore(id, () => …)`), not Options API
+- [ ] No direct fetch/axios — `useApi` / `useApiFetch`
+
+## Styles
+
+- [ ] `<style scoped lang="scss">`
+- [ ] Tokens `var(--token)`, no hardcode
+- [ ] Variants via `_config.scss` + `@each`
+- [ ] No `!important` without extreme need
+- [ ] Responsive: `@include responsive()` or media via variables
+
+## Reactivity (Vue)
+
+- [ ] No prop mutation
+- [ ] `ref` / `computed` / `watch` correct; `watchEffect` only for side effects
+- [ ] Subscriptions cleaned in `onUnmounted`
+
+## TypeScript (Nuxt)
+
+- [ ] Types in `types/`, interfaces in `interface/`
+
+## UI states
+
+- [ ] Loading (AppLoading), error (AppError), empty (AppEmpty)
+- [ ] Buttons disabled while loading; forms validated before submit
+
+## Tests (Nuxt)
+
+See `docs/testing.md`, `testing.mdc`, `testing-core.mdc`.
+
+- [ ] BFF/upstream mapping — unit on pure function, do not import `.get.ts`
+- [ ] Form e2e — `toPass()` until hydration
+- [ ] README updated when component public API changes
+
+## Security (Vue)
+
+- [ ] `v-html` only with trusted data

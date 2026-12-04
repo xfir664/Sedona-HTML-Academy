@@ -1,0 +1,170 @@
+---
+description: Next.js — public contacts, site defaults, and storefront metadata (Metadata / openGraph)
+globs: "**/*.{tsx,ts,jsx,js}"
+alwaysApply: false
+---
+
+# Next.js: contacts, site config, and SEO defaults
+
+Do not hardcode phones, addresses, hours, email, map links, and other **repeated public data** in layout, footer, and pages. Same for **site name**, **origin URL**, and default description / OG — one module, not strings on every `page.tsx`.
+
+## Where to store
+
+- **Public values** (visible in the browser): `NEXT_PUBLIC_` prefix in `.env`, or a code object built from `process.env.NEXT_PUBLIC_*` in one module, e.g. `config/site-public.ts` or `lib/site.ts`.
+- **Single structure**: one `site` object (or `getSitePublic()`) with fields such as:
+  - `name`, `description` (default snippet),
+  - `url` — canonical prod/staging origin (`NEXT_PUBLIC_SITE_URL`), **required** for absolute `openGraph.url` / `images`,
+  - `phones[]`, `addresses[]` (each with `lines[]`), `schedules[]`, `emails[]`,
+  - `openGraph.defaultImage` — path from origin, e.g. `/og/default.png`.
+- On the server in RSC / `generateMetadata` read the same module; client components — only `NEXT_PUBLIC_*` or props from the server.
+- Do **not** use MobX / Pinia for static contacts and site defaults; store only for request data (account, cart).
+
+Never put secrets or **upstream Nest URL** in `NEXT_PUBLIC_*`.
+
+## Contact pattern in UI
+
+1. Define types (`Phone`: `tel`/`href` + `label`, `Address`: `lines`, etc.).
+2. Assemble defaults + env reads in one config file.
+3. In UI — `map` over arrays, `tel:` and `mailto:` links from data.
+
+## Metadata API
+
+Root `src/app/layout.tsx` sets site-wide defaults (analog of Nuxt `titleTemplate`):
+
+```tsx
+import type { Metadata } from "next";
+import { getSitePublic } from "@/config/site-public";
+
+const site = getSitePublic();
+
+export const metadata: Metadata = {
+	metadataBase: new URL(site.url),
+	title: { default: site.name, template: `%s — ${site.name}` },
+	description: site.description,
+	openGraph: {
+		type: "website",
+		locale: "ru_RU",
+		siteName: site.name,
+		images: [{ url: site.openGraph.defaultImage }],
+	},
+};
+```
+
+Pages override only what differs — `export const metadata` or `generateMetadata`.
+
+### Open Graph
+
+- Without packages like `nuxt-og-image`: static PNG/SVG in `public/og/`.
+- **`og:image` for messengers — absolute URL**. `metadataBase` + relative path in `images[].url` — preferred in App Router; otherwise `new URL(path, site.url).href`.
+- `openGraph.title` / `description` need not duplicate `title` and `description` on the same page if those suffice; set explicitly for marketing.
+
+### Dynamic pages
+
+In `generateMetadata` use `site.name` / `metadataBase` from **`getSitePublic()`**, do not hardcode the domain:
+
+```tsx
+import type { Metadata } from "next";
+import { getSitePublic } from "@/config/site-public";
+import { getProductById } from "@/lib/server/products";
+
+export async function generateMetadata({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+	const { id } = await params;
+	const site = getSitePublic();
+	const product = await getProductById(id);
+
+	if (!product) {
+		return { title: "Product not found" };
+	}
+
+	return {
+		title: product.name,
+		description: product.description,
+		openGraph: {
+			title: product.name,
+			description: product.description,
+			url: `/products/${id}`,
+			images: product.imageUrl
+				? [{ url: product.imageUrl }]
+				: [{ url: site.openGraph.defaultImage }],
+		},
+	};
+}
+```
+
+## Data loading for meta and RSC
+
+`generateMetadata` and `page` run on the server. For SEO meta and page body use **one server-only layer** (`lib/server/*`, React `cache()`) to avoid duplicate fetch.
+
+| Approach | When |
+|--------|--------|
+| `process.env.API_URL` (no `NEXT_PUBLIC_`) in server-only module | Direct Nest call from RSC / Route Handler |
+| Absolute same-origin `fetch` to `/api/...` | BFF in `app/api`; origin from `getSitePublic().url` or `headers()` |
+
+```typescript
+// lib/server/products.ts — import only from RSC / generateMetadata / route.ts
+const upstream = process.env.API_URL;
+
+export async function getProductById(id: string) {
+	const res = await fetch(`${upstream}/products/${id}`, {
+		next: { revalidate: 60 },
+	});
+	if (!res.ok) return null;
+	return res.json();
+}
+```
+
+**Forbidden:** in `generateMetadata` and server data loaders do not use `NEXT_PUBLIC_*` as **upstream** URL (Nest, external API). `NEXT_PUBLIC_SITE_URL` — only the public origin of **your** Next app (canonical, OG, building URLs to your `/api`).
+
+## Canonical and duplicate URLs
+
+By default one App Router route is enough. Legacy paths — **redirect** in `next.config` / middleware, not a second page with manual canonical.
+
+When needed:
+
+```tsx
+export const metadata: Metadata = {
+	alternates: { canonical: "/new-path" },
+};
+```
+
+With `metadataBase`, relative `canonical` resolves to absolute.
+
+## Sitemap / robots
+
+No autogen like `@nuxtjs/seo` in canon. When needed:
+
+- `public/robots.txt` / `public/sitemap.xml`, or
+- `src/app/sitemap.ts` / `src/app/robots.ts` (Metadata Route) with an **explicit** list of public URLs.
+
+Exclude `/login`, account area, post-submit “thank you” — no SEO value.
+
+## Prod verification
+
+Meta must appear in **raw HTML**, not only post-hydration DOM:
+
+```bash
+curl -s https://your-host/products/1 | grep -E '<title>|<meta'
+```
+
+RSC/SSR emit meta in the first response; client-only meta without server fetch — poor for SEO.
+
+## Anti-patterns
+
+- Contacts or `site.name` as strings in footer **and** meta on every page — one `getSitePublic()`.
+- `generateMetadata` with `useEffect` / client fetch — meta is server-only.
+- SEO-critical title/description only in Client Component without server data load.
+- Relative external `og:image` without `metadataBase` — breaks Slack/Telegram previews.
+
+## Related
+
+- **[app-router.md](../../../skills/frontend/next-rules/references/app-router.md)** — list/detail, `generateMetadata`, Next 15 `params` Promise
+- **[runtime-env.md](../bff-core/references/runtime-env.md)** — public vs private env, BFF
+- **[seo-audit-checklist.md](../../../skills/frontend/ui-ux-design/references/seo-audit-checklist.md)** — cross-stack technical SEO
+
+## Dropped (agentic `nuxt-pages` / Nuxt)
+
+`useSeoMeta`, `useHead` in client setup, `@nuxtjs/seo`, `defineOgImage`, `useSchemaOrg`, `__sitemap__/urls` package hooks — **do not** port. Sitemap/robots and manual OG ideas — above; add JSON-LD selectively for rich results, no mandatory skill.

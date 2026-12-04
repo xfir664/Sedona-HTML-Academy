@@ -1,0 +1,18 @@
+{
+  "agent": "cursor",
+  "targetDir": ".cursor",
+  "generatedAt": "2026-11-18T21:05:38.078Z",
+  "canonRoot": "E:\\domain\\templates\\.new-ai-rules",
+  "copied": [
+    {
+      "kind": "rules",
+      "from": "rules/",
+      "to": ".cursor/rules/"
+    },
+    {
+      "kind": "skills",
+      "from": "skills/",
+      "to": ".cursor/skills/"
+    }
+  ]
+}

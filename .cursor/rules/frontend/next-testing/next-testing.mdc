@@ -1,0 +1,65 @@
+---
+description: Next testing — RTL, RSC, route handlers
+alwaysApply: true
+---
+
+# Testing (Next)
+
+Shared: `rules/frontend/testing-core/testing-core.mdc`. Test seams: `rules/frontend/testing-core/references/testing-seams.md`. Playwright (UI + API): `skills/next-rules/references/testing-tiers.md`. Cursorrules digest: `rules/frontend/testing-core/references/playwright-testing-notes.md`.
+
+When rules are deployed into the target Next.js app, extended project guide may live in repo `docs/testing.md`.
+
+## Tier choice (Next)
+
+| Behavior | Layer |
+| --------- | ---- |
+| Pure utils, upstream → public JSON map | Unit (Vitest) |
+| Hook, `useFormValidation`, thin store logic | Unit (Vitest) |
+| Client component: DOM, events, a11y | Component (Vitest + RTL) |
+| `app/api/**/route.ts`, full request pipeline | API integration (Playwright `request`) |
+| Login, middleware, protected routes, multi-step UI | E2E (Playwright `page`) |
+
+Prefer API integration over UI e2e for server logic — see testing-tiers reference. **Do not** import `route.ts` in Vitest to assert error message text — pure function or API tier (testing-seams).
+
+## Layers (directories)
+
+| Layer | Tool | Where |
+| ---- | ---------- | --- |
+| Unit | Vitest | `*.spec.ts` next to util / hook |
+| Component | Vitest + RTL | as needed, not every UI kit |
+| Integration | Vitest | `tests/integration/` — BFF / wiring |
+| E2E + API | Playwright | `tests/e2e/` |
+
+## Red flags (brief)
+
+- `setTimeout` in test → `findBy*`, `waitFor`, `vi.waitFor`, Playwright auto-retry.
+- Assert on internal component / store state instead of what the user sees.
+- Import `route.ts` or handler wiring in Vitest for side effect → driver-swap seam (testing-seams).
+- E2E on live Stripe/Turnstile/mail → test keys + memory driver.
+- `fullyParallel: true` with shared in-memory seam → `workers: 1`, `clear` in `beforeEach`.
+- Snapshot of whole React tree → 2–3 meaningful assertions.
+- RTL/snapshot on every UI kit without new logic.
+- “One mock to go green” → missing seam in design.
+- Flaky form right after navigation → `toPass()` / hydration; unit on `isHydrationMessage` when helpers change.
+
+## Required (additional)
+
+- `isHydrationMessage` and helpers with branching.
+- `useFormValidation`, upstream mapping, `getPublicClientErrorMessage`.
+- Login, auth middleware — e2e smoke + happy path after Playwright.
+
+## How to write (Next)
+
+- Route Handlers: unit on pure logic; full HTTP — API tier in `tests/e2e/` or targeted Vitest in `tests/integration/`.
+- Server Components without interactivity — no RTL mount without reason.
+- Client: `"use client"` + MobX — test behavior; `observer()` in prod, not implementation details in assert.
+
+## Commands
+
+```bash
+pnpm test
+pnpm test:watch
+pnpm test:e2e      # after Playwright
+```
+
+CI: e2e job — `when: manual` (or separate pipeline) until Playwright is required in CI.

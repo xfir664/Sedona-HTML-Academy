@@ -1,0 +1,13 @@
+---
+description: Public API errors without leaking technical details (Nest)
+alwaysApply: true
+---
+
+# Errors in API and UI
+
+- **Do not return in JSON for the browser or show in the UI** raw text from external systems (upstream API, ERP, DB), URLs, internal paths, stacks, full responses from external services.
+- **Pattern:** on the server **log the full** message (`Logger`); in the response body — **short user-facing** message.
+- **Nest:** shared policy in `AllExceptionsFilter` + helper `common/http/public-error.ts` (`toPublicHttpMessage`, `extractTechnicalHttpMessage`). Full text and optionally `path` — only when `EXPOSE_ERROR_DETAILS=true` in the environment.
+- New endpoints and proxies with `fetch()` to upstream must follow the same scheme: technical message in the log, neutral text for the user.
+
+> The `public-error.ts` helper separates the technical message (for logs) from the public one (for the response body) and checks text for “technical leaks” (URL, stack, path). Add it on first integration with an external API if it is not yet in the project.

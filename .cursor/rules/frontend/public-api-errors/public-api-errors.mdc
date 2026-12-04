@@ -1,0 +1,13 @@
+---
+description: Public API errors without leaking technical details (BFF + client)
+alwaysApply: true
+---
+
+# Errors in API and UI
+
+- **Do not** return in browser JSON or show in UI raw text from external systems (upstream API, ERP, DB), URLs, internal paths, stacks, full external service responses.
+- **Pattern:** on the server (BFF, API route, server handler) **log the full** message; in response body and UI — **short user-facing** message (deployed storefronts may use Russian copy; EN canon prefers English).
+- **Server / BFF:** when proxying to upstream return only a short public message; full upstream response — server log only (`console.error` or logger).
+- **Client:** on `fetch` / `$fetch` / API wrapper errors do not surface raw `error.message` (often method and URL). Use `getPublicClientErrorMessage` and for **422** — safe parse of `data.errors` (`Record<string, string[]>`) for form fields; details — [`api-error-contract.md`](references/api-error-contract.md).
+- Wire new proxies and endpoints with `fetch()` to upstream into the same scheme.
+- BFF process (same-origin `/api`, mapper tests): [`../bff-core/bff-core.mdc`](../bff-core/bff-core.mdc).

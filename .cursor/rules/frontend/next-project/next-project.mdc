@@ -1,0 +1,29 @@
+---
+description: Next.js project conventions — App Router, env, Cursor rules
+globs:
+alwaysApply: true
+---
+
+# Next.js Project Conventions
+
+## Stack (template)
+
+Next.js 15+ (App Router), React 19, TypeScript, SCSS Modules, MobX, pnpm. Details — in `CLAUDE.md`.
+
+## Environment variables
+
+- **Public** (browser): **`NEXT_PUBLIC_*`** prefix — e.g. `process.env.NEXT_PUBLIC_API_URL`.
+- **Private** (server only): no prefix — do not use in client components.
+
+### `.env.example` (public repository)
+
+**`.env.example`** lands on GitHub / GitLab — **reference of variable names and field meaning**, not a working config.
+
+- **Do not** put real secrets, production API keys, passwords, private URLs, internal hosts that must not be exposed.
+- **Not required** to duplicate “convenient” local values (ports, `localhost`); a **comment** on what the variable holds and an **empty value** (or neutral placeholder without secrets) is enough.
+- Real values go in **`.env`** (copy from `.env.example` + your data). Client-public — only with **`NEXT_PUBLIC_`**.
+
+## Key prohibitions (excerpt)
+
+- ❌ Put secrets and production URLs in **`.env.example`** (file is committed to Git).
+- ❌ Use private `process.env.*` in client components.

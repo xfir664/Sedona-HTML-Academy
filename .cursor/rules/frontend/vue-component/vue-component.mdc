@@ -1,0 +1,101 @@
+---
+description: Conventions for Vue components — SFC structure, props, emit, styles
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# Vue Component Conventions
+
+Semantic tags in `<template>` (landmarks, headings, lists): [`html/rules/html-semantics`](../html-semantics/html-semantics.mdc) + skill [`html-semantics`](../../../skills/frontend/html-semantics/SKILL.md).
+
+**Composition API only:** `<script setup lang="ts">`. Do not add new components on `export default { data(), methods }` / Options API `defineComponent`. `provide/inject` — rarely; prefer composables (`create-composable`, `references/composables.md`).
+
+## SFC block order
+
+Canonical order matches skill `nuxt-rules` (core) and `references/components.md`:
+
+```vue
+<script setup lang="ts">
+// 1. Imports (only what is not auto-imported)
+// 2. defineProps / defineEmits (via defineProps<T>())
+// 3. Reactive data (ref, computed)
+// 4. Methods
+// 5. Lifecycle hooks
+</script>
+
+<template>
+	<!-- Single root element with BEM class -->
+</template>
+
+<style scoped lang="scss">
+// Import config and mixins via @use
+</style>
+```
+
+### Inside `<script setup>` (large components)
+
+Do not change the five groups above — **order code within them** top to bottom (idea from agentic `nuxt-components`, without Slideovers / Nuxt UI):
+
+| Group | Order inside |
+|--------|----------------|
+| **2** | `defineProps` / `defineEmits` → `withDefaults` if needed |
+| **3** | composables → `inject` → `useTemplateRef` → simple `ref` → **`shallowRef`** (large collections without deep watch) → complex state (`ref` / `reactive`) → `computed` → data (`useFetch`, `useAsyncData`, Pinia) |
+| **4** | `watch` / `watchEffect` → component functions → `provide` (rare) |
+| **5** | `onMounted`, `onUnmounted`, … |
+
+Do **not** add imports for Nuxt/Vue APIs (`ref`, `computed`, `watch`, …) — auto-import.
+
+## Component folder
+
+| Type | Path | Folder |
+|-----|------|--------|
+| **UI** (`My*`) | `app/components/UI/MyName/MyName.vue` | **Always** a directory + `_<short>.config.scss` for variants (`_btn.config.scss`, …) |
+| **Layout** (`App*`) | `app/components/Layout/AppHeader.vue` | Single `.vue` until sibling files exist only for this component |
+| **State** (`App*`) | `app/components/State/AppModal.vue` | Same — single file; modal shell already in `AppModal` |
+| **Feature** | `app/components/Catalog/ProductCard.vue` | Single SFC until local `fields.ts`, `scripts/`, `_*.config.scss` appear |
+
+Once files exist **only** for this component — folder named after the component (like UI). Do not put single-use code in `app/utils/`.
+
+Components **without** variant maps (Tabs, Table, Modal…) — styles on CSS Custom Properties in scoped SCSS, without `_*.config.scss`.
+
+## Props
+
+- Type with `defineProps<{ ... }>()`.
+- Defaults: `withDefaults(defineProps<...>(), { ... })`.
+- UI component variant: `variant?: "base" | "primary" | "secondary"`.
+- Generic wrappers: `<script setup lang="ts" generic="T extends …">` + props with `T` / `keyof T` (see `references/components.md`).
+
+## SSR, lazy, hydration
+
+- Do not touch `window` / `localStorage` in setup without `import.meta.client` / `onMounted` — **[composables.md](../../../skills/frontend/nuxt-rules/references/composables.md)** (§ SSR safety).
+- Mismatch (random/time/client-only in template) — `useState`, `useCookie`, CSS `@media`, or `<ClientOnly>` — **[rendering-strategies.md](../../../skills/frontend/nuxt-rules/references/rendering-strategies.md)**.
+- Heavy blocks: `<LazyMyComponent />`, optionally `hydrate-on-visible` / `hydrate-on-idle` / `hydrate-on-interaction` (same reference).
+
+## CSS classes
+
+- BEM: `.block`, `.block__element`, `.block--modifier`.
+- Dynamic variant: `:class="['btn', variant && \`btn--${variant}\`]"`.
+- Always use `scoped`, `lang="scss"`.
+
+## UI component styles
+
+```scss
+@use "sass:map";
+@use "./_btn.config.scss" as cfg;
+@use "@/assets/styles/var.scss" as *;
+@use "@/assets/styles/mixins" as *;
+
+.component {
+	@each $name, $v in cfg.$btn-variants {
+		&--#{$name} {
+			@include interactive-colors(map.get($v, color), ...);
+		}
+	}
+}
+```
+
+## Modals and overlays
+
+- Dialog shell — **`State/AppModal`**: `v-model`, `title`, `persistent`, `maxWidth`; slots `header`, `default`, `footer`.
+- Domain “Delete…”, “Confirm…” — separate `.vue` with markup **inside** `<AppModal>`, no second Teleport/backdrop.
+- a11y patterns, Teleport, focus — see `nuxt-rules/references/components.md` (AppModal section).

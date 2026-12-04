@@ -1,0 +1,71 @@
+---
+description: NestJS project conventions — module architecture, DI, decorators, DTOs, services
+globs:
+alwaysApply: true
+---
+
+# NestJS Project Conventions
+
+## Architecture
+
+- Each domain area is a separate NestJS module (e.g. `UsersModule`, `AuthModule`)
+- Module structure: `*.module.ts`, `*.controller.ts`, `*.service.ts`, `*.dto.ts`, `*.entity.ts`
+- Controllers are thin: validate input, call service, return result
+- Services contain all business logic
+- Always use Dependency Injection via constructor, never instantiate with `new`
+
+## Naming
+
+- Files: `kebab-case` with NestJS suffix (`user-profile.service.ts`)
+- Classes: `PascalCase` (`UserProfileService`)
+- Interfaces/types: `PascalCase` without `I` prefix (`ApiResponse`, not `IApiResponse`)
+- Variables/functions: `camelCase`
+- Endpoints: `kebab-case` in URLs (`/api/user-profiles`)
+
+## Controllers
+
+- Use appropriate HTTP decorators: `@Get()`, `@Post()`, `@Put()`, `@Patch()`, `@Delete()`
+- Always type request body with DTO classes
+- Return service call result directly, no manual response shaping (ResponseInterceptor handles it)
+- Use `@HttpCode()` for non-201 POST responses
+
+## Services
+
+- One service = one domain responsibility
+- Inject dependencies via constructor
+- Throw NestJS built-in exceptions (`NotFoundException`, `BadRequestException`, etc.)
+- Never catch exceptions silently — let AllExceptionsFilter handle them
+
+## DTOs
+
+- One DTO per operation (`CreateUserDto`, `UpdateUserDto`)
+- Use `class-validator` decorators when available
+- Place in the module's own directory or in `common/dto/` if shared
+
+## Configuration
+
+- Access env variables only via `ConfigService`, never `process.env` directly
+- Typed configs live in `src/config/`
+- Environment files: `.env` (local, gitignored), `.env.example` (committed)
+
+### `.env.example` (public repository)
+
+The **`.env.example`** file is committed to GitHub / GitLab — treat it as a **reference of variable names and field meaning**, not a working configuration.
+
+- **Do not put** real secrets, production API keys, passwords, private URLs, or internal hosts that must not be exposed.
+- **Not required** to duplicate “convenient” local values (ports, `localhost`) if the team keeps them only in personal `.env`; in the example, a **comment** describing the variable and an **empty value** or neutral placeholder without secrets is enough.
+- Each developer sets real values in **`.env`** (copy from `.env.example` + own data). **Default fallbacks** in code remain where appropriate (`app.config`, etc.)..
+
+## Responses
+
+- All responses are wrapped by `ResponseInterceptor`: `{ data, statusCode, timestamp }`
+- Errors are formatted by `AllExceptionsFilter`: `{ statusCode, message, timestamp, path }`
+- Never manually construct response objects in controllers
+
+## Testing
+
+Details: project `docs/testing.md` and [`.cursor/rules/testing/testing.mdc`](../testing/testing.mdc).
+
+- **Vitest** (not Jest): unit `*.spec.ts` next to code; integration — `tests/integration/*.test.ts`
+- Integration app: `tests/helpers/create-test-app.ts` + supertest
+- Mocks: `vi.fn()` / `Test.createTestingModule` — only where Nest context is needed; pure helpers — without a module

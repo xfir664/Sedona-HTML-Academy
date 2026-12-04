@@ -1,0 +1,28 @@
+---
+description: After edits — ESLint in this repo; do not rely only on ReadLints
+alwaysApply: true
+---
+
+# Lint check after edits
+
+After **substantial** code changes — before finishing the task.
+
+## When to run
+
+- New or changed: `src/**/*.ts`, `scripts/**/*.{ts,js,mjs}`, `db/**/*.ts`, `tests/**/*.ts`
+- Refactoring, DTOs, services, controllers, migrations, tests
+
+**Skip:** only `.md`, `.env.example`, configs without runtime code.
+
+## Order
+
+1. **`ReadLints`** on touched files — fast, but **not enough** for `max-lines` / `max-lines-per-function`.
+2. Required **`pnpm lint:check`** from the repository root if runtime/test code was touched.
+3. Fix errors and re-run `pnpm lint:check`.
+4. Autofix: `pnpm lint:fix` only on changed paths.
+
+## Limits
+
+- Do not lint files you did not touch.
+- Do not consider the task done while `lint:check` fails.
+- Do not rely only on `pnpm run dev` output: the agent runs `lint:check` itself.

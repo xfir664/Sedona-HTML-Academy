@@ -1,0 +1,36 @@
+---
+description: Code review Next/React — architecture, styles, error boundaries
+alwaysApply: false
+---
+
+# Code Review (Next)
+
+Shared review criteria and response format: `rules/frontend/code-review-shared/code-review-shared.mdc`. Stack-specific criteria — in this file.
+
+Example path: `src/components/UI/MyBtn/MyBtn.tsx`.
+
+## Architecture (Next / React)
+
+- [ ] Server Components by default; `"use client"` only where needed
+- [ ] Business logic in hooks/utils, not JSX
+- [ ] MobX — `observer()`
+- [ ] No private `process.env.*` in client — only `NEXT_PUBLIC_*`
+
+## Styles
+
+- [ ] SCSS Modules, no global leaks
+- [ ] Tokens/mixins from `src/assets/styles/`
+- [ ] BEM `styles["block__element"]`
+
+## Error handling
+
+- [ ] Upstream not exposed raw (see util `public-api-errors.mdc`)
+- [ ] No empty catch
+- [ ] `error.tsx` / `not-found.tsx` for boundary cases
+
+## Tests (Next)
+
+See `docs/testing.md`, `testing.mdc`, `testing-core.mdc`.
+
+- [ ] Changes to `publicClientError` / `useFormValidation` — update spec
+- [ ] Login/auth — e2e after Playwright

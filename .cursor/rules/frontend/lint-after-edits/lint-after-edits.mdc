@@ -1,0 +1,31 @@
+---
+description: After edits — ESLint in this repo; do not rely on ReadLints alone
+alwaysApply: true
+---
+
+# Lint check after edits
+
+After **substantive** code changes — before completing the task.
+
+## When to check
+
+Runtime code, for example:
+
+- **Nuxt:** `app/**/*.{ts,vue}`, `server/**/*.{ts,js}`
+- **Next:** `src/**/*.{ts,tsx}`, `middleware.ts`, `scripts/**/*.{ts,js,mjs}`, `tests/**/*.ts`
+- Refactors, types, shared helpers, BFF / route handlers
+
+**Skip:** `.md` only, `.scss` without TS/JSX/Vue, `.env.example`, configs without runtime code.
+
+## Order
+
+1. **`ReadLints`** on touched files — fast, but **insufficient** for `max-lines` / `max-lines-per-function`.
+2. Required **`pnpm lint:check`** from repo root if runtime code was touched.
+3. Fix errors and re-run `pnpm lint:check`.
+4. Autofix: `pnpm lint:fix` only on changed paths.
+
+## Constraints
+
+- Do not lint files you did not touch.
+- Do not mark task done while `lint:check` fails.
+- Do not rely only on dev-server overlay: agent runs `lint:check` itself.

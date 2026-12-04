@@ -1,0 +1,77 @@
+---
+description: Nuxt testing — Nitro, composables, e2e hydration
+alwaysApply: true
+---
+
+# Testing (Nuxt)
+
+Shared: `rules/frontend/testing-core/testing-core.mdc`. Playwright (UI + API): `skills/nuxt-rules/references/e2e-and-api.md`. Cursorrules digest: `rules/frontend/testing-core/references/playwright-testing-notes.md`. Test seams: `rules/frontend/testing-core/references/testing-seams.md`.
+
+When rules are deployed into the target Nuxt app, extended project guide may live in repo `docs/testing.md`.
+
+## Tier choice (Nuxt)
+
+| Behavior | Layer |
+| --------- | ---- |
+| Pure utils, upstream → public JSON map | Unit (Vitest) |
+| Composable in isolation | Unit (Vitest + setup helper) |
+| DOM / component interaction | Component (Testing Library) |
+| Server route, full request pipeline | API integration (Playwright `request`) |
+| Login, guards, multi-step UI | E2E (Playwright `page`) |
+
+Prefer API integration over UI e2e for server logic — see e2e-and-api reference.
+
+## Layers (directories)
+
+| Layer | Where |
+| ---- | --- |
+| Integration | `tests/integration/` — BFF pure logic |
+| E2E + API | `tests/e2e/` |
+
+## Red flags (brief)
+
+- `setTimeout` in test → `findBy*`, `waitFor`, `vi.waitFor`, Playwright auto-retry.
+- Assert on `wrapper.vm.*` → what the user sees.
+- Stub Nitro side effect with module → driver-swap seam (testing-seams).
+- E2E on live Stripe/Turnstile/mail → test keys + memory driver.
+- `fullyParallel: true` with shared in-memory seam → `workers: 1`, `clear` in `beforeEach`.
+- Snapshot of whole tree → 2–3 meaningful assertions.
+- “One mock to go green” → missing seam in design.
+
+## Required (additional)
+
+- Composables: `useFormValidation`, upstream mapping.
+- Login, protected routes — e2e smoke + happy path.
+
+## How to write (Nuxt)
+
+- **Do not** import Nitro handlers (`.get.ts`) in Vitest — pure function or e2e/API tier.
+- Form e2e: `expect(async () => {...}).toPass()` until Vue hydration.
+
+## Vitest / Vue Testing Library (gotchas)
+
+Cross-stack env and seams: `rules/frontend/testing-core/testing-core.mdc`. Nuxt-specific (ideas from `vitest`, `vue-testing-best-practices`):
+
+| Symptom | What to do |
+|---------|------------|
+| `injection Symbol(pinia) not found` | `createPinia()` + `setActivePinia` or mount wrapper with `plugins: [pinia]` |
+| Composable with `inject` / lifecycle | `@nuxt/test-utils` / `withSetup` helper — do not call composable outside component without context |
+| Async `setup` / `<Suspense>` | `flushPromises()` + `findBy*`; for Suspense — wrapper with `Suspense` + fallback or `@nuxt/test-utils` `mountSuspended` |
+| Teleport (modal in `body`) | `attachTo: document.body` or query via `@testing-library/vue` `screen`, not only `wrapper` |
+| Flaky async | `await vi.waitFor` / `findByRole`; no `setTimeout` |
+| Snapshot green, UX broken | 2–3 behavioral assertions (role/text), not snapshot-only |
+| `wrapper.vm.*` | Prefer DOM the user sees (blackbox) |
+| Stub all Nitro/email | Driver-swap seam — [`testing-seams.md`](../testing-core/references/testing-seams.md) |
+
+Component tier: `@vue/test-utils` + Testing Library; composable tier — unit in `tests/` or `tests/integration/` per [`testing-seams.md`](../testing-core/references/testing-seams.md).
+
+## BFF smoke (not a full tier)
+
+Agent sanity walk of `server/api/**` via Playwright `request` — see [`bff-nitro.mdc`](../bff-nitro/bff-nitro.mdc) and [`playwright-testing-notes.md`](../testing-core/references/playwright-testing-notes.md). Contract routes — API integration in [`e2e-and-api.md`](../../../skills/frontend/nuxt-rules/references/e2e-and-api.md).
+
+## Commands
+
+```bash
+pnpm test
+pnpm test:e2e
+```

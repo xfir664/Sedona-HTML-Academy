@@ -1,0 +1,11 @@
+---
+description: Package manager choice from lockfile; pnpm by default
+alwaysApply: true
+---
+
+# Package managers
+
+- **Default — pnpm** (`pnpm-lock.yaml`).
+- **Before** `install` / `build`, check the **project root**: pick the manager from lockfile/manifest; do not arbitrarily suggest `npm` / `yarn` if `pnpm-lock.yaml` already exists.
+- **Node:** `pnpm-lock.yaml` → `pnpm`; `package-lock.json` → `npm`; `yarn.lock` → `yarn`; `bun.lockb` → `bun`. No lockfile — start with **`pnpm`**.
+- Do not create **`package-lock.json` in parallel** in a project that already has `pnpm-lock.yaml`, unless the user explicitly asks.

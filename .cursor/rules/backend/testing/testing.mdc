@@ -1,0 +1,46 @@
+---
+description: Testing policy — when to write tests, layers, placement (Vitest)
+alwaysApply: true
+---
+
+# Testing (Nest)
+
+Full guide: project `docs/testing.md`. Short policy below.
+
+## Pyramid
+
+More **unit**, less **integration**. Browser E2E for API is not needed.
+
+| Layer | Tool | Where |
+| ---- | ---------- | --- |
+| Unit | Vitest | `*.spec.ts` next to code |
+| Integration | Vitest + supertest | `tests/integration/*.test.ts` |
+
+## Must test
+
+- Pure helpers: `public-error`, upstream mapping, parsers, formatters.
+- Changes to the public HTTP contract (shape `{ data, statusCode, timestamp }`, error body).
+- Updates to `AllExceptionsFilter`, `ResponseInterceptor`, global pipes.
+
+## Optional / skip
+
+- Entity/schema without logic, config constants, demo modules.
+- Thin controller → integration smoke is enough; unit not required.
+- Do not add tests “for coverage” — only behavior with regression risk.
+
+## How to write
+
+- Vitest: `vi.fn()`, `vi.spyOn()` — **not** `jest.fn()`.
+- Unit for pure functions — **without** `Test.createTestingModule` when Nest is not needed.
+- Integration — via `tests/helpers/create-test-app.ts`.
+- Arrange → Act → Assert; one scenario per `it()`.
+- Assert **response shape**, not exact `timestamp`.
+
+## Commands
+
+```bash
+pnpm test
+pnpm test:watch
+```
+
+Before push: `pnpm lint:check`, `pnpm test`, `pnpm build`.

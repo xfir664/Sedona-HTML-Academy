@@ -1,0 +1,64 @@
+// ============================================================================
+// FONTS — подключение шрифтов проекта через @font-face.
+//
+// Как работает:
+//   Миксин font-face() из mixins/_font.scss генерирует @font-face
+//   для каждого указанного формата (woff2, woff, ttf).
+//
+// Файлы шрифтов хранятся в: /public/fonts/{Имя}/{Файл}
+//
+// Добавление нового шрифта:
+//   1. Положите файлы (.woff2, .woff, .ttf) в /public/fonts/НовыйШрифт/
+//   2. Создайте переменную: $font-новый: "Название Шрифта";
+//   3. Создайте переменную пути: $font-новый-src: "/fonts/НовыйШрифт/Файл";
+//   4. Вызовите @include mixins.font-face(...) для каждого начертания
+//   5. Создайте утилитарный класс .font-новый { font-family: $font-новый, fallback; }
+//
+// Утилитарные классы (.font-base и т.д.) можно использовать в шаблонах:
+//   <p class="font-base">Текст</p>
+// ============================================================================
+
+@use "./mixins";
+
+$font-base: "Anime Ace";
+$font-primary: "Anime Ace";
+$font-secondary: "Anime Ace";
+$font-base-src: "/fonts/AnimeAce/AnimeAceV3";
+$font-primary-src: "/fonts/AnimeAce/AnimeAceV3";
+$font-secondary-src: "/fonts/AnimeAce/AnimeAceV3";
+
+@include mixins.font-face(
+	$font-base,
+	400,
+	normal,
+	$font-base-src,
+	("woff2", "woff", "ttf")
+);
+
+// @include mixins.font-face(
+//   $font-base,
+//   400,
+//   normal,
+//   $font-primary-src,
+//   ("woff2", "woff", "ttf")
+// );
+
+// @include mixins.font-face(
+//   $font-base,
+//   400,
+//   normal,
+//   $font-secondary-src,
+//   ("woff2", "woff", "ttf")
+// );
+
+.font-base {
+	font-family: $font-base, "Arial", sans-serif;
+}
+
+// .font-primary {
+//   font-family: $font-primary, "Arial", "sans-serif";
+// }
+
+// .font-secondary {
+//   font-family: $font-secondary, "Arial", "sans-serif";
+// }

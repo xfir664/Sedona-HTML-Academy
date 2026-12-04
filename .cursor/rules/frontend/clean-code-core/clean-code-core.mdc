@@ -1,0 +1,50 @@
+---
+description: Clean code — function size, colocation, JSDoc, one file = one responsibility
+alwaysApply: true
+---
+
+# Clean code (shared)
+
+Stack-specific paths and framework — in stack `clean-code.mdc` (Nuxt / Next).
+
+## Function size
+
+- **Project ESLint** (`max-lines-per-function`, file-level `max-lines`, per-glob `overrides`) — **source of truth** when configured; limits may differ for `*.ts`, `*.tsx`, `*.jsx`, `*.vue`, etc.
+- **No ESLint rule for the file** — default **50 lines** per function (same blank/comment semantics as `max-lines-per-function`).
+- Do **not** invent informal ceilings above ESLint; when refactoring, stay within what `pnpm lint:check` allows, or split into subfunctions / colocated helpers.
+
+## Private code colocation
+
+1. Helper needed by **only** one function/entity → keep **nearby** (same file; separate file — **same directory** as owner).
+2. File used by **only** one entity → **owner folder**, not global shared.
+3. **2+** consumers → move to project shared utils / hooks / types (see stack `clean-code.mdc`).
+
+## DRY
+
+Type, function, or hook/composable in **2+ places** — extract to shared. **Do not** put single-use code in global `utils/` / `hooks/` / `types/`.
+
+## Comments
+
+- Every **exported** function — JSDoc (`@param`, `@returns` where appropriate).
+- Internal — brief comment before function when logic is non-obvious.
+- Do not restate the obvious (“increment counter”); complex — explain **why**, not **what**.
+
+## One file = one responsibility
+
+- Do not pack unrelated exports in one file.
+- File name reflects content (`formatCurrency.ts`, `useAuth.ts`).
+
+## Naming (shared)
+
+- Boolean: `is`, `has`, `can`, `should` (`isActive`, `hasPermission`).
+- Arrays — plural (`users`, `items`).
+- Functions — verb + entity (`getUser`, `validateInput`).
+- TypeScript: prefer **`interface`** for objects, **`type`** for union/intersection; avoid `any` — `unknown` + narrowing (see [`code-review-shared.mdc`](../code-review-shared/code-review-shared.mdc)).
+
+## Change scope and constants
+
+Ideas from awesome `code-guidelines-cursorrules` engineering section (agent chat tone — in `agent/`).
+
+- Change **only** what was requested; do not delete unrelated code.
+- Magic numbers / repeated strings — named constants or tokens (UI — design-system).
+- Non-trivial logic — edge cases; security/env — [`secrets-safety`](../../../skills/agent/secrets-safety/SKILL.md), BFF — [`bff-core.mdc`](../bff-core/bff-core.mdc).
