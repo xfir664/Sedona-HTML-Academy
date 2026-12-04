@@ -1,0 +1,37 @@
+---
+description: BFF in the same repo — proxy to upstream, secrets on server, tests for pure mappers
+alwaysApply: true
+---
+
+# BFF / edge (shared)
+
+Error policy: [`../public-api-errors/public-api-errors.mdc`](../public-api-errors/public-api-errors.mdc). JSON contract: [`../public-api-errors/references/api-error-contract.md`](../public-api-errors/references/api-error-contract.md).
+
+## Diagram
+
+```
+Browser ── same-origin /api/* ──▶ BFF (Nitro or Route Handler) ── fetch ──▶ Nest / external API
+         ◀── short JSON ────              (full upstream in server log only)
+```
+
+- Client uses **relative** paths on its origin (`/api/...`), not backend URL directly.
+- Upstream URL and keys — **server env only** (see [`references/runtime-env.md`](references/runtime-env.md)).
+
+## Handler implementation
+
+1. `fetch` upstream; on `!ok` — log full response, return short `message` (and optional `code`). For **422** — normalize validation into `errors`, do not return raw upstream body (see contract).
+2. Keep “upstream body → public JSON” in **pure functions** (`server/utils/`, `src/lib/bff/`) — unit `*.spec.ts`.
+3. **Do not** import handler files (Nitro `.get.ts`, `route.ts`) in Vitest — test mapper or e2e/integration.
+
+## Client after BFF
+
+Errors — `getPublicClientErrorMessage`, not raw `FetchError.message` / transport text.
+
+## New endpoint (checklist)
+
+- [ ] Handler + shared utils for map/log
+- [ ] Unit on map when branches are non-trivial
+- [ ] Client via `useApi` / `useApiFetch` on `/api/...`
+- [ ] Secrets not in `public` config / `NEXT_PUBLIC_*`
+
+Workflow: skill [`bff-proxy`](../../../skills/frontend/bff-proxy/SKILL.md). Stack: `bff-nitro.mdc` (Nuxt) or `bff-routes.mdc` (Next).

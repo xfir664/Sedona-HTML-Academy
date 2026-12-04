@@ -1,0 +1,72 @@
+---
+description: BFF on Next — app/api route handlers, server-only env
+globs: "**/app/api/**/route.ts"
+alwaysApply: false
+---
+
+# BFF (Next.js Route Handlers)
+
+Shared: `rules/frontend/bff-core/bff-core.mdc`, `rules/frontend/public-api-errors/public-api-errors.mdc`, skill `bff-proxy`, contract `rules/frontend/public-api-errors/references/api-error-contract.md`. Map/422/client details: `next/skills/next-rules/references/route-errors.md`.
+
+## Paths
+
+- `src/app/api/<segment>/route.ts` — `export async function GET|POST|…`
+- Shared pure logic: `src/lib/bff/` (error mapping, 422 → `errors`)
+
+## Upstream URL and secrets
+
+- In handler / Server Context: `process.env.API_URL` (or equivalent) **without** `NEXT_PUBLIC_`.
+- Upstream — **any** HTTP API (Nest, FastAPI, ERP REST, etc.); raw external envelope must not reach the browser.
+
+## Upstream errors (`!res.ok`)
+
+1. Parse body (`json` / fallback `{}`).
+2. `logUpstreamProxyError(context, res.status, { body, … })` — full context in server log.
+3. Return `NextResponse.json` per [`api-error-contract`](../public-api-errors/references/api-error-contract.md): `statusCode`, short public `message`; on **422** — normalized `errors: Record<string, string[]>` (pure `mapUpstreamValidationToFields` + unit test).
+
+```typescript
+import { NextResponse } from "next/server";
+import {
+  extractUpstreamMessage,
+  logUpstreamProxyError,
+  toPublicUpstreamMessage,
+  mapUpstreamValidationToFields,
+} from "@/lib/bff/upstream-proxy";
+
+if (!res.ok) {
+  const body = await res.json().catch(() => ({}));
+  const technical = extractUpstreamMessage(body, "");
+  logUpstreamProxyError("resource", res.status, { status: res.status, body });
+
+  if (res.status === 422) {
+    return NextResponse.json(
+      {
+        statusCode: 422,
+        message: "Please check the entered data.",
+        errors: mapUpstreamValidationToFields(body),
+      },
+      { status: 422 }
+    );
+  }
+
+  return NextResponse.json(
+    {
+      statusCode: res.status,
+      message: toPublicUpstreamMessage(res.status, technical),
+    },
+    { status: res.status }
+  );
+}
+```
+
+Do not return upstream `await res.text()` in `message`. Same leak-check / status matrix semantics as `getPublicClientErrorMessage` on the client.
+
+## Client
+
+- Client Components: `useApi` → **same-origin** `/api/...` (base `""`, not backend URL in bundle) — see `references/api.md`.
+- UI errors: `getPublicClientErrorMessage`; form fields on 422 — `data.errors`.
+- RSC: direct upstream `fetch` allowed **only** if no secrets and no leak risk; otherwise — `/api/*`.
+
+## Tests
+
+Unit on pure `toPublicUpstreamMessage`, `mapUpstreamValidationToFields`, leak-check. Handler — `tests/integration/` or e2e; do not duplicate map in route-only unit without extracting logic (`rules/frontend/testing-core/references/testing-seams.md`).

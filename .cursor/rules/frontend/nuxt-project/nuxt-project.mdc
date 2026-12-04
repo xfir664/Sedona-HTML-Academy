@@ -1,0 +1,45 @@
+---
+description: Nuxt project base conventions — structure, naming, imports
+alwaysApply: true
+---
+
+# Nuxt Project Conventions
+
+Directory tree — [`rules/clean-code/references/nuxt-paths.md`](../../../rules/clean-code/references/nuxt-paths.md); stacks are independent of Nest — [`stack-independence.md`](../../../rules/clean-code/references/stack-independence.md). Pinia, `server/`, `public.site` — **`skills/nuxt-rules/references/architecture.md`**.
+
+## Composition API / TypeScript
+
+Ideas from awesome `vue-3-nuxt-3-typescript-cursorrules` (no Tailwind).
+
+- **`<script setup lang="ts">` only** — no Options API for new SFCs (see `vue-component.mdc`).
+- Types colocated with feature; shared types at **2+** consumers — `clean-code.mdc` (`app/types/`, `app/interface/`).
+- Routing, layouts, composables, `server/`, `runtimeConfig` — Nuxt conventions → `architecture.md`, `nuxt-config.md`.
+- **VueUse** — when it simplifies reactivity and does not hide important state transitions (not a required dependency).
+
+## Auto-imports
+
+Nuxt imports: `ref`, `computed`, `watch`, `onMounted`, `useState`, `useRuntimeConfig`, `navigateTo`, `definePageMeta`, `useSeoMeta`, `useHead`, `useFetch`, `useAsyncData`. Do not duplicate imports from `vue` / `nuxt/app` for them.
+
+## File-based routing
+
+`app/pages/` — file name = path; `index.vue` = `/`; dynamic `[id].vue`. **`definePageMeta`** (layout, middleware, redirect) → **`skills/nuxt-rules/references/pages.md`**.
+
+## Components
+
+`pathPrefix: false` — by name without path prefix. **UI** `My*` → `app/components/UI/MyName/`, **Layout/State** `App*` → `Layout/` and `State/`. SFC details → `vue-component.mdc`, `references/components.md`.
+
+## Page vs composable vs store
+
+- **Page** — route, SEO, UI composition; no thick business logic.
+- **Composable** — reactive logic and HTTP (`useApi` / `useApiFetch`); extract at **2+** uses or complex flow (`clean-code.mdc`).
+- **Pinia** — global state (auth, ui); not for static contacts from config — **`useSitePublic()`** / `runtimeConfig.public.site` (see architecture.md).
+
+On SSR do not keep **`ref`/`reactive` at module level** (outside `setup` / composable) — state leaks between requests; create in composable or `setup`.
+
+## Configuration
+
+**`nuxt.config.ts`** — build-time: modules, `components`, **`runtimeConfig`**, `routeRules` / Nitro. **`app.config.ts`** (`defineAppConfig`) — reactive settings without secrets; often unnecessary in BFF stack (storefront — `public.site`). Details → **`skills/nuxt-rules/references/nuxt-config.md`**. Public vs private env → **`../../rules/frontend/bff-core/references/runtime-env.md`**. Public: `useRuntimeConfig().public.*` (`NUXT_PUBLIC_*`); private — server/Nitro only. **`.env.example`** — names without secrets and production URLs.
+
+## SEO
+
+On pages: `useSeoMeta({ title, description, ogTitle, ogDescription })`.

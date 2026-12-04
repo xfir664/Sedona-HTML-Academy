@@ -1,0 +1,68 @@
+---
+description: Code review — response format and shared review criteria (stack-agnostic)
+alwaysApply: false
+---
+
+# Code Review (shared)
+
+Shared **review criteria** below; stack-specific criteria in `nuxt-code-review.mdc` / `next-code-review.mdc`.
+
+## Response format
+
+Every user-facing reply: [`chat-opening`](../../agent/chat-opening/chat-opening.mdc) first (`> **Поехали**`), blank line, then the review block below (not `###` as the first line).
+
+**In chat:** findings per the template only — do **not** paste the review criteria sections (`Security`, `Tests`, etc.) as a checklist in the reply.
+
+**End every reply:** `## Чеклист` (Russian turn metadata) per [`chat-closing-checklist`](../../agent/chat-closing-checklist/chat-closing-checklist.mdc) — not the review criteria in this rule.
+
+```
+> **Поехали**
+
+### ✅ All clear / ⚠️ Findings
+
+**File**: `<path>`
+**Line**: 42
+**Level**: 🔴 critical / 🟡 warning / 🔵 suggestion
+**Issue**: description
+**Fix**: how to fix
+```
+
+## Security
+
+- [ ] No hardcoded secrets (keys, tokens, passwords)
+- [ ] User input validated / sanitized
+- [ ] Secrets and API keys server-only / `.env`, not in client bundle
+
+## Code quality
+
+- [ ] Functions ≤ 50 lines (up to 100 for indivisible logic)
+- [ ] One file = one responsibility
+- [ ] Code used 2+ times — shared utils/hooks/types; single-use — with owner
+- [ ] No commented dead code
+- [ ] No `console.log` in production code (`warn`/`error` OK)
+
+## TypeScript
+
+- [ ] Strict mode: no `any` without reason
+- [ ] Explicit return types for exported functions
+
+## Documentation
+
+- [ ] Exported functions/hooks — JSDoc
+- [ ] Comments explain **why**, not **what**
+
+## UI review (opt-in)
+
+When asked “review UI/UX/design” — skill **`web-design-guidelines`**: fetch guidelines, check listed files, output `file:line`. In parallel — contrast/focus/touch from stack + [`ui-ux-design`](../../../skills/frontend/ui-ux-design/SKILL.md).
+
+- [ ] No one-off spacing/colors outside tokens (`design-system`)
+- [ ] Forms: labels, field errors, disabled/submit states
+- [ ] A11y: [`a11y-browser-audit.md`](../../../skills/frontend/ui-ux-design/references/a11y-browser-audit.md) (browser MCP); axe in E2E — only if already in project, not instead of manual pass
+
+## Tests
+
+See `docs/testing.md` and stack `testing.mdc`.
+
+- [ ] New utils/hooks/composables — unit `*.spec.ts` next to code
+- [ ] UI errors via `getPublicClientErrorMessage`, not raw transport message
+- [ ] No tests for SCSS/demo without runtime logic

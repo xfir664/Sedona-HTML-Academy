@@ -1,0 +1,41 @@
+---
+description: Semantic HTML markup — tags by meaning, not for CSS; landmarks, headings, lists
+globs: **/*.{html,vue,tsx,jsx}
+alwaysApply: false
+---
+
+# HTML semantics
+
+Structure — **HTML**, appearance — **CSS**. Do not use tags for spacing or font size (`blockquote`, `ul`, empty `p` for gap).
+
+## Principle
+
+Pick an element that **describes the data**, not “how it looks”. If a semantic tag fits — use it; otherwise `div` / `span` + classes.
+
+Details and decision tree: skill [`html-semantics`](../../../skills/frontend/html-semantics/SKILL.md) · [`references/landmarks.md`](../../../skills/frontend/html-semantics/references/landmarks.md) · [`references/anti-patterns.md`](../../../skills/frontend/html-semantics/references/anti-patterns.md).
+
+## Page (brief)
+
+- One **`main`** per page — unique content, not global header/footer.
+- **`header` / `footer`** — intro/closing of **section or site** (may be multiple).
+- **`nav`** — main navigation; small link lists in footer may live in `footer` without `nav`.
+
+## `section` / `article` / `aside`
+
+- **`section`** — thematic block **with a heading** (`h2`–`h6`); cannot stand alone as a publication.
+- **`article`** — self-contained fragment (post, card, comment); heading recommended.
+- **`aside`** — content **tangentially** related to main (sidebar, note), not “just the right column” of main text.
+
+`article` vs `section` vs `div`: [landmarks.md § Decision tree](../../../skills/frontend/html-semantics/references/landmarks.md#decision-tree).
+
+## Headings and lists
+
+- One **`h1`** per page (SEO/stack rules add detail).
+- Do not skip levels for styles — style via CSS.
+- **`ul`/`ol`** — lists only; children **`li`**, not bare text in `ul`.
+
+## Frameworks
+
+- **Nuxt / Vue:** same tags in `<template>`; layout components — see [`nuxt-rules`](../../../skills/frontend/html-semantics/SKILL.md) + this rule.
+- **Next / React:** `main` in layout; see [`next-rules`](../../../skills/frontend/html-semantics/SKILL.md).
+- A11y after edits: [`ui-ux-design`](../../../skills/frontend/html-semantics/SKILL.md), [`browser-qa`](../../../skills/frontend/html-semantics/SKILL.md).

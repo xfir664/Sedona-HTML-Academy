@@ -1,0 +1,31 @@
+---
+description: Daily work reports — where to write, format (for AI)
+alwaysApply: true
+---
+
+# Daily reports (`docs/reports`)
+
+After **substantial** work, add a report in this repository.
+
+## Where
+
+```
+docs/reports/YYYY-MM-DD/<task-slug>/REPORT.md
+```
+
+- `YYYY-MM-DD` — local date of the work day
+- `<task-slug>` — one logical task, kebab-case (`auth-jwt`, `mongo-migrations`)
+- In `REPORT.md` — goal, why, which files, how to verify
+
+Instructions and template: `docs/reports/README.md`.
+
+## When
+
+- Before a new task: skim `docs/reports/` for recent days — do not duplicate closed work
+- After feature/fix/migrations/notable refactor — report in the same commit or follow with `docs:`
+- Do not create empty folders “for later”
+- Do not mix unrelated topics in one `REPORT.md`
+
+## `REPORT.md` content
+
+Brief: **goal (why)**, done, files, how to verify, remaining. Commit table optional. No secrets or `.env`.

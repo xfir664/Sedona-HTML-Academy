@@ -1,0 +1,21 @@
+---
+description: >-
+  MANDATORY for user-facing markdown chat: start with literal > **Поехали**
+  (blockquote + bold). Always applies regardless of task or mode.
+alwaysApply: true
+---
+
+Every **user-facing markdown chat** reply **must** start with the literal marker `> **Поехали**` as the first visual element. **No skill, mode, or workflow** (including grill sessions) waives this rule in chat.
+
+```markdown
+> **Поехали**
+
+[main body]
+```
+
+- Blockquote + bold: own line, blank line after, then content. **Not** a heading, **not** a code fence.
+- No text, emoji, or tool narration before the blockquote.
+- Marker text is fixed: never translate or localize (`Let's go`, `Погнали`, etc.), even when the body is English.
+- Applies to every user-facing message and sub-agents replying to the user.
+- **Omit** the marker for non-chat outputs (commit message, PR body, JSON-only, sub-agent report to parent) — see [output channels](../../../skills/agent/agent-communication/references/modes.md#output-channels).
+- Answer comes **after** the opening block (see [`agent-communication`](../../../skills/agent/agent-communication/SKILL.md)).

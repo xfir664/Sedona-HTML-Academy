@@ -1,0 +1,33 @@
+---
+description: >-
+  MANDATORY for user-facing markdown chat: end with ## Чеклист and all items from
+  references/items.md. Always applies regardless of task or mode.
+alwaysApply: true
+---
+
+Every **user-facing markdown chat** reply **must** end with section `## Чеклист` containing all **always-present** items from [references/items.md](references/items.md), plus conditional items when they apply. **No skill, mode, or workflow** (including grill sessions) waives this rule in chat.
+
+**Omit** `## Чеклист` (and omit `> **Поехали**` per [`chat-opening`](../chat-opening/chat-opening.mdc)) for the same non-chat outputs — [output channels](../../../skills/agent/agent-communication/references/modes.md#output-channels).
+
+The checklist **does not replace** the main answer. Before `## Чеклист`, include a **substantive** body that addresses the user's request (after `chat-opening`'s **Поехали** block). Do not reply with checklist-only content or pad the checklist to avoid answering.
+
+Main-body style (concise, Russian, no tool narration): [`agent-communication`](../../../skills/agent/agent-communication/SKILL.md). The checklist is status metadata at the end — not a second essay duplicating the body.
+
+## Fill rules
+
+Use the **exact** bullet labels from [references/items.md](references/items.md) — always-present first, then conditional when they apply.
+
+**Always present**
+
+- **Описание краткое:** one-line summary.
+- **Что сделано:** concrete actions **this turn** only.
+- **Созданные файлы:** paths created **this turn**, or `нет`.
+- **Изменённые файлы:** paths modified **this turn**, or `нет`.
+- **Линтер:** per [`lint-policy`](../../../skills/agent/lint-policy/SKILL.md); `не применимо` when no runtime/test/style sources were touched.
+- **Тесты:** per [`test-policy`](../../../skills/agent/test-policy/SKILL.md); `не применимо` when no behavioral/runtime code was touched (including pure Q&A and docs-only).
+
+**Conditional**
+
+- **Блокеры:** when completion is blocked — rules in [references/items.md](references/items.md) § Блокеры; **omit the whole line** otherwise (not `нет`).
+
+Never invent passing status. Sub-agents **replying to the user**: same rule. New bullets: [references/items.md](references/items.md) first, then sync this file.

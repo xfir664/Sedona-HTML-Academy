@@ -1,0 +1,42 @@
+---
+description: Conventions for SCSS files — tokens, mixins, variables
+globs: "**/*.scss"
+alwaysApply: false
+---
+
+# SCSS Conventions
+
+## Design tokens
+
+Tokens live in `_tokens.scss` as CSS Custom Properties (`:root { --c-blue-600: #2563eb; }`).
+
+Use in styles: `color: var(--c-blue-600);`, `padding: var(--spacing-md);`.
+
+Do NOT hardcode colors, spacing, shadows, radii — use tokens.
+
+## Breakpoints
+
+SCSS variables in `var.scss`: `$breakpoint-mobile: 320px`, `$breakpoint-tablet: 768px`, `$breakpoint-desktop: 1440px`.
+
+CSS Custom Properties do NOT work in `@media`. Use SCSS variables or mixins only.
+
+## Mixins
+
+Folder `mixins/` with `_index.scss`. Import: `@use "@/assets/styles/mixins" as *;`.
+
+Available mixins:
+- `font-face($family, $weight, $style, $src, $formats)` — web fonts
+- `interactive-colors($color, $bg, $bg-hover, $bg-click, $color-active, $bg-active)` — interactive states
+- `responsive-font($mob, $tab, $desk)` — responsive font size
+- `responsive-line-height($mob, $tab, $desk)` — responsive line-height
+- `typography-variant($map)` — typography from SCSS map
+
+## Component configs
+
+`_config.scss` next to `.vue`. SCSS map with variants. Keys: `color`, `bg`, `bg-hover`, `bg-click`, `color-active`, `bg-active`, `size-mob/tab/desk`, `lh-mob/tab/desk`.
+
+## New variant
+
+1. Add a key to the map in `_config.scss`
+2. Add the value to the TypeScript `variant` prop
+3. Class `.component--name` is generated via `@each`

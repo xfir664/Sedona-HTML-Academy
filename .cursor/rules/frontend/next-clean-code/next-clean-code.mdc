@@ -1,0 +1,43 @@
+---
+description: Clean code Next — src/ paths, React, MobX, imports
+alwaysApply: true
+---
+
+# Clean code (Next)
+
+Shared rules: `rules/frontend/clean-code-core/clean-code-core.mdc` (on deploy — in `.cursor/rules/`).
+
+## File organization
+
+- Reusable pure functions → `src/utils/` (`debounce.ts`, `throttle.ts`)
+- Custom hooks → `src/hooks/` (`useApi.ts`, `useBreakpoint.ts`)
+- Shared types → `src/types/`
+
+## Colocation (Next)
+
+- UI: `src/components/UI/MyName/`.
+- Feature with local files (`fields.ts`, `useFeature.ts`, `_config.scss`): `…/ProductCard/ProductCard.tsx` + neighbors.
+- While everything is one file — do not create a folder for its own sake.
+
+## React / Next
+
+- Server Components by default; `"use client"` only for interactivity/state
+- MobX components in `observer()` (mobx-react-lite)
+- SCSS Modules (`*.module.scss`), BEM `styles["block__element"]`
+- Business logic in hooks/utils, not JSX
+
+## Length (Next)
+
+- Function / hook / component logic — per shared [`clean-code-core`](../clean-code-core/clean-code-core.mdc): **ESLint first**, default **50** when unset.
+- File-level limits (`max-lines` on `*.tsx`, hooks, components) — only what **project ESLint** defines; otherwise extract subcomponents/hooks before growth hurts review.
+
+## Imports
+
+1. React / Next
+2. Third-party
+3. `@/` internal
+4. Relative
+
+## Naming
+
+- Components: PascalCase (`MyBtn.tsx`); hooks/utils: camelCase (`useApi.ts`)

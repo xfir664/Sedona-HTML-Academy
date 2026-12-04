@@ -1,0 +1,56 @@
+---
+description: Project component registry — names, props, emits, variants. Do not create duplicates.
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# Component registry
+
+## UI components (app/components/UI/)
+
+| Component | Props | Emits | Variants |
+|-----------|--------|-------|----------|
+| MyBtn | type!, disabled?, isActive?, className?, styles?, variant? | click | base, primary, secondary |
+| MyInput | modelValue?, placeholder?, disabled?, required?, variant?, isActive?, className?, styles?, type? | update:modelValue | base, primary, secondary |
+| MySearch | className?, styles?, variant?, disabled? | — | base, primary, secondary |
+| MySelect | className?, styles?, variant?, disabled? | — | base, primary, secondary |
+| MySelectOption | className?, styles?, variant? | — | base, primary, secondary |
+| MyCheckboxInput | disabled?, className?, styles?, variant?, checked? | change | base, primary, secondary |
+| MyRadioInput | className?, styles?, variant?, disabled? | change | base, primary, secondary |
+| MyFileInput | disabled?, styles?, className?, variant?, isActive? | update:modelValue | base, primary, secondary |
+| MyIcon | id?, href?, className?, variant?, disabled?, isActive?, styles? | — | base, primary, secondary |
+| MyLink | href?, target?, variant?, className?, styles?, isActive?, disabled? | — | base, primary, secondary |
+| MyNavLink | to?, variant?, className?, styles?, isActive?, disabled? | — | base, primary, secondary |
+| MyPagination | className?, styles?, variant?, disabled? | click | base, primary, secondary |
+| MyTabs | modelValue!, tabs! | update:modelValue | — |
+| MySwitch | modelValue!, disabled?, label? | update:modelValue | — |
+| MyTooltip | text!, position?("top"\|"bottom"\|"left"\|"right"), delay?(200) | — | — |
+| MyBadge | variant?("primary"\|"success"\|"error"\|"warning"\|"info"), size?("sm"\|"md"), dot? | — | primary, success, error, warning, info |
+| MyTag | variant?("base"\|"primary"\|"success"\|"error"), removable?, size?("sm"\|"md") | remove | base, primary, success, error |
+| MyDropdown | items!, position?("bottom-left"\|"bottom-right") | select | — |
+| MyAccordion | items!, multiple?, modelValue? | update:modelValue | — |
+| MyTable | columns!, rows!, sortKey?, sortOrder?("asc"\|"desc") | sort | — |
+| MyAvatar | src?, name?, size?("sm"\|"md"\|"lg"), variant?("circle"\|"rounded") | — | circle, rounded |
+
+`!` = required, `?` = optional.
+
+Components with `_config.scss` use SCSS variant maps generated via `@each`.
+Components without `_config.scss` are styled directly via CSS Custom Properties.
+
+## Layout components (app/components/Layout/)
+
+| Component | Props | Slots |
+|-----------|--------|-------|
+| AppHeader | — | logo, actions |
+| AppFooter | — | default |
+| AppBreadcrumbs | items! (BreadcrumbItem[]) | — |
+
+## State components (app/components/State/)
+
+| Component | Props | Emits |
+|-----------|--------|-------|
+| AppLoading | variant?("spinner"\|"skeleton"\|"dots"), size?(32) | — |
+| AppError | title!, message?, retryable? | retry |
+| AppEmpty | title!, message?, icon? | — |
+| AppModal | modelValue!, title?, persistent?, maxWidth?("500px") | update:modelValue |
+| AppToast | — (data from useUiStore) | — |

@@ -1,0 +1,91 @@
+---
+description: BFF on Nitro — server/api, createError, runtimeConfig private, errors per util contract
+globs: "server/**/*.{ts,js}"
+alwaysApply: false
+---
+
+# BFF (Nuxt / Nitro)
+
+Shared: [`rules/frontend/bff-core/bff-core.mdc`](../bff-core/bff-core.mdc), [`rules/frontend/public-api-errors/public-api-errors.mdc`](../public-api-errors/public-api-errors.mdc), [`rules/frontend/public-api-errors/references/api-error-contract.md`](../public-api-errors/references/api-error-contract.md), skill `bff-proxy`.
+
+Nitro + client details: [`skills/nuxt-rules/references/nitro-errors.md`](../../../skills/frontend/nuxt-rules/references/nitro-errors.md).
+
+## Paths
+
+- Handlers: `server/api/<resource>.<method>.ts` (`.get.ts`, `.post.ts`, …)
+- Shared: `server/utils/` — map/log upstream (`upstream-proxy`, `public-error`)
+- Middleware/plugins: `server/middleware/`, `server/plugins/` — do not mix with business error mapping
+
+## Upstream URL
+
+`useRuntimeConfig().<privateKey>` (e.g. `fastApiUrl`) — **not** `runtimeConfig.public`.
+
+## Errors (server)
+
+**Log** — full upstream / `catch`; **response** — public JSON only ([`api-error-contract.md`](../public-api-errors/references/api-error-contract.md)).
+
+```typescript
+if (!res.ok) {
+  const body = await res.json().catch(() => ({}));
+  const technical = extractUpstreamMessage(body, "");
+  logUpstreamProxyError("resource", res.status, { status: res.status, body });
+  throw createError({
+    statusCode: res.status,
+    message: toPublicUpstreamMessage(res.status, technical),
+  });
+}
+```
+
+- **422:** normalize validation into `data.errors` (`Record<string, string[]>`), general `message` per contract; pure map + unit test — do not forward raw Nest/Laravel body.
+- **Non-HTTP** (`fetch` throw, parse): `toPublicError(cause, "…", 502)` after server log.
+
+**Without** `app.config.errorHandlers` and layer `ValidationError` classes — only `createError` + util contract.
+
+## Client
+
+`useApi()` / `useApiFetch()` with empty or same-origin `baseURL` → `/api/...`.
+
+Errors: [`public-api-errors.mdc`](../public-api-errors/public-api-errors.mdc) — `getPublicClientErrorMessage(err)`; for forms on 422 — `err.data?.errors`; 401 redirect in composable/page, not global interceptor.
+
+## Route rules and cache (Nitro)
+
+Declarative in **`nuxt.config.ts` → `nitro.routeRules`** (template already sets security headers on `"/**"`). Do not duplicate the same headers in every handler.
+
+```typescript
+export default defineNuxtConfig({
+  nitro: {
+    routeRules: {
+      "/api/catalog/**": { swr: 300 }, // read-only GET catalog — SWR, not for POST/auth
+      "/api/auth/**": { cache: false },
+      "/old-path": { redirect: "/new-path" },
+    },
+  },
+});
+```
+
+| Key | When on BFF |
+|------|----------------|
+| `headers` | Security, `cache-control` on static/proxy |
+| `redirect` | Canonical URL, legacy paths (see also `seo.md`) |
+| `swr` / `cache` | **Idempotent GET** only, no personal data; **do not** cache `/api/auth/**`, mutations, responses with Set-Cookie |
+| `cache: false` | Realtime, webhooks, side-effect POST |
+| `proxy` | Rare — prefer explicit handler + upstream map |
+
+Handler-level cache (`defineCachedEventHandler` / upstream fetch cache) — only if route rule is insufficient; **responses ≥400 are not cached** (Nitro/ocache). BFF errors still via `createError`, not success JSON.
+
+Upstream ideas: skill `nitro` (`references/core-routing.md`, `core-cache.md`) — Nitro v3 API; in Nuxt 3/4 `routeRules` syntax is the same, handlers — `h3` + `createError`.
+
+## BFF smoke tier (agent / CI sanity)
+
+Quick walk of **all** `server/api/**/*.{ts,js}` — not a replacement for contract specs (422, auth, seams):
+
+1. Discover file routes (`*.get.ts` → GET `/api/...`).
+2. Dev/preview must listen on same origin as `playwright.config` `baseURL`.
+3. Playwright `request` with `failOnStatusCode: false`; POST — minimal `{}` or typed fixture.
+4. Classify: **404** on existing file — bug; **500** — bug; **401/403/422** on protected/validation — expected without credentials.
+
+Details and boundaries vs API integration: [`rules/frontend/testing-core/references/playwright-testing-notes.md`](../testing-core/references/playwright-testing-notes.md) § BFF smoke; contract examples — [`e2e-and-api.md`](../../../skills/frontend/nuxt-rules/references/e2e-and-api.md).
+
+## Tests
+
+Pure: `server/utils/*.spec.ts`. Do not import `.get.ts` / `.post.ts` in Vitest.

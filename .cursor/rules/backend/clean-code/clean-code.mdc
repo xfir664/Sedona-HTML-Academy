@@ -1,0 +1,71 @@
+---
+description: Backend clean code — ESLint-first function size, colocation, DRY (NestJS stack)
+globs:
+alwaysApply: true
+---
+
+# Clean Code Rules (backend)
+
+Stack defaults below target the **NestJS template** (`src/**`, `tests/**` where lint applies).
+
+## Function length
+
+Shared policy: `rules/frontend/clean-code-core/clean-code-core.mdc` (on deploy — in `.cursor/rules/`).
+
+- Backend runtime (`src/**/*.ts`, tests where lint applies) — follow **project ESLint**; default **50** per method when unset.
+- When near or over the effective limit: private helpers in `src/{module}/helpers/` or smaller methods — not ad-hoc limits that fail `pnpm lint:check`.
+
+## File Organization
+
+- One class/module per file
+- One responsibility per file
+- Shared utility functions (**2+ domain modules**) → `src/utils/` with **kebab-case** filenames (`format-date.ts`, `parse-order-id.ts`)
+- Shared types/interfaces (**2+ domain modules**) → `src/types/`
+
+## DRY (Don't Repeat Yourself)
+
+When a type, interface, function, or constant is reused:
+
+- **One domain module** (e.g. service + controller in `orders/`) → keep in `src/{module}/` (same file, `helpers/`, or colocated next to owner); **not** global `src/utils/` / `src/types/` / `src/common/`
+- **2+ domain modules** → shared:
+  - Utils → `src/utils/`
+  - Types → `src/types/`
+  - DTOs → `src/common/dto/` (if cross-module)
+  - Constants → `src/common/constants/`
+
+**Do not** put single-module code in `src/utils/` / `src/types/` / `src/common/` — see colocation below.
+
+## Private code colocation
+
+1. Helper needed by **only** one function/service → keep **close** (same file; if extracted to its own file — owner's **module directory**).
+2. Code used within **one domain module only** → inside `src/{module}/` (same file, `helpers/`, next to `*.service.ts`), **not** global `src/utils/`.
+3. When **2+ domain modules** need it — move to shared (`src/utils/`, `src/types/`, `src/common/…`).
+
+## Comments and Documentation
+
+- **JSDoc** for all exported classes, functions, and types
+- Describe **what** the function does and **what** it returns
+- No obvious comments ("increment counter", "return result")
+- Complex logic → explain **why**, not **what**
+
+## Stack (NestJS template)
+
+### Imports
+
+- Group imports in order:
+  1. NestJS / Node.js built-in
+  2. Third-party packages
+  3. Internal modules (absolute paths)
+  4. Relative imports
+
+### Error handling
+
+- Use NestJS built-in HTTP exceptions
+- Never swallow errors with empty catch blocks
+- Log errors with context (use `Logger` with class name)
+
+### Naming
+
+- Boolean variables: prefix with `is`, `has`, `can`, `should` (`isActive`, `hasPermission`)
+- Arrays: plural nouns (`users`, `items`)
+- Functions: verb + noun (`getUser`, `createOrder`, `validateInput`)

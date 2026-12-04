@@ -1,31 +1,38 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
 dist
-dist-ssr
-*.local
 
-raw/**
-!raw/**/*.md
-!raw/img/
-!raw/img/icons
-!raw/fonts
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# Node dependencies
 node_modules
+
+# Logs (keep README)
+logs/*
+!logs/README.md
+*.log
+
+# Misc
+.stylelintcache
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Local scripts
+_localScripts/*
+!_localScripts/README.md
+
+# Graphify index (local AST graph)
+graphify-out/*
+!graphify-out/README.md
+
+# Server file logs (optional)
+server/logs/*
+!server/logs/README.md

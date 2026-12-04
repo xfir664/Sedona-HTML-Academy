@@ -1,49 +1,99 @@
-# Данный проект в рамках обучения без использования инструментов от HTML-Academy!
+# Название проекта
 
-## Далее ниже идет с readme файла от HTML-Academy
+> **МЕНЯТЬ ПРИ НОВОМ** — заголовок и блок описания ниже.
 
-## Сборка ReactTS + Redux
+**Краткое описание проекта** (1–2 предложения: для кого сайт, что на витрине). **МЕНЯТЬ ПРИ НОВОМ.**
 
-# Личный проект «Седона»
-
-- Студент: [Alexey Krivoy](https://up.htmlacademy.ru/htmlcss/38/user/2298933).
-- Наставник: [Анна Лисененкова](https://htmlacademy.ru/profile/ankhena).
+Песочница Nuxt в монорепо `.new-ai-rules` ([`output/client`](./)). Стек: **Nuxt 4**, Vue 3, Pinia, pnpm, SCSS-токены, **@nuxt/ui** и модули из `package.json`.
 
 ---
 
-_Не удаляйте и не обращайте внимание на файлы:_<br>
-_`.editorconfig`, `.gitattributes`, `.gitignore`, `Contributing.md`, `Readme.md`._
+## Быстрый старт
+
+```bash
+pnpm install
+pnpm dev          # dev-сервер (порт — nuxt.config / NUXT_DEV_PORT)
+pnpm build
+pnpm preview
+```
+
+Проверки:
+
+```bash
+pnpm lint:check
+pnpm stylelint:check
+pnpm format:check
+```
+
+Скрипты репозитория — [`projectScripts/`](projectScripts/README.md). Личные разовые — [`_localScripts/`](_localScripts/README.md) (в git только README).
 
 ---
 
-### Памятка
+## Документация
 
-#### 1. Зарегистрируйтесь на Гитхабе
+Полный индекс: [**docs/README.md**](docs/README.md)
 
-Если у вас ещё нет аккаунта на [github.com](https://github.com/join), скорее зарегистрируйтесь.
+### Планирование и обратная связь
 
-#### 2. Создайте форк
+| Маршрут | Содержание |
+|---------|------------|
+| [docs/planning/PLAN.md](docs/planning/PLAN.md) | Backlog, статус задач |
+| [docs/feedback/README.md](docs/feedback/README.md) | Заметки и обсуждение: client, [`.cursor/`](.cursor/README.md), канон |
+| [docs/feedback/TEMPLATE.md](docs/feedback/TEMPLATE.md) | Шаблон → `docs/feedback/entries/` |
 
-[Откройте мастер-репозиторий](https://github.com/htmlacademy-htmlcss/2298933-sedona-38) и нажмите кнопку «Fork» в правом верхнем углу. Репозиторий из Академии скопируется в ваш аккаунт.
+### Репозиторий и Nitro
 
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/29037949-67a635d6-7bae-11e7-9f2f-1a48fde231b9.jpg">
+| Маршрут | Содержание |
+|---------|------------|
+| [docs/repo/architecture.md](docs/repo/architecture.md) | Корень: `configs`, `_mockData`, tooling |
+| [docs/repo/server.md](docs/repo/server.md) | `server/`, BFF, ошибки |
+| [docs/repo/modules/README.md](docs/repo/modules/README.md) | Nuxt-модули (@nuxt/ui, image, skeleton, …) |
+| [docs/repo/canon-rules.md](docs/repo/canon-rules.md) | Правила frontend / Nitro из `rules/` |
+| [docs/repo/theme-strategy.md](docs/repo/theme-strategy.md) | Стратегия темы (токены vs color-mode) |
+| [docs/repo/color-mode.md](docs/repo/color-mode.md) | Практика `useColorMode` |
+| [docs/repo/README.md](docs/repo/README.md) | Обзор раздела |
 
-Получится вот так:
+### Приложение (`app/`)
 
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/29037953-6a8a7384-7bae-11e7-83ac-59603b1d696c.jpg">
+| Маршрут | Содержание |
+|---------|------------|
+| [docs/app/colocation-naming.md](docs/app/colocation-naming.md) | Именование модулей |
+| [docs/app/components-structure.md](docs/app/components-structure.md) | Компоненты и colocation |
+| [docs/app/scripts-structure.md](docs/app/scripts-structure.md) | Pure functions |
+| [docs/app/composables-and-stores-structure.md](docs/app/composables-and-stores-structure.md) | Composables и stores |
+| [docs/app/assets.md](docs/app/assets.md) | `assets/`: svg, sprite, images |
+| [docs/app/styles.md](docs/app/styles.md) | SCSS, токены, stylelint |
+| [docs/app/README.md](docs/app/README.md) | Обзор раздела |
 
-#### 3. Клонируйте репозиторий на свой компьютер
-
-Будьте внимательны: нужно клонировать свой репозиторий (форк), а не репозиторий Академии. Нажмите кнопку «Clone or download», а затем «Open in Desktop», чтобы клонировать репозиторий через программу [GitHub Desktop](https://desktop.github.com):
-
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/29037955-6c20c16c-7bae-11e7-9e1a-c52010042976.jpg">
-
-Программа клонирует репозиторий на ваш компьютер и подготовит всё необходимое для старта работы.
-
-#### 4. Начинайте обучение!
+Код-эталон: `app/components/example/`. Карта SCSS-файлов: [app/assets/styles/README.md](app/assets/styles/README.md).
 
 ---
 
-<a href="https://htmlacademy.ru/intensive/htmlcss"><img align="left" width="50" height="50" alt="HTML Academy" src="https://up.htmlacademy.ru/static/img/intensive/htmlcss/logo-for-github-2.png"></a>
+## Структура репозитория
 
-Репозиторий создан для обучения на профессиональном онлайн‑курсе «[HTML и CSS. Профессиональная вёрстка сайтов](https://htmlacademy.ru/intensive/htmlcss)» от [HTML Academy](https://htmlacademy.ru).
+```text
+client/
+├── app/              # UI, pages, composables, scripts, stores, assets
+├── server/           # Nitro (BFF)
+├── .cursor/          # rules/skills (деплой)
+├── docs/             # planning/ · feedback/ · repo/ · app/
+├── configs/          # фрагменты nuxt.config
+├── projectScripts/   # pnpm-скрипты
+├── _localScripts/ · _mockData/ · tests/
+└── nuxt.config.ts
+```
+
+Детали по каждой папке — [docs/repo/architecture.md](docs/repo/architecture.md).
+
+---
+
+## Канон rules
+
+Сводка для client: [docs/repo/canon-rules.md](docs/repo/canon-rules.md). Пути Nuxt: `rules/clean-code/references/nuxt-paths.md`. Nest для витрины не обязателен.
+
+---
+
+## Внешние ссылки
+
+- [Nuxt docs](https://nuxt.com/docs)
+- Каталог модулей: `output/nuxt-modules-catalog/MODULES.md`
