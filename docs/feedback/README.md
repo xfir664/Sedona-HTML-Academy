@@ -66,3 +66,5 @@ Rules/skills для Cursor лежат в **[`.cursor/`](../../.cursor/)** у к�
 | Иконки: бенчмарк sprite vs svgo, rule/skill    | [entries/2026-12-06-agent-icons-sprite-vs-svgo.md](./entries/2026-12-06-agent-icons-sprite-vs-svgo.md) |
 | Растр: оптимизация, `@nuxt/image`, rule/skill  | [entries/2026-12-06-agent-raster-images.md](./entries/2026-12-06-agent-raster-images.md)               |
 | Шрифты: `@nuxt/fonts` vs `fonts.scss`          | [entries/2026-12-06-agent-fonts.md](./entries/2026-12-06-agent-fonts.md)                               |
+| Документация `nuxt-svgo` (query, dts, SVGO)    | [entries/2026-12-06-docs-nuxt-svgo.md](./entries/2026-12-06-docs-nuxt-svgo.md)                         |
+| Sandbox: страницы-памятки по модулям           | [entries/2026-12-06-sandbox-module-playground.md](./entries/2026-12-06-sandbox-module-playground.md)   |

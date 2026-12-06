@@ -4,6 +4,6 @@ SVG для **nuxt-svgo**: файлы `*.svg` в этой папке авто-и�
 
 Конфиг: `svgo.autoImportPath: "~/assets/icons"` в `nuxt.config.ts`.
 
-Спрайт (отдельная папка): `app/assets/sprite/` → `@nuxtjs/svg-sprite`, `svgSprite.input: "~/assets/sprite"`.
+Спрайт: `app/assets/sprite/svg/` → `@nuxtjs/svg-sprite` (см. `app/assets/sprite/README.md`).
 
 Выбор sprite vs svgo: [docs/feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md](../../../docs/feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md).

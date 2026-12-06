@@ -9,7 +9,7 @@
 
 В `nuxt.config.ts` (актуально):
 
-- `@nuxtjs/svg-sprite` → `~/assets/sprite`
+- `@nuxtjs/svg-sprite` → `~/assets/sprite/svg` (вывод в `gen/`)
 - `nuxt-svgo` → `~/assets/icons` (спрайт вынесен в соседнюю папку)
 
 Сейчас header всё ещё тянет SVG из `public/img/icons/` через `<img>`. Перед фиксацией rule/skill для агента нужно **измерить**, что выгоднее по размеру и памяти для типичного набора Sedona.

@@ -1,5 +1,7 @@
+import type { NavLink } from "../_interface/nav-link";
+
 /** Пункты главного меню header. */
-export const headerNavLinks = [
+export const headerNavLinks: NavLink[] = [
 	{
 		label: "Главная",
 		to: "/",

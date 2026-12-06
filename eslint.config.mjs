@@ -1,8 +1,30 @@
 // @ts-check
+import tsParser from "@typescript-eslint/parser";
 import eslintConfigPrettier from "eslint-config-prettier";
 import withNuxt from "./.nuxt/eslint.config.mjs";
 
-const lineRule = (max) => [
+// Парсинг TS в колокации компонентов (_constants, _interface, …) и app/scripts.
+const colocatedTypeScriptParse = {
+	name: "project/colocated-typescript-parse",
+	files: [
+		"app/components/**/*.ts",
+		"app/scripts/**/*.ts",
+		"app/types/**/*.d.ts",
+	],
+	languageOptions: {
+		parser: tsParser,
+		parserOptions: {
+			ecmaVersion: "latest",
+			sourceType: "module",
+		},
+	},
+	rules: {
+		// Имена параметров в типах/интерфейсах — документация, не реальные аргументы.
+		"no-unused-vars": ["error", { args: "none" }],
+	},
+};
+
+const lineRule = max => [
 	"error",
 	{ max, skipBlankLines: true, skipComments: true },
 ];
@@ -56,4 +78,8 @@ const projectLimits = [
 	},
 ];
 
-export default withNuxt(eslintConfigPrettier, ...projectLimits);
+export default withNuxt(
+	eslintConfigPrettier,
+	...projectLimits,
+	colocatedTypeScriptParse
+);

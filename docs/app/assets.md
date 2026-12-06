@@ -10,7 +10,9 @@
 app/assets/
 ├── styles/          # глобальный SCSS → docs/app/styles.md
 ├── icons/           # nuxt-svgo: компоненты из *.svg
-├── sprite/          # @nuxtjs/svg-sprite: один спрайт
+├── sprite/
+│   ├── svg/         # @nuxtjs/svg-sprite: исходники
+│   └── gen/         # сгенерированный спрайт (авто)
 └── imgs/            # растровые через import / NuxtImg
 ```
 
@@ -24,8 +26,8 @@ app/assets/
 
 ## `sprite/` (@nuxtjs/svg-sprite)
 
-- Один SVG-sprite из `app/assets/sprite/`.
-- `svgSprite.input: "~/assets/sprite"`.
+- Исходники в `app/assets/sprite/svg/`; сборка в `app/assets/sprite/gen/`.
+- `svgSprite.input: "~/assets/sprite/svg"`, `output: "~/assets/sprite/gen"`.
 - Когда: много однотипных UI-иконок на страницах.
 
 Бенчмарк и выбор sprite vs svgo для агента: [feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md](../feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md).

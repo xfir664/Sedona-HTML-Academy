@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import LogoSedona from "~/assets/imgs/logo.svg?component";
 
-import { headerNavLinks } from "./navLinks";
+import { headerNavLinks } from "./_constants/header-nav-links";
 
 const route = useRoute();
 
 const favoriteCount = 12;
-
-const navLinks = headerNavLinks;
 </script>
 
 <template>
@@ -25,7 +23,7 @@ const navLinks = headerNavLinks;
 				<nav class="app-header__nav" aria-label="Основная навигация">
 					<ul class="app-header__menu">
 						<li
-							v-for="item in navLinks"
+							v-for="item in headerNavLinks"
 							:key="item.label"
 							class="app-header__menu-item"
 						>

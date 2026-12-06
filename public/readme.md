@@ -12,7 +12,7 @@
 
 - Исходники с обработкой → [`app/assets/`](../app/assets) (import, hash в build).
 - SVG для компонентов → `app/assets/icons/` + nuxt-svgo (см. `nuxt.config`, `app/assets/icons/README.md`).
-- Спрайт иконок → `app/assets/sprite/` (модуль svg-sprite).
+- Спрайт иконок → `app/assets/sprite/svg/` (модуль svg-sprite).
 
 ## Правила
 

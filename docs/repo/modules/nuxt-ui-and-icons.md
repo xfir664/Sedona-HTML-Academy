@@ -28,7 +28,7 @@ SVG из `app/assets/icons/` как компоненты:
 
 ## `@nuxtjs/svg-sprite`
 
-Иконки в `app/assets/sprite/` → один спрайт. Config: `svgSprite.input: "~/assets/sprite"`.
+Иконки в `app/assets/sprite/svg/` → спрайт в `gen/`. Config: `svgSprite.input: "~/assets/sprite/svg"`.
 
 Выбор: **Icon** для UI и каталога Iconify; **svgo** для кастомных SVG-марок; **sprite** для плотных наборов иконок.
 

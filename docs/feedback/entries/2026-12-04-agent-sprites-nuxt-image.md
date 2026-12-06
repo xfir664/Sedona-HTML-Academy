@@ -12,7 +12,7 @@
 ## Наблюдение
 
 - Доки модулей уже есть: [nuxt-image.md](../../repo/modules/nuxt-image.md), [nuxt-ui-and-icons.md](../../repo/modules/nuxt-ui-and-icons.md), индекс [modules/README.md](../../repo/modules/README.md).
-- Спрайт: `svgSprite.input: "~/assets/sprite"`.
+- Спрайт: `svgSprite.input: "~/assets/sprite/svg"`.
 - svgo: `autoImportPath: "~/assets/icons"` → Vue-компоненты из SVG (`search.svg`, `heart.svg` и т.д.).
 - Растр: гайд рекомендует `<NuxtImg>` с `alt`, `sizes`, lazy.
 
@@ -30,7 +30,7 @@
 
 | Тип                                   | Инструмент           | Путь / API                                             | Когда                          |
 | ------------------------------------- | -------------------- | ------------------------------------------------------ | ------------------------------ |
-| Иконка UI (много повторов, один цвет) | `@nuxtjs/svg-sprite` | `app/assets/sprite/*.svg` → `<SvgIcon name="…" />`     | Меню, соцсети, декор из макета |
+| Иконка UI (много повторов, один цвет) | `@nuxtjs/svg-sprite` | `app/assets/sprite/svg/*.svg` → `<SvgIcon name="…" />` | Меню, соцсети, декор из макета |
 | Логотип / сложный SVG как компонент   | `nuxt-svgo`          | `app/assets/icons/*.svg`                               | Автоимпорт компонента          |
 | Иконка из каталога (dev/admin)        | `@nuxt/icon`         | `Icon name="mdi:…"`                                    | Не Sedona-макет / sandbox      |
 | Фото, hero, контентные JPG/PNG/WebP   | `@nuxt/image`        | `<NuxtImg src="/…" width height alt loading="lazy" />` | Каталог, промо, subscribe bg   |
@@ -40,14 +40,14 @@
 
 ```ts
 // nuxt.config.ts (фрагмент)
-svgSprite: { input: "~/assets/sprite" },
+svgSprite: { input: "~/assets/sprite/svg", output: "~/assets/sprite/gen" },
 svgo: { autoImportPath: "~/assets/icons" },
 modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/svg-sprite", "@nuxt/icon"],
 ```
 
 ### Правила для агента
 
-1. **Новые иконки из Figma** — повторяющиеся UI → `app/assets/sprite/`; одиночные марки → `app/assets/icons/` (svgo). Имя файла = kebab-case (не дублировать в `public/img/icons/` без причины).
+1. **Новые иконки из Figma** — повторяющиеся UI → `app/assets/sprite/svg/`; одиночные марки → `app/assets/icons/` (svgo). Имя файла = kebab-case (не дублировать в `public/img/icons/` без причины).
 2. **Растровые экспорты Figma** — `public/img/…` или `app/assets/imgs/` + **`<NuxtImg>`** с явными `width`/`height`/`alt`.
 3. **Внешние URL** — `image.domains` / remote patterns в `nuxt.config` (см. [nuxt-image.md](../../repo/modules/nuxt-image.md)).
 4. **a11y** — `alt=""` только для декора; смысловые иконки — `aria-label` на кнопке/ссылке.

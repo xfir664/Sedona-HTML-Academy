@@ -57,11 +57,22 @@ export default defineNuxtConfig({
 	},
 
 	svgSprite: {
-		input: "~/assets/sprite",
+		// Источники только в svg/; gen/ — вывод модуля (не сканировать вместе с input).
+		input: "~/assets/sprite/svg",
+		output: "~/assets/sprite/gen",
+		// iconsPath: false ломает dev: useSprite.dev импортирует #svg-sprite-icons (баг/ограничение модуля).
+		// Чтобы скрыть витрину на проде — $production.routeRules для /_icons (редирект/404), не iconsPath: false.
+	},
+
+	$production: {
+		routeRules: {
+			"/_icons": { redirect: { to: "/", statusCode: 404 } },
+		},
 	},
 
 	svgo: {
 		autoImportPath: "~/assets/icons",
+		dts: true,
 	},
 
 	stylelint: {
@@ -70,11 +81,10 @@ export default defineNuxtConfig({
 
 	devtools: { enabled: true },
 
-	vite: {
-		dev: {
-			sourcemap: {
-				css: true,
-			},
+	// Sourcemap для CSS в dev (канон Nuxt 4). WARN css.devSourcemap (x2) может идти от модуля/Nuxt, не от этого блока.
+	dev: {
+		sourcemap: {
+			css: true,
 		},
 	},
 });
