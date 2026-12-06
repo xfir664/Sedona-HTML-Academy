@@ -1,20 +1,13 @@
 <script setup lang="ts">
+import LogoSedona from "~/assets/imgs/logo.svg?component";
+
+import { headerNavLinks } from "./navLinks";
+
 const route = useRoute();
 
 const favoriteCount = 12;
 
-const navLinks = [
-	{
-		label: "Главная",
-		to: "/",
-		isActive: path => path === "/",
-	},
-	{
-		label: "Гостиницы",
-		to: "/catalog",
-		isActive: path => path.startsWith("/catalog"),
-	},
-];
+const navLinks = headerNavLinks;
 </script>
 
 <template>
@@ -26,13 +19,7 @@ const navLinks = [
 					to="/"
 					aria-label="Седона — на главную"
 				>
-					<img
-						class="app-header__logo-img"
-						src="/img/logo/sedona.svg"
-						width="140"
-						height="70"
-						alt=""
-					/>
+					<LogoSedona class="app-header__logo-img" aria-hidden="true" />
 				</NuxtLink>
 
 				<nav class="app-header__nav" aria-label="Основная навигация">
@@ -59,13 +46,7 @@ const navLinks = [
 			<div class="app-header__user">
 				<div class="app-header__actions">
 					<button class="app-header__icon-btn" type="button" aria-label="Поиск">
-						<img
-							class="app-header__icon"
-							src="/img/icons/search.svg"
-							width="20"
-							height="20"
-							alt=""
-						/>
+						<SvgoSearch class="app-header__icon" aria-hidden="true" />
 					</button>
 
 					<NuxtLink
@@ -73,13 +54,7 @@ const navLinks = [
 						to="/catalog"
 						aria-label="Избранное"
 					>
-						<img
-							class="app-header__icon"
-							src="/img/icons/heart.svg"
-							width="20"
-							height="20"
-							alt=""
-						/>
+						<SvgoHeart class="app-header__icon" aria-hidden="true" />
 						<span class="app-header__badge" aria-hidden="true">
 							{{ favoriteCount > 99 ? "99+" : favoriteCount }}
 						</span>
