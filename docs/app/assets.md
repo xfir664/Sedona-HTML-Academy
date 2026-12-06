@@ -9,24 +9,28 @@
 ```text
 app/assets/
 ├── styles/          # глобальный SCSS → docs/app/styles.md
-├── svg/             # nuxt-svgo: компоненты из SVG
-├── icons/sprite/    # @nuxtjs/svg-sprite: один спрайт
+├── icons/           # nuxt-svgo: компоненты из *.svg
+├── sprite/          # @nuxtjs/svg-sprite: один спрайт
 └── imgs/            # растровые через import / NuxtImg
 ```
 
-## `svg/` (nuxt-svgo)
+Подробнее про иконки: [app/assets/icons/README.md](../../app/assets/icons/README.md).
 
-- Файлы в `app/assets/svg/*.svg` авто-импортируются как Vue-компоненты.
-- `nuxt.config`: `svgo.autoImportPath: "~/assets/svg"`.
-- Использование: положить `icon-cart.svg`, в шаблоне `<IconCart />` (имя из файла).
-- Для иконок из дизайн-системы UI предпочтительнее [`@nuxt/icon`](../../docs/repo/modules/nuxt-ui-and-icons.md) — не дублировать всё в svg без нужды.
+## `icons/` (nuxt-svgo)
 
-## `icons/sprite/`
+- Файлы в `app/assets/icons/*.svg` авто-импортируются как Vue-компоненты (префикс по умолчанию `svgo`).
+- `nuxt.config`: `svgo.autoImportPath: "~/assets/icons"`.
+- Логотип / одиночные SVG-марки; для плотного набора UI-иконок см. `sprite/`.
 
-- Один SVG-sprite из папки `app/assets/icons/sprite/`.
-- `svgSprite.input: "~/assets/icons/sprite"`.
-- В шаблоне — по доке модуля (`<svg-icon name="…" />` или аналог из README пакета).
-- Когда: много однотипных иконок, один HTTP-запрос; иначе svgo или Nuxt Icon.
+## `sprite/` (@nuxtjs/svg-sprite)
+
+- Один SVG-sprite из `app/assets/sprite/`.
+- `svgSprite.input: "~/assets/sprite"`.
+- Когда: много однотипных UI-иконок на страницах.
+
+Бенчмарк и выбор sprite vs svgo для агента: [feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md](../feedback/entries/2026-12-06-agent-icons-sprite-vs-svgo.md).
+
+Для иконок UI-кита предпочтительнее [`@nuxt/icon`](../../docs/repo/modules/nuxt-ui-and-icons.md) — не дублировать всё в assets без нужды.
 
 ## `imgs/`
 

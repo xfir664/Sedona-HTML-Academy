@@ -1,29 +1,18 @@
 <script setup lang="ts">
-type NavLink = {
-	label: string;
-	to: string | { path: string; hash?: string };
-	isActive: (path: string) => boolean;
-};
-
 const route = useRoute();
 
 const favoriteCount = 12;
 
-const navLinks: NavLink[] = [
+const navLinks = [
 	{
 		label: "Главная",
 		to: "/",
-		isActive: (path) => path === "/",
-	},
-	{
-		label: "О Седоне",
-		to: { path: "/", hash: "#about" },
-		isActive: () => false,
+		isActive: path => path === "/",
 	},
 	{
 		label: "Гостиницы",
 		to: "/catalog",
-		isActive: (path) => path.startsWith("/catalog"),
+		isActive: path => path.startsWith("/catalog"),
 	},
 ];
 </script>
@@ -32,7 +21,11 @@ const navLinks: NavLink[] = [
 	<header class="app-header">
 		<div class="app-header__inner">
 			<div class="app-header__start">
-				<NuxtLink class="app-header__logo" to="/" aria-label="Седона — на главную">
+				<NuxtLink
+					class="app-header__logo"
+					to="/"
+					aria-label="Седона — на главную"
+				>
 					<img
 						class="app-header__logo-img"
 						src="/img/logo/sedona.svg"
@@ -88,14 +81,12 @@ const navLinks: NavLink[] = [
 							alt=""
 						/>
 						<span class="app-header__badge" aria-hidden="true">
-							{{ favoriteCount }}
+							{{ favoriteCount > 99 ? "99+" : favoriteCount }}
 						</span>
 					</NuxtLink>
 				</div>
 
-				<NuxtLink class="app-header__cta" to="/catalog">
-					Хочу сюда!
-				</NuxtLink>
+				<NuxtLink class="app-header__cta" to="/catalog"> Хочу сюда! </NuxtLink>
 			</div>
 		</div>
 	</header>

@@ -6,8 +6,9 @@
 
 ```vue
 <template>
-  <UIcon name="i-lucide-shopping-cart" class="size-5" />
-  <Icon name="mdi:home" /> <!-- alias, см. доку -->
+	<UIcon name="i-lucide-shopping-cart" class="size-5" />
+	<Icon name="mdi:home" />
+	<!-- alias, см. доку -->
 </template>
 ```
 
@@ -15,19 +16,19 @@
 
 ## `nuxt-svgo`
 
-SVG из `app/assets/svg/` как компоненты:
+SVG из `app/assets/icons/` как компоненты:
 
 ```vue
 <template>
-  <IconLogo class="logo" />
+	<IconLogo class="logo" />
 </template>
 ```
 
-`nuxt.config`: `svgo.autoImportPath: "~/assets/svg"`.
+`nuxt.config`: `svgo.autoImportPath: "~/assets/icons"`.
 
 ## `@nuxtjs/svg-sprite`
 
-Иконки в `app/assets/icons/sprite/` → один спрайт. Config: `svgSprite.input: "~/assets/icons/sprite"`.
+Иконки в `app/assets/sprite/` → один спрайт. Config: `svgSprite.input: "~/assets/sprite"`.
 
 Выбор: **Icon** для UI и каталога Iconify; **svgo** для кастомных SVG-марок; **sprite** для плотных наборов иконок.
 

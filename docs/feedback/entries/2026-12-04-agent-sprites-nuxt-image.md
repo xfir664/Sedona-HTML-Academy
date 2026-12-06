@@ -12,8 +12,8 @@
 ## Наблюдение
 
 - Доки модулей уже есть: [nuxt-image.md](../../repo/modules/nuxt-image.md), [nuxt-ui-and-icons.md](../../repo/modules/nuxt-ui-and-icons.md), индекс [modules/README.md](../../repo/modules/README.md).
-- Спрайт: `svgSprite.input: "~/assets/icons/sprite"` (сейчас в основном `.gitkeep`).
-- svgo: `autoImportPath: "~/assets/svg"` → Vue-компоненты из SVG.
+- Спрайт: `svgSprite.input: "~/assets/sprite"`.
+- svgo: `autoImportPath: "~/assets/icons"` → Vue-компоненты из SVG (`search.svg`, `heart.svg` и т.д.).
 - Растр: гайд рекомендует `<NuxtImg>` с `alt`, `sizes`, lazy.
 
 Агенту не хватает **одного** rule/skill «какой ассет куда».
@@ -28,26 +28,26 @@
 
 ### Матрица выбора (для rule / skill)
 
-| Тип | Инструмент | Путь / API | Когда |
-|-----|------------|------------|--------|
-| Иконка UI (много повторов, один цвет) | `@nuxtjs/svg-sprite` | `app/assets/icons/sprite/*.svg` → `<SvgIcon name="…" />` | Меню, соцсети, декор из макета |
-| Логотип / сложный SVG как компонент | `nuxt-svgo` | `app/assets/svg/` | Автоимпорт компонента |
-| Иконка из каталога (dev/admin) | `@nuxt/icon` | `Icon name="mdi:…"` | Не Sedona-макет / sandbox |
-| Фото, hero, контентные JPG/PNG/WebP | `@nuxt/image` | `<NuxtImg src="/…" width height alt loading="lazy" />` | Каталог, промо, subscribe bg |
-| Мелкий SVG один раз, статика | `public/` | `<img>` или sprite после рефактора | Временно до переноса в sprite |
+| Тип                                   | Инструмент           | Путь / API                                             | Когда                          |
+| ------------------------------------- | -------------------- | ------------------------------------------------------ | ------------------------------ |
+| Иконка UI (много повторов, один цвет) | `@nuxtjs/svg-sprite` | `app/assets/sprite/*.svg` → `<SvgIcon name="…" />`     | Меню, соцсети, декор из макета |
+| Логотип / сложный SVG как компонент   | `nuxt-svgo`          | `app/assets/icons/*.svg`                               | Автоимпорт компонента          |
+| Иконка из каталога (dev/admin)        | `@nuxt/icon`         | `Icon name="mdi:…"`                                    | Не Sedona-макет / sandbox      |
+| Фото, hero, контентные JPG/PNG/WebP   | `@nuxt/image`        | `<NuxtImg src="/…" width height alt loading="lazy" />` | Каталог, промо, subscribe bg   |
+| Мелкий SVG один раз, статика          | `public/`            | `<img>` или sprite после рефактора                     | Временно до переноса в sprite  |
 
 ### Config (уже в проекте)
 
 ```ts
 // nuxt.config.ts (фрагмент)
-svgSprite: { input: "~/assets/icons/sprite" },
-svgo: { autoImportPath: "~/assets/svg" },
+svgSprite: { input: "~/assets/sprite" },
+svgo: { autoImportPath: "~/assets/icons" },
 modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/svg-sprite", "@nuxt/icon"],
 ```
 
 ### Правила для агента
 
-1. **Новые иконки из Figma** — SVG в `app/assets/icons/sprite/`, имя файла = kebab-case, использовать спрайт (не дублировать в `public/img/icons/` без причины).
+1. **Новые иконки из Figma** — повторяющиеся UI → `app/assets/sprite/`; одиночные марки → `app/assets/icons/` (svgo). Имя файла = kebab-case (не дублировать в `public/img/icons/` без причины).
 2. **Растровые экспорты Figma** — `public/img/…` или `app/assets/imgs/` + **`<NuxtImg>`** с явными `width`/`height`/`alt`.
 3. **Внешние URL** — `image.domains` / remote patterns в `nuxt.config` (см. [nuxt-image.md](../../repo/modules/nuxt-image.md)).
 4. **a11y** — `alt=""` только для декора; смысловые иконки — `aria-label` на кнопке/ссылке.
@@ -55,11 +55,11 @@ modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/svg-sprite", "@nuxt/icon"],
 
 ### Skills / docs to wire
 
-| Ресурс | Ссылка |
-|--------|--------|
-| Модуль image | [docs/repo/modules/nuxt-image.md](../../repo/modules/nuxt-image.md) |
-| Sprite + svgo + Icon | [docs/repo/modules/nuxt-ui-and-icons.md](../../repo/modules/nuxt-ui-and-icons.md) |
-| Пути assets | [docs/app/assets.md](../../app/assets.md) |
+| Ресурс                   | Ссылка                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| Модуль image             | [docs/repo/modules/nuxt-image.md](../../repo/modules/nuxt-image.md)                                 |
+| Sprite + svgo + Icon     | [docs/repo/modules/nuxt-ui-and-icons.md](../../repo/modules/nuxt-ui-and-icons.md)                   |
+| Пути assets              | [docs/app/assets.md](../../app/assets.md)                                                           |
 | Nuxt rules (архитектура) | [.cursor/skills/frontend/nuxt-rules/SKILL.md](../../../.cursor/skills/frontend/nuxt-rules/SKILL.md) |
 
 ### Предлагаемые артефакты канона

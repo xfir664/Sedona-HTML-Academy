@@ -57,11 +57,11 @@ export default defineNuxtConfig({
 	},
 
 	svgSprite: {
-		input: "~/assets/icons/sprite",
+		input: "~/assets/sprite",
 	},
 
 	svgo: {
-		autoImportPath: "~/assets/svg",
+		autoImportPath: "~/assets/icons",
 	},
 
 	stylelint: {
