@@ -4,7 +4,7 @@
 // Брейкпоинты — из SCSS-переменных (var.scss), т.к. @media не поддерживает var().
 // ============================================================================
 
-@use "./var.scss" as var;
+// Не @use "./var.scss" as var — namespace «var» перехватывает CSS-функцию var(--token).
 
 *,
 *::before,
@@ -24,7 +24,7 @@ img {
 body {
 	height: 100%;
 	margin: 0;
-	background-color: var(--c-page-bg);
+	background-color: var(--c-body-bg);
 	color: var(--c-text);
 	font-family: var(--font-family-base);
 	font-size: var(--fs-text-small);

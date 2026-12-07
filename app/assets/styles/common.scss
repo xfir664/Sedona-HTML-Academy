@@ -15,7 +15,7 @@
 //   Просто добавьте его в соответствующую секцию ниже.
 // ============================================================================
 
-@use "@/assets/styles/var.scss" as var;
+@use "@/assets/styles/var.scss" as bp;
 
 // --- Доступность ---
 
@@ -34,7 +34,7 @@
 // --- Контейнеры ---
 
 .container-breakpoint-desktop {
-	max-width: var.$breakpoint-desktop;
+	max-width: bp.$breakpoint-desktop;
 }
 
 // --- Ширина / Высота ---

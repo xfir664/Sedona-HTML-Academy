@@ -3,7 +3,7 @@
 // CSS Custom Properties НЕ работают в @media, поэтому брейкпоинты остаются SCSS.
 //
 // Использование в компоненте:
-//   @use "@/assets/styles/var.scss" as *;
+//   @use "@/assets/styles/var.scss" as *;  // или as bp — не «as var» (ломает CSS var(--token)).
 //   @media (min-width: $breakpoint-tablet) { ... }
 //
 // Использование через миксин (предпочтительно):
@@ -12,4 +12,4 @@
 
 $breakpoint-mobile: 320px;
 $breakpoint-tablet: 768px;
-$breakpoint-desktop: 1440px;
+$breakpoint-desktop: 1200px;

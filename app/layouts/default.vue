@@ -11,11 +11,17 @@
 </template>
 
 <style scoped lang="scss">
+@use "@/assets/styles/var.scss" as *;
+
 .app-layout {
 	display: flex;
 	flex-direction: column;
+	background-color: var(--c-page-bg);
 	min-height: 100vh;
 	min-height: 100dvh;
+	max-width: $breakpoint-desktop;
+	margin: 0 auto;
+	box-shadow: 0 0 15px 0 rgb(0 0 0 / 20%);
 }
 
 .app-layout__main {

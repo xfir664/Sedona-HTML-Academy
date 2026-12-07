@@ -8,7 +8,8 @@ useSeoMeta({
 
 <template>
 	<div>
-		<h1>Главная страница</h1>
+		<h1 class="visually-hidden">Главная страница</h1>
+		<MainMainHero />
 	</div>
 </template>
 

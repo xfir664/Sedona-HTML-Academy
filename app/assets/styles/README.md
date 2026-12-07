@@ -6,22 +6,26 @@
 
 `main.scss` → в [`nuxt.config.ts`](../../../nuxt.config.ts) в массиве `css`.
 
-Порядок `@use` в `main.scss` **не менять** без причины (токены → dark → var → mixins → fonts → global → common → typography → animations).
+Порядок `@use` в `main.scss` **не менять** без причины:
+
+токены → dark → var → mixins → fonts → **`tailwindcss` + `@nuxt/ui`** → global → common → typography → animations.
+
+Блок Nuxt UI нужен для `@nuxt/ui`; `global.scss` идёт **после**, чтобы `body` оставался на токенах Sedona (`--c-*`).
 
 ## Файлы
 
-| Файл / папка | Назначение |
-|--------------|------------|
-| `_tokens.scss` | CSS custom properties (`:root`), палитра Sedona из Figma |
-| `docs/design-tokens-sedona.md` | Таблица соответствия Figma ↔ CSS |
-| `_dark.scss` | `[data-theme="dark"]` + `prefers-color-scheme` |
-| `var.scss` | SCSS-брейкпоинты для `@media` |
-| `mixins/` | `font`, `interactive`, `responsive`, `typography` |
-| `fonts.scss` | `@font-face`; файлы в [`public/fonts`](../../../public/fonts/) |
-| `global.scss` | reset, `body` |
-| `common.scss` | utility-классы (`.flex`, `.visually-hidden`, …) |
-| `_typography.scss` | `.title--*`, `.text--*`, `.subtitle--*` |
-| `_animations.scss` | keyframes + `.animate-*` |
+| Файл / папка                   | Назначение                                                     |
+| ------------------------------ | -------------------------------------------------------------- |
+| `_tokens.scss`                 | CSS custom properties (`:root`), палитра Sedona из Figma       |
+| `docs/design-tokens-sedona.md` | Таблица соответствия Figma ↔ CSS                               |
+| `_dark.scss`                   | `[data-theme="dark"]` + `prefers-color-scheme`                 |
+| `var.scss`                     | SCSS-брейкпоинты для `@media`                                  |
+| `mixins/`                      | `font`, `interactive`, `responsive`, `typography`              |
+| `fonts.scss`                   | `@font-face`; файлы в [`public/fonts`](../../../public/fonts/) |
+| `global.scss`                  | reset, `body`                                                  |
+| `common.scss`                  | utility-классы (`.flex`, `.visually-hidden`, …)                |
+| `_typography.scss`             | `.title--*`, `.text--*`, `.subtitle--*`                        |
+| `_animations.scss`             | keyframes + `.animate-*`                                       |
 
 ## В компоненте
 

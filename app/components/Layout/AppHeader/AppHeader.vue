@@ -96,6 +96,7 @@ const favoriteCount = 12;
 		flex-shrink: 0;
 		width: 138px;
 		height: var(--header-height);
+		margin-bottom: -2px;
 	}
 
 	&__logo-img {
