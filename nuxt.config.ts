@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { sharedSvgoConfig } from "./config/svgo.shared.mjs";
+
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
 
@@ -17,7 +19,7 @@ export default defineNuxtConfig({
 	colorMode: {
 		preference: "light",
 		fallback: "light",
-		dataValue: "theme",
+		dataValue: "color-mode-theme",
 		disableTransition: true,
 	},
 
@@ -60,6 +62,7 @@ export default defineNuxtConfig({
 		// Источники только в svg/; gen/ — вывод модуля (не сканировать вместе с input).
 		input: "~/assets/sprite/svg",
 		output: "~/assets/sprite/gen",
+		svgoConfig: sharedSvgoConfig,
 		// iconsPath: false ломает dev: useSprite.dev импортирует #svg-sprite-icons (баг/ограничение модуля).
 		// Чтобы скрыть витрину на проде — $production.routeRules для /_icons (редирект/404), не iconsPath: false.
 	},
@@ -74,6 +77,7 @@ export default defineNuxtConfig({
 		autoImportPath: "~/assets/icons",
 		dts: true,
 		defaultImport: "component",
+		svgoConfig: sharedSvgoConfig,
 	},
 
 	stylelint: {

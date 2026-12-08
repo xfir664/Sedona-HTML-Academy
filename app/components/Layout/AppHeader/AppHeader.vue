@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import LogoSedona from "~/assets/imgs/logo.svg?component";
-
 import { headerNavLinks } from "./_constants/header-nav-links";
 
 const route = useRoute();
@@ -185,6 +184,7 @@ const favoriteCount = 12;
 		display: block;
 		width: 20px;
 		height: 20px;
+		color: var(--c-icon-basic);
 	}
 
 	&__badge {

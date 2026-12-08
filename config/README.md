@@ -1,4 +1,4 @@
-# `configs/`
+# `config/`
 
 Фрагменты конфигурации, подключаемые из корневых файлов.
 
@@ -9,20 +9,21 @@
 ## Пример
 
 ```text
-configs/
+config/
+├── svgo.shared.mjs
 ├── nuxt/
 │   ├── modules.ts
-│   ├── components.ts
-│   └── vite.ts
+│   └── …
 └── README.md
 ```
 
 ```typescript
 // nuxt.config.ts
-import { nuxtModules } from "./configs/nuxt/modules";
+import { sharedSvgoConfig } from "./config/svgo.shared.mjs";
+import { nuxtModules } from "./config/nuxt/modules";
 
 export default defineNuxtConfig({
-  modules: nuxtModules,
+	modules: nuxtModules,
 });
 ```
 
