@@ -6,27 +6,28 @@
 
 ## Config
 
-```ts
-// nuxt.config.ts
-export default defineNuxtConfig({
-  modules: ["@nuxt/image"],
-  image: {
-    // domains: ["cdn.example.com"], // для внешних URL
-  },
-});
-```
+Единый источник настроек: [`config/image.shared.mjs`](../../../config/image.shared.mjs) → `image: nuxtImageConfig` в `nuxt.config.ts`.
 
-Внешние домены **обязательно** в `image.domains` (или `remotePatterns` по версии модуля).
+- `quality: 80`, `densities: [1, 2]`, `format: ['webp']` — в духе `_localScripts/optimize-images.js` (скрипт по-прежнему отдельно).
+- `screens` — `320 / 768 / 1200`, как `$breakpoint-*` в `app/assets/styles/var.scss`.
+
+Внешние домены **обязательно** в `image.domains` (добавить в `nuxtImageConfig` при CDN).
 
 ## Примеры
 
 ```vue
 <template>
-  <!-- локальный / public -->
-  <NuxtImg src="/img.jpg" width="400" height="300" alt="Описание" loading="lazy" />
+	<!-- локальный / public -->
+	<NuxtImg
+		src="/img.jpg"
+		width="400"
+		height="300"
+		alt="Описание"
+		loading="lazy"
+	/>
 
-  <!-- src из import -->
-  <NuxtImg :src="cover" width="800" sizes="sm:100vw md:50vw" />
+	<!-- src из import -->
+	<NuxtImg :src="cover" width="800" sizes="sm:100vw md:50vw" />
 </template>
 
 <script setup lang="ts">

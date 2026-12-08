@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { nuxtImageConfig } from "./config/image.shared.mjs";
 import { sharedSvgoConfig } from "./config/svgo.shared.mjs";
 
 export default defineNuxtConfig({
@@ -51,6 +52,8 @@ export default defineNuxtConfig({
 			ignore: ["**/_components/**"],
 		},
 	],
+
+	image: nuxtImageConfig,
 
 	fonts: {
 		families: [{ name: "PT Sans", weights: [400, 700] }],
