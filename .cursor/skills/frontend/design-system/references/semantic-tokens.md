@@ -4,10 +4,10 @@ Adaptation of agentic `nuxt-design-tokens` for our stack: **CSS variables in `:r
 
 ## Rules
 
-1. Components and pages reference **semantic** tokens: `var(--c-text)`, `var(--c-page-bg)`, `var(--spacing-md)`.
-2. Primitives (`--c-blue-600`) define palette in `_tokens.scss`; semantics may reference primitives: `--c-primary: var(--c-blue-600);`.
+1. Components and pages reference **semantic** tokens: `var(--ds-c-text)`, `var(--ds-c-page-bg)`, `var(--ds-spacing-md)`.
+2. Primitives (`--ds-c-blue-600`) define palette in `_tokens.scss`; semantics may reference primitives: `--ds-c-primary: var(--ds-c-blue-600);`.
 3. Dark mode: override **semantics only** in `_dark.scss` (`[data-theme="dark"]` + `prefers-color-scheme`).
-4. Context surfaces (card on page background) — separate semantic tokens (`--c-elevated-bg`), not a second hex.
+4. Context surfaces (card on page background) — separate semantic tokens (`--ds-c-elevated-bg`), not a second hex.
 
 ## Anti-patterns
 

@@ -14,8 +14,7 @@
 		"format:check": "prettier --check \"**/*.{js,ts,mjs,cjs,json,vue,scss,css,md}\"",
 		"lint:check": "eslint . --max-warnings 0",
 		"lint:fix": "eslint . --fix",
-		"stylelint:check": "stylelint \"app/**/*.{vue,scss,css}\"",
-		"stylelint:fix": "stylelint \"app/**/*.{vue,scss,css}\" --fix"
+		"stylelint:check": "stylelint \"app/**/*.{vue,scss,css}\""
 	},
 	"lint-staged": {
 		"*.{vue,js,ts,mjs,cjs}": [

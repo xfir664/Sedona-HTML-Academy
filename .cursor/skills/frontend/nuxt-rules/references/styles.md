@@ -6,24 +6,24 @@ All colors, spacing, radii, shadows, font sizes — **only** via CSS Custom Prop
 
 ```scss
 :root {
-	--c-primary: #2563eb;
-	--c-primary-hover: #1d4ed8;
-	--c-text: #0f172a;
-	--c-text-muted: #64748b;
-	--c-bg: #ffffff;
-	--c-surface: #f8fafc;
-	--c-border: #e2e8f0;
-	--spacing-xs: 4px;
-	--spacing-sm: 8px;
-	--spacing-md: 16px;
-	--spacing-lg: 24px;
-	--spacing-xl: 32px;
-	--radius-sm: 4px;
-	--radius-md: 8px;
-	--radius-lg: 16px;
-	--fs-sm: 14px;
-	--fs-base: 16px;
-	--fs-lg: 20px;
+	--ds-c-primary: #2563eb;
+	--ds-c-primary-hover: #1d4ed8;
+	--ds-c-text: #0f172a;
+	--ds-c-text-muted: #64748b;
+	--ds-c-bg: #ffffff;
+	--ds-c-surface: #f8fafc;
+	--ds-c-border: #e2e8f0;
+	--ds-spacing-xs: 4px;
+	--ds-spacing-sm: 8px;
+	--ds-spacing-md: 16px;
+	--ds-spacing-lg: 24px;
+	--ds-spacing-xl: 32px;
+	--ds-radius-sm: 4px;
+	--ds-radius-md: 8px;
+	--ds-radius-lg: 16px;
+	--ds-fs-sm: 14px;
+	--ds-fs-base: 16px;
+	--ds-fs-lg: 20px;
 }
 ```
 
@@ -31,10 +31,10 @@ Usage:
 
 ```scss
 .card {
-	color: var(--c-text);
-	background: var(--c-surface);
-	padding: var(--spacing-md);
-	border-radius: var(--radius-md);
+	color: var(--ds-c-text);
+	background: var(--ds-c-surface);
+	padding: var(--ds-spacing-md);
+	border-radius: var(--ds-radius-md);
 }
 ```
 
@@ -46,10 +46,10 @@ Usage:
 
 ```scss
 [data-theme="dark"] {
-	--c-text: #f1f5f9;
-	--c-bg: #0f172a;
-	--c-surface: #1e293b;
-	--c-border: #334155;
+	--ds-c-text: #f1f5f9;
+	--ds-c-bg: #0f172a;
+	--ds-c-surface: #1e293b;
+	--ds-c-border: #334155;
 }
 ```
 
@@ -73,10 +73,10 @@ Usage:
 @use "@/assets/styles/var.scss" as *;
 
 .card {
-	padding: var(--spacing-sm);
+	padding: var(--ds-spacing-sm);
 
 	@media (min-width: $breakpoint-tablet) {
-		padding: var(--spacing-md);
+		padding: var(--ds-spacing-md);
 	}
 }
 ```
@@ -105,22 +105,22 @@ Example:
 
 ```scss
 .product-card {
-	padding: var(--spacing-md);
+	padding: var(--ds-spacing-md);
 
 	&__image {
 		width: 100%;
 	}
 
 	&__title {
-		font-size: var(--fs-lg);
+		font-size: var(--ds-fs-lg);
 
 		&--large {
-			font-size: var(--fs-xl);
+			font-size: var(--ds-fs-xl);
 		}
 	}
 
 	&--featured {
-		border: 2px solid var(--c-primary);
+		border: 2px solid var(--ds-c-primary);
 	}
 }
 ```
@@ -146,10 +146,10 @@ Interactive states (hover, active).
 ```scss
 .btn {
 	@include interactive-colors(
-		var(--c-primary-text),
-		var(--c-primary),
-		var(--c-primary-hover),
-		var(--c-primary-active)
+		var(--ds-c-primary-text),
+		var(--ds-c-primary),
+		var(--ds-c-primary-hover),
+		var(--ds-c-primary-active)
 	);
 }
 ```
@@ -173,19 +173,19 @@ Typography from SCSS map. Keys: `mob`, `tab`, `desk` (font-size), `lh-mob`, `lh-
 ```scss
 $variants: (
 	base: (
-		color: var(--c-text),
-		bg: var(--c-surface),
-		bg-hover: var(--c-base-hover),
+		color: var(--ds-c-text),
+		bg: var(--ds-c-surface),
+		bg-hover: var(--ds-c-base-hover),
 	),
 	primary: (
-		color: var(--c-primary-text),
-		bg: var(--c-primary),
-		bg-hover: var(--c-primary-hover),
+		color: var(--ds-c-primary-text),
+		bg: var(--ds-c-primary),
+		bg-hover: var(--ds-c-primary-hover),
 	),
 	secondary: (
-		color: var(--c-secondary-text),
-		bg: var(--c-secondary),
-		bg-hover: var(--c-secondary-hover),
+		color: var(--ds-c-secondary-text),
+		bg: var(--ds-c-secondary),
+		bg-hover: var(--ds-c-secondary-hover),
 	),
 );
 ```
@@ -200,8 +200,8 @@ In `.vue`:
 @use "@/assets/styles/mixins" as *;
 
 .my-btn {
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
+  padding: var(--ds-spacing-sm) var(--ds-spacing-md);
+  border-radius: var(--ds-radius-md);
 
   @each $name, $v in cfg.$variants {
     &--#{$name} {
@@ -225,7 +225,7 @@ For deep selectors — `:deep()`:
 ```scss
 .parent {
 	:deep(.child-component) {
-		color: var(--c-primary);
+		color: var(--ds-c-primary);
 	}
 }
 ```

@@ -27,28 +27,28 @@ client/
 
 ## Назначение папок
 
-| Папка | README | Назначение |
-|--------|--------|------------|
-| [`_localScripts/`](../../_localScripts/README.md) | да | Разовые проверки (API, сортировка); агент не тащит в projectScripts |
-| [`_mockData/`](../../_mockData/README.md) | да | JSON/TS фикстуры для UI и тестов |
-| [`configs/`](../../configs/README.md) | да | Части конфигов (Nuxt modules, routeRules, …) |
-| [`projectScripts/`](../../projectScripts/README.md) | да | Официальные node-скрипты проекта для `pnpm run` |
-| [`logs/`](../../logs/README.md) | да | Файловые логи локально; см. рекомендацию server vs root |
-| [`server/`](../../server/README.md) | да | Nitro; `server/scripts/` как `app/scripts/` |
-| [`public/`](../../public/README.md) | да | Файлы как есть на `/` |
-| [`tests/`](../../tests/README.md) | да | Автотесты |
-| [`patches/`](../../patches/README.md) | да | pnpm patch |
-| [`.vscode/`](../../.vscode/README.md) | да | package.json schema и workspace settings |
-| [`graphify-out/`](../../graphify-out/README.md) | да | Артефакты `graphify extract` |
-| [`.cursor/`](../../.cursor/README.md) | да | Локальный деплой rules/skills; обсуждение → `docs/feedback/` |
+| Папка                                               | README | Назначение                                                                                                                                      |
+| --------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`_localScripts/`](../../_localScripts/README.md)   | да     | Одноразовые скрипты и черновики агента; **не** в `package.json` — см. [feedback](../feedback/entries/2026-12-08-local-scripts-folder-policy.md) |
+| [`_mockData/`](../../_mockData/README.md)           | да     | JSON/TS фикстуры для UI и тестов                                                                                                                |
+| [`configs/`](../../configs/README.md)               | да     | Части конфигов (Nuxt modules, routeRules, …)                                                                                                    |
+| [`projectScripts/`](../../projectScripts/README.md) | да     | Официальные node-скрипты проекта для `pnpm run`                                                                                                 |
+| [`logs/`](../../logs/README.md)                     | да     | Файловые логи локально; см. рекомендацию server vs root                                                                                         |
+| [`server/`](../../server/README.md)                 | да     | Nitro; `server/scripts/` как `app/scripts/`                                                                                                     |
+| [`public/`](../../public/README.md)                 | да     | Файлы как есть на `/`                                                                                                                           |
+| [`tests/`](../../tests/README.md)                   | да     | Автотесты                                                                                                                                       |
+| [`patches/`](../../patches/README.md)               | да     | pnpm patch                                                                                                                                      |
+| [`.vscode/`](../../.vscode/README.md)               | да     | package.json schema и workspace settings                                                                                                        |
+| [`graphify-out/`](../../graphify-out/README.md)     | да     | Артефакты `graphify extract`                                                                                                                    |
+| [`.cursor/`](../../.cursor/README.md)               | да     | Локальный деплой rules/skills; обсуждение → `docs/feedback/`                                                                                    |
 
 ## Скрипты: три уровня
 
-| Уровень | Где | В git | Пример |
-|---------|-----|-------|--------|
-| **pnpm** | `projectScripts/` + `package.json` scripts | да | `lint:check`, codegen |
-| **Локально** | `_localScripts/` | нет (кроме README) | «быстро дернуть API» |
-| **Код приложения** | `app/scripts/`, `server/scripts/` | да | pure functions, маппинг BFF |
+| Уровень            | Где                                        | В git              | Пример                      |
+| ------------------ | ------------------------------------------ | ------------------ | --------------------------- |
+| **pnpm**           | `projectScripts/` + `package.json` scripts | да                 | `lint:check`, codegen       |
+| **Локально**       | `_localScripts/`                           | нет (кроме README) | «быстро дернуть API»        |
+| **Код приложения** | `app/scripts/`, `server/scripts/`          | да                 | pure functions, маппинг BFF |
 
 ## Логи
 

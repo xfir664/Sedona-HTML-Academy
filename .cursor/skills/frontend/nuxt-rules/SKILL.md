@@ -52,7 +52,7 @@ More: `references/components.md`
 
 ## Styles
 
-- **Design tokens** — CSS Custom Properties in `_tokens.scss`: `color: var(--c-primary);`
+- **Design tokens** — CSS Custom Properties in `_tokens.scss`: `color: var(--ds-c-primary);`
 - **Do NOT hardcode** colors, spacing, shadows, radii — always from tokens
 - **Dark theme** — `[data-theme="dark"]` in `_dark.scss`
 - **Breakpoints** — SCSS variables in `var.scss` (CSS vars do not work in `@media`)
@@ -65,10 +65,12 @@ More: `references/styles.md`
 
 ```typescript
 export const useAuthStore = defineStore("auth", () => {
-  const user = ref<User | null>(null);
-  const isLoggedIn = computed(() => user.value !== null);
-  async function login(credentials: LoginDto) { /* ... */ }
-  return { user, isLoggedIn, login };
+	const user = ref<User | null>(null);
+	const isLoggedIn = computed(() => user.value !== null);
+	async function login(credentials: LoginDto) {
+		/* ... */
+	}
+	return { user, isLoggedIn, login };
 });
 ```
 

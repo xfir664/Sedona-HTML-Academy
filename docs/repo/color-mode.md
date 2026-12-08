@@ -6,10 +6,10 @@
 
 ## Два поля состояния
 
-| Поле | Значения | Смысл |
-|------|-----------|--------|
+| Поле         | Значения                      | Смысл                                      |
+| ------------ | ----------------------------- | ------------------------------------------ |
 | `preference` | `light` \| `dark` \| `system` | Что выбрал пользователь (в `localStorage`) |
-| `value` | `light` \| `dark` | Что применено на странице сейчас |
+| `value`      | `light` \| `dark`             | Что применено на странице сейчас           |
 
 При `system` модуль слушает `prefers-color-scheme` и выставляет `value`.
 
@@ -27,7 +27,7 @@ colorMode: {
 },
 ```
 
-Селектор в `_dark.scss`: `[data-theme="dark"] { --c-page-bg: … }`.
+Селектор в `_dark.scss`: `[data-theme="dark"] { --ds-c-page-bg: … }`.
 
 Текущий черновик в config с `attribute` / `value` может **игнорироваться** модулем — при фиксации стратегии замените на блок выше.
 
@@ -38,13 +38,13 @@ colorMode: {
 const colorMode = useColorMode();
 
 function setLight() {
-  colorMode.preference = "light";
+	colorMode.preference = "light";
 }
 function setDark() {
-  colorMode.preference = "dark";
+	colorMode.preference = "dark";
 }
 function followSystem() {
-  colorMode.preference = "system";
+	colorMode.preference = "system";
 }
 </script>
 ```
@@ -57,7 +57,7 @@ function followSystem() {
 <UColorModeButton />
 ```
 
-Компоненты UI читают color-mode. Кастомная вёрстка на `var(--c-*)` меняется только если срабатывает `_dark.scss` (через `data-theme` или свой тоггл).
+Компоненты UI читают color-mode. Кастомная вёрстка на `var(--ds-c-*)` меняется только если срабатывает `_dark.scss` (через `data-theme` или свой тоггл).
 
 ## Без color-mode (только токены)
 

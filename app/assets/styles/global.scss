@@ -24,12 +24,12 @@ img {
 body {
 	height: 100%;
 	margin: 0;
-	background-color: var(--c-body-bg);
-	color: var(--c-text);
-	font-family: var(--font-family-base);
-	font-size: var(--fs-text-small);
-	font-weight: var(--fw-regular);
-	line-height: var(--lh-text-small);
+	background-color: var(--ds-c-body-bg);
+	color: var(--ds-c-text);
+	font-family: var(--ds-font-family-base);
+	font-size: var(--ds-fs-text-small);
+	font-weight: var(--ds-fw-regular);
+	line-height: var(--ds-lh-text-small);
 
 	& > #__nuxt {
 		height: 100%;

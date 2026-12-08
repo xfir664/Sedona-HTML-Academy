@@ -19,9 +19,9 @@
 
 ```json
 {
-  "scripts": {
-    "my-task": "node projectScripts/my-task.mjs"
-  }
+	"scripts": {
+		"my-task": "node projectScripts/my-task.mjs"
+	}
 }
 ```
 
@@ -29,4 +29,7 @@
 
 ## Агентам
 
-Новый повторяемый процесс для команды → сюда + запись в `package.json`. Разовый эксперимент → `_localScripts/`.
+Новый **повторяемый** процесс для команды → сюда + одна запись в `package.json`.  
+**Разовый** эксперимент, быстрая проверка теории, черновик агента → [`_localScripts/`](../_localScripts/README.md) (**без** `package.json`).
+
+Политика: [docs/feedback/entries/2026-12-08-local-scripts-folder-policy.md](../docs/feedback/entries/2026-12-08-local-scripts-folder-policy.md).

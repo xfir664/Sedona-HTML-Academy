@@ -133,7 +133,7 @@ const heroPhoto = "/img/hero/index-background.jpg";
 	display: block;
 	width: 100%;
 	height: auto;
-	color: var(--c-page-bg);
+	color: var(--ds-c-page-bg);
 }
 
 .main-hero__divider :deep(path) {
@@ -141,20 +141,20 @@ const heroPhoto = "/img/hero/index-background.jpg";
 }
 
 .main-hero__intro {
-	padding: 2rem var(--spacing-md) 2.5rem;
+	padding: 2rem var(--ds-spacing-md) 2.5rem;
 	text-align: center;
 }
 
 @media (width >= $breakpoint-tablet) {
 	.main-hero__intro {
-		padding: 3rem var(--spacing-lg) 3.5rem;
+		padding: 3rem var(--ds-spacing-lg) 3.5rem;
 	}
 }
 
 @media (width >= $breakpoint-desktop) {
 	.main-hero__intro {
 		min-height: 261px;
-		padding: 69px var(--spacing-md) 82px;
+		padding: 69px var(--ds-spacing-md) 82px;
 		box-sizing: border-box;
 	}
 }
@@ -162,7 +162,7 @@ const heroPhoto = "/img/hero/index-background.jpg";
 .main-hero__title {
 	max-width: 38.75rem;
 	margin: 0 auto;
-	color: var(--c-text);
+	color: var(--ds-c-text);
 }
 
 @media (width >= $breakpoint-tablet) {
@@ -179,18 +179,18 @@ const heroPhoto = "/img/hero/index-background.jpg";
 
 .main-hero__subtitle {
 	max-width: 40.6875rem;
-	margin: var(--spacing-lg) auto 0;
-	color: var(--c-text-second);
-	font-size: var(--fs-text-small);
-	font-weight: var(--fw-regular);
-	line-height: var(--lh-text-small);
+	margin: var(--ds-spacing-lg) auto 0;
+	color: var(--ds-c-text-second);
+	font-size: var(--ds-fs-text-small);
+	font-weight: var(--ds-fw-regular);
+	line-height: var(--ds-lh-text-small);
 }
 
 @media (width >= $breakpoint-tablet) {
 	.main-hero__subtitle {
 		margin-top: 1.25rem;
-		font-size: var(--fs-text-blocks);
-		line-height: var(--lh-text-blocks);
+		font-size: var(--ds-fs-text-blocks);
+		line-height: var(--ds-lh-text-blocks);
 	}
 }
 
@@ -198,8 +198,8 @@ const heroPhoto = "/img/hero/index-background.jpg";
 	.main-hero__subtitle {
 		max-width: 651px;
 		margin-top: 25px;
-		font-size: var(--fs-text-basic);
-		line-height: var(--lh-text-basic);
+		font-size: var(--ds-fs-text-basic);
+		line-height: var(--ds-lh-text-basic);
 	}
 }
 </style>

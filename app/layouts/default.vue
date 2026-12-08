@@ -16,7 +16,7 @@
 .app-layout {
 	display: flex;
 	flex-direction: column;
-	background-color: var(--c-page-bg);
+	background-color: var(--ds-c-page-bg);
 	min-height: 100vh;
 	min-height: 100dvh;
 	max-width: $breakpoint-desktop;

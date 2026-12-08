@@ -12,78 +12,102 @@
 // --- Figma (desktop-first, токены) -----------------------------------------
 
 .type-h1 {
-	@include type-base(var(--fs-heading-1), var(--lh-heading-1), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-heading-1),
+		var(--ds-lh-heading-1),
+		var(--ds-fw-bold)
+	);
 }
 
 .type-h2 {
-	@include type-base(var(--fs-heading-2), var(--lh-heading-2), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-heading-2),
+		var(--ds-lh-heading-2),
+		var(--ds-fw-bold)
+	);
 }
 
 .type-h3 {
-	@include type-base(var(--fs-heading-3), var(--lh-heading-3), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-heading-3),
+		var(--ds-lh-heading-3),
+		var(--ds-fw-bold)
+	);
 }
 
 .type-h4 {
-	@include type-base(var(--fs-heading-4), var(--lh-heading-4), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-heading-4),
+		var(--ds-lh-heading-4),
+		var(--ds-fw-bold)
+	);
 }
 
 .type-text-phone {
 	@include type-base(
-		var(--fs-text-phone),
-		var(--lh-text-phone),
-		var(--fw-regular)
+		var(--ds-fs-text-phone),
+		var(--ds-lh-text-phone),
+		var(--ds-fw-regular)
 	);
 }
 
 .type-text-basic {
 	@include type-base(
-		var(--fs-text-basic),
-		var(--lh-text-basic),
-		var(--fw-regular)
+		var(--ds-fs-text-basic),
+		var(--ds-lh-text-basic),
+		var(--ds-fw-regular)
 	);
 }
 
 .type-text-blocks {
 	@include type-base(
-		var(--fs-text-blocks),
-		var(--lh-text-blocks),
-		var(--fw-regular)
+		var(--ds-fs-text-blocks),
+		var(--ds-lh-text-blocks),
+		var(--ds-fw-regular)
 	);
 }
 
 .type-text-input {
 	@include type-base(
-		var(--fs-text-input),
-		var(--lh-text-input),
-		var(--fw-regular)
+		var(--ds-fs-text-input),
+		var(--ds-lh-text-input),
+		var(--ds-fw-regular)
 	);
 }
 
 .type-text-small {
 	@include type-base(
-		var(--fs-text-small),
-		var(--lh-text-small),
-		var(--fw-regular)
+		var(--ds-fs-text-small),
+		var(--ds-lh-text-small),
+		var(--ds-fw-regular)
 	);
 }
 
 .type-text-second {
 	@include type-base(
-		var(--fs-text-basic),
-		var(--lh-text-basic),
-		var(--fw-regular),
-		var(--c-text-second)
+		var(--ds-fs-text-basic),
+		var(--ds-lh-text-basic),
+		var(--ds-fw-regular),
+		var(--ds-c-text-second)
 	);
 }
 
 .type-btn-text-sm {
-	@include type-base(var(--fs-btn-small), var(--lh-btn-small), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-btn-small),
+		var(--ds-lh-btn-small),
+		var(--ds-fw-bold)
+	);
 
 	text-transform: uppercase;
 }
 
 .type-btn-text-lg {
-	@include type-base(var(--fs-btn-big), var(--lh-btn-big), var(--fw-bold));
+	@include type-base(
+		var(--ds-fs-btn-big),
+		var(--ds-lh-btn-big),
+		var(--ds-fw-bold)
+	);
 
 	text-transform: uppercase;
 }
@@ -98,7 +122,7 @@ $title-variants: (
 		lh-mob: 1.2,
 		lh-tab: 1.2,
 		lh-desk: 1.2,
-		color: var(--c-text),
+		color: var(--ds-c-text),
 		weight: 700,
 	),
 	primary: (
@@ -108,7 +132,7 @@ $title-variants: (
 		lh-mob: 1.17,
 		lh-tab: 1.17,
 		lh-desk: 1.17,
-		color: var(--c-primary),
+		color: var(--ds-c-primary),
 		weight: 700,
 	),
 	secondary: (
@@ -118,7 +142,7 @@ $title-variants: (
 		lh-mob: 1.2,
 		lh-tab: 1.2,
 		lh-desk: 1.2,
-		color: var(--c-text-second),
+		color: var(--ds-c-text-second),
 		weight: 700,
 	),
 );
@@ -130,7 +154,7 @@ $subtitle-variants: (
 		lh-mob: 1.17,
 		lh-tab: 1.17,
 		lh-desk: 1.17,
-		color: var(--c-text),
+		color: var(--ds-c-text),
 		weight: 700,
 	),
 	primary: (
@@ -140,7 +164,7 @@ $subtitle-variants: (
 		lh-mob: 1.2,
 		lh-tab: 1.2,
 		lh-desk: 1.2,
-		color: var(--c-primary),
+		color: var(--ds-c-primary),
 		weight: 700,
 	),
 	secondary: (
@@ -150,7 +174,7 @@ $subtitle-variants: (
 		lh-mob: 1.17,
 		lh-tab: 1.17,
 		lh-desk: 1.17,
-		color: var(--c-text-second),
+		color: var(--ds-c-text-second),
 		weight: 400,
 	),
 );
@@ -162,7 +186,7 @@ $text-variants: (
 		lh-mob: 1.31,
 		lh-tab: 1.31,
 		lh-desk: 1.31,
-		color: var(--c-text),
+		color: var(--ds-c-text),
 		weight: 400,
 	),
 	primary: (
@@ -172,7 +196,7 @@ $text-variants: (
 		lh-mob: 1.31,
 		lh-tab: 1.31,
 		lh-desk: 1.31,
-		color: var(--c-primary),
+		color: var(--ds-c-primary),
 		weight: 400,
 	),
 	secondary: (
@@ -182,13 +206,13 @@ $text-variants: (
 		lh-mob: 1.17,
 		lh-tab: 1.17,
 		lh-desk: 1.17,
-		color: var(--c-text-second),
+		color: var(--ds-c-text-second),
 		weight: 400,
 	),
 );
 
 .title {
-	font-family: var(--font-family-base);
+	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $title-variants {
 		&--#{$name} {
@@ -198,7 +222,7 @@ $text-variants: (
 }
 
 .text {
-	font-family: var(--font-family-base);
+	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $text-variants {
 		&--#{$name} {
@@ -208,7 +232,7 @@ $text-variants: (
 }
 
 .subtitle {
-	font-family: var(--font-family-base);
+	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $subtitle-variants {
 		&--#{$name} {

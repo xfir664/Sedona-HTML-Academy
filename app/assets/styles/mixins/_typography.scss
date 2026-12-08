@@ -12,16 +12,16 @@
 @use "../var.scss" as *;
 @use "./responsive" as *;
 
-/// Фиксированная типографика из CSS-токенов (--fs-*, --lh-*, --fw-*).
+/// Фиксированная типографика из CSS-токенов (--ds-fs-*, --ds-lh-*, --ds-fw-*).
 @mixin type-base(
 	$size,
 	$lh,
-	$weight: var(--fw-regular),
-	$color: var(--c-text)
+	$weight: var(--ds-fw-regular),
+	$color: var(--ds-c-text)
 ) {
 	margin: 0;
 	color: $color;
-	font-family: var(--font-family-base);
+	font-family: var(--ds-font-family-base);
 	font-size: $size;
 	font-weight: $weight;
 	line-height: $lh;

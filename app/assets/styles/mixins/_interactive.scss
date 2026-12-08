@@ -6,10 +6,17 @@
 //   interactive-bg     — только фон (radio, checkbox, file input)
 //   interactive-icon   — только цвет SVG (icon)
 //
-// Focus ring: все миксины добавляют box-shadow через токен --c-focus-ring.
+// Focus ring: все миксины добавляют box-shadow через токен --ds-c-focus-ring.
 // ============================================================================
 
-@mixin interactive-colors($color, $bg, $bg-hover, $bg-click, $color-active, $bg-active) {
+@mixin interactive-colors(
+	$color,
+	$bg,
+	$bg-hover,
+	$bg-click,
+	$color-active,
+	$bg-active
+) {
 	color: $color;
 	background-color: $bg;
 
@@ -20,7 +27,7 @@
 
 	&:focus-visible:not(:disabled) {
 		outline: none;
-		box-shadow: 0 0 0 3px var(--c-focus-ring);
+		box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
 	}
 
 	&:active:not(:disabled) {
@@ -44,7 +51,7 @@
 
 		&:focus-visible:not(:disabled) {
 			outline: none;
-			box-shadow: 0 0 0 3px var(--c-focus-ring);
+			box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
 		}
 
 		&:active:not(:disabled) {
@@ -68,7 +75,7 @@
 
 	&:focus-visible:not(:disabled) {
 		outline: none;
-		box-shadow: 0 0 0 3px var(--c-focus-ring);
+		box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
 	}
 
 	&:active:not(:disabled) {
@@ -89,7 +96,7 @@
 
 		&:focus-visible:not(:disabled) {
 			outline: none;
-			box-shadow: 0 0 0 3px var(--c-focus-ring);
+			box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
 		}
 
 		&:active:not(:disabled) {
@@ -112,8 +119,8 @@
 
 	&:focus-visible {
 		outline: none;
-		box-shadow: 0 0 0 3px var(--c-focus-ring);
-		border-radius: var(--radius-sm);
+		box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
+		border-radius: var(--ds-radius-sm);
 	}
 
 	&:active {
@@ -133,7 +140,7 @@
 
 		&:focus-visible {
 			outline: none;
-			box-shadow: 0 0 0 3px var(--c-focus-ring);
+			box-shadow: 0 0 0 3px var(--ds-c-focus-ring);
 		}
 
 		&:active {

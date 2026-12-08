@@ -6,13 +6,13 @@
 
 ## Слои
 
-| Слой | Файлы | Назначение |
-|------|--------|------------|
-| Токены | `_tokens.scss` | CSS variables на `:root` (`--c-*`, `--spacing-*`) |
-| Тёмная тема | `_dark.scss` | `[data-theme="dark"]`, запасной `prefers-color-scheme` |
-| Медиа | `var.scss` | SCSS `$breakpoint-*` (в `@media` нельзя `var()`) |
-| Миксины | `mixins/` | font, interactive, responsive, typography |
-| Глобаль | `global.scss`, `common.scss`, `_typography.scss`, `_animations.scss` | body, utilities, типографика |
+| Слой        | Файлы                                                                | Назначение                                              |
+| ----------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| Токены      | `_tokens.scss`                                                       | CSS variables на `:root` (`--ds-c-*`, `--ds-spacing-*`) |
+| Тёмная тема | `_dark.scss`                                                         | `[data-theme="dark"]`, запасной `prefers-color-scheme`  |
+| Медиа       | `var.scss`                                                           | SCSS `$breakpoint-*` (в `@media` нельзя `var()`)        |
+| Миксины     | `mixins/`                                                            | font, interactive, responsive, typography               |
+| Глобаль     | `global.scss`, `common.scss`, `_typography.scss`, `_animations.scss` | body, utilities, типографика                            |
 
 Компонентные стили **не** в `main.scss` — только `<style scoped lang="scss">` + соседний `_config.scss` (варианты через map).
 
@@ -24,11 +24,11 @@
 @use "@/assets/styles/mixins" as *;
 
 .card {
-  color: var(--c-text);
-  padding: var(--spacing-md);
+  color: var(--ds-c-text);
+  padding: var(--ds-spacing-md);
 
   @media (min-width: $breakpoint-tablet) {
-    padding: var(--spacing-lg);
+    padding: var(--ds-spacing-lg);
   }
 }
 </style>

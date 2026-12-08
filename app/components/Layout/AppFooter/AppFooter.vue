@@ -15,6 +15,6 @@
 
 .app-footer__placeholder {
 	margin: 0;
-	font-family: var(--font-family-base);
+	font-family: var(--ds-font-family-base);
 }
 </style>

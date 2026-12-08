@@ -16,15 +16,15 @@ useSeoMeta({
 .catalog-page {
 	max-width: 1200px;
 	margin: 0 auto;
-	padding: var(--spacing-lg) 70px;
+	padding: var(--ds-spacing-lg) 70px;
 }
 
 .catalog-page__title {
-	margin: 0 0 var(--spacing-md);
+	margin: 0 0 var(--ds-spacing-md);
 }
 
 .catalog-page__lead {
 	margin: 0;
-	color: var(--c-text-muted, var(--c-text));
+	color: var(--ds-c-text-muted, var(--ds-c-text));
 }
 </style>

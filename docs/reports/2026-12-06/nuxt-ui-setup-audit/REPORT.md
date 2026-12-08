@@ -19,7 +19,7 @@
 ## Не обязательно для «установки», но полезно дальше
 
 - Lucide в `UButton` (`i-lucide-*`): в bundle только `@iconify-json/mdi` — для офлайн/прода добавить `@iconify-json/lucide` при необходимости.
-- `app.config`: слот `light: "white"` не используется компонентами; палитра `ui.colors` ≠ токены `--c-*`.
+- `app.config`: слот `light: "white"` не используется компонентами; палитра `ui.colors` ≠ токены `--ds-c-*`.
 - Hero: `UButton` без `to`, иконка leading — доработка вёрстки, не install.
 - Док: обновлены `docs/repo/modules/nuxt-ui.md`, `app/assets/styles/README.md`.
 

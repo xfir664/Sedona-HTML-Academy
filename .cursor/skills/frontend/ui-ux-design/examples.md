@@ -9,7 +9,7 @@
 ```markdown
 > **Поехали**
 
-У `MyBtn` variant primary: `padding: var(--spacing-sm) var(--spacing-md)`, `border-radius: var(--radius-md)`, hover на ступень темнее, `focus-visible` — ring `var(--c-focus-ring)` вместо default outline.
+У `MyBtn` variant primary: `padding: var(--ds-spacing-sm) var(--ds-spacing-md)`, `border-radius: var(--ds-radius-md)`, hover на ступень темнее, `focus-visible` — ring `var(--ds-c-focus-ring)` вместо default outline.
 ```
 
 ## Сценарий 2 — Контраст
@@ -21,7 +21,7 @@
 ```markdown
 > **Поехали**
 
-Проверил контраст текста/фона — ниже 4.5:1; для outline использую `--c-primary-text` на `transparent` с border `--c-primary`, как в таблице вариантов skill.
+Проверил контраст текста/фона — ниже 4.5:1; для outline использую `--ds-c-primary-text` на `transparent` с border `--ds-c-primary`, как в таблице вариантов skill.
 ```
 
 ## Сценарий 3 — Disabled
@@ -33,5 +33,5 @@
 ```markdown
 > **Поехали**
 
-Добавил состояние disabled: `cursor: not-allowed`, фон `--c-disabled-bg`, текст `--c-disabled-text`, без hover-трансформации.
+Добавил состояние disabled: `cursor: not-allowed`, фон `--ds-c-disabled-bg`, текст `--ds-c-disabled-text`, без hover-трансформации.
 ```

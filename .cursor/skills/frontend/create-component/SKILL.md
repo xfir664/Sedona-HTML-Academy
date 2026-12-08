@@ -39,12 +39,12 @@ app/components/Catalog/ProductCard/
 ```scss
 $name-variants: (
 	base: (
-		color: var(--c-neutral-900),
-		bg: var(--c-neutral-100),
-		bg-hover: var(--c-neutral-200),
-		bg-click: var(--c-neutral-300),
-		color-active: var(--c-white),
-		bg-active: var(--c-blue-600),
+		color: var(--ds-c-neutral-900),
+		bg: var(--ds-c-neutral-100),
+		bg-hover: var(--ds-c-neutral-200),
+		bg-click: var(--ds-c-neutral-300),
+		color-active: var(--ds-c-white),
+		bg-active: var(--ds-c-blue-600),
 		size-mob: 14px,
 		size-tab: 15px,
 		size-desk: 16px,
@@ -53,12 +53,12 @@ $name-variants: (
 		lh-desk: 22px,
 	),
 	primary: (
-		color: var(--c-white),
-		bg: var(--c-blue-600),
-		bg-hover: var(--c-blue-700),
-		bg-click: var(--c-blue-800),
-		color-active: var(--c-white),
-		bg-active: var(--c-blue-900),
+		color: var(--ds-c-white),
+		bg: var(--ds-c-blue-600),
+		bg-hover: var(--ds-c-blue-700),
+		bg-click: var(--ds-c-blue-800),
+		color-active: var(--ds-c-white),
+		bg-active: var(--ds-c-blue-900),
 		size-mob: 14px,
 		size-tab: 16px,
 		size-desk: 18px,
@@ -71,7 +71,7 @@ $name-variants: (
 
 **Map keys**: `color`, `bg`, `bg-hover`, `bg-click`, `color-active`, `bg-active`, `size-mob`, `size-tab`, `size-desk`, `lh-mob`, `lh-tab`, `lh-desk`.
 
-Values from `_tokens.scss` — CSS custom properties (`var(--c-blue-600)`).
+Values from `_tokens.scss` — CSS custom properties (`var(--ds-c-blue-600)`).
 
 ## Step 2 — Vue component `MyName.vue`
 
@@ -104,7 +104,7 @@ const classes = computed(() =>
 @use "@/assets/styles/mixins" as *;
 
 .name {
-	transition: var(--transition-base);
+	transition: var(--ds-transition-base);
 
 	@each $name, $v in cfg.$name-variants {
 		&--#{$name} {

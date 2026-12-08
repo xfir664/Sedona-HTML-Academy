@@ -9,7 +9,7 @@
 ```markdown
 > **Поехали**
 
-Цвет кнопки — `var(--c-primary)` / токен из map, не `#2563eb`. Варианты — map в `_btn.config.scss`.
+Цвет кнопки — `var(--ds-c-primary)` / токен из map, не `#2563eb`. Варианты — map в `_btn.config.scss`.
 ```
 
 ## Сценарий 2 — Media query

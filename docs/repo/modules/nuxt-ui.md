@@ -26,7 +26,7 @@ UI-библиотека поверх Reka UI + Tailwind для Nuxt 4. Кноп�
 // color-mode: модуль может идти отдельно (как сейчас) с dataValue: "theme" — см. docs/repo/color-mode.md
 ```
 
-Тема UI и ваши SCSS-токены (`--c-*`) — **разные слои**; визуально сводить при необходимости через `app.config` / тему Nuxt UI (см. [ui.nuxt.com](https://ui.nuxt.com/docs/getting-started/theme/design-system)).
+Тема UI и ваши SCSS-токены (`--ds-c-*`) — **разные слои**; визуально сводить при необходимости через `app.config` / тему Nuxt UI (см. [ui.nuxt.com](https://ui.nuxt.com/docs/getting-started/theme/design-system)).
 
 ## Примеры
 

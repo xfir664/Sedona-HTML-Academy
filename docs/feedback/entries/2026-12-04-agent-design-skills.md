@@ -26,22 +26,22 @@
 
 ### Локально уже есть (деплой из `.cursor/`)
 
-| Skill / rule | Назначение |
-|--------------|------------|
-| [ui-ux-design](../../../.cursor/skills/frontend/ui-ux-design/SKILL.md) | Контраст, отступы, радиусы, состояния, a11y |
-| [design-system](../../../.cursor/skills/frontend/design-system/SKILL.md) | Токены `--c-*`, `_config.scss`, dark |
-| [html-semantics](../../../.cursor/skills/frontend/html-semantics/SKILL.md) | Landmarks, заголовки, списки |
-| [browser-qa](../../../.cursor/skills/frontend/browser-qa/SKILL.md) | Сверка UI после правок |
-| [design-tokens-sedona.md](../../design-tokens-sedona.md) | Таблица Figma ↔ CSS |
+| Skill / rule                                                               | Назначение                                  |
+| -------------------------------------------------------------------------- | ------------------------------------------- |
+| [ui-ux-design](../../../.cursor/skills/frontend/ui-ux-design/SKILL.md)     | Контраст, отступы, радиусы, состояния, a11y |
+| [design-system](../../../.cursor/skills/frontend/design-system/SKILL.md)   | Токены `--ds-c-*`, `_config.scss`, dark     |
+| [html-semantics](../../../.cursor/skills/frontend/html-semantics/SKILL.md) | Landmarks, заголовки, списки                |
+| [browser-qa](../../../.cursor/skills/frontend/browser-qa/SKILL.md)         | Сверка UI после правок                      |
+| [design-tokens-sedona.md](../../design-tokens-sedona.md)                   | Таблица Figma ↔ CSS                         |
 
 ### Внешние skills (установка через CLI, опционально)
 
-| Пакет | Ссылка | Когда подключать |
-|-------|--------|------------------|
-| Apple HIG (модульный) | [raintree-technology/apple-hig-skills](https://github.com/raintree-technology/hig-doctor) — `npx skills add raintree-technology/apple-hig-skills` | Ревью UX/a11y, иерархия, паттерны |
-| Apple Design reviewer | [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) — `npx skills add dickwu/apple-design-skill` | Аудит «template / AI look», craft |
-| Web design guidelines | [vercel-labs/agent-skills — web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | Чеклист веб-UI (уже упомянут в ui-ux-design) |
-| Доп. Apple (Swift-focused) | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/) | Типографика, UX writing — справочно |
+| Пакет                      | Ссылка                                                                                                                                            | Когда подключать                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Apple HIG (модульный)      | [raintree-technology/apple-hig-skills](https://github.com/raintree-technology/hig-doctor) — `npx skills add raintree-technology/apple-hig-skills` | Ревью UX/a11y, иерархия, паттерны            |
+| Apple Design reviewer      | [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) — `npx skills add dickwu/apple-design-skill`                            | Аудит «template / AI look», craft            |
+| Web design guidelines      | [vercel-labs/agent-skills — web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines)            | Чеклист веб-UI (уже упомянут в ui-ux-design) |
+| Доп. Apple (Swift-focused) | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/)                                                      | Типографика, UX writing — справочно          |
 
 ### Figma MCP (Cursor plugin)
 

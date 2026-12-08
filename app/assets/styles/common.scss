@@ -2,14 +2,14 @@
 // COMMON — утилитарные (utility) классы для быстрой вёрстки.
 //
 // Использование в шаблонах:
-//   <div class="flex flex-center">Центрированный контейнер</div>
+//   <div class="flex">Центрированный контейнер</div>
 //   <span class="visually-hidden">Скрытый текст для скринридеров</span>
 //   <div class="container-breakpoint-desktop m-0-auto">Контейнер по центру</div>
 //
 // Правила:
 //   - Каждый класс делает ровно одну вещь (Single Responsibility).
 //   - НЕ добавляйте сюда стили компонентов — для этого есть <style scoped>.
-//   - Можно комбинировать классы: <div class="flex flex-center flex-wrap">
+//   - Можно комбинировать классы: <div class="flex">
 //
 // Добавление нового утилитарного класса:
 //   Просто добавьте его в соответствующую секцию ниже.
@@ -49,7 +49,7 @@
 
 // --- Margin ---
 // Именование: .m-{направление?}-{токен}
-// Значения берутся из _tokens.scss (--spacing-*)
+// Значения берутся из _tokens.scss (--ds-spacing-*)
 
 .m-0 {
 	margin: 0;
@@ -60,98 +60,98 @@
 }
 
 .mt-xs {
-	margin-top: var(--spacing-xs);
+	margin-top: var(--ds-spacing-xs);
 }
 
 .mt-sm {
-	margin-top: var(--spacing-sm);
+	margin-top: var(--ds-spacing-sm);
 }
 
 .mt-md {
-	margin-top: var(--spacing-md);
+	margin-top: var(--ds-spacing-md);
 }
 
 .mt-lg {
-	margin-top: var(--spacing-lg);
+	margin-top: var(--ds-spacing-lg);
 }
 
 .mb-xs {
-	margin-bottom: var(--spacing-xs);
+	margin-bottom: var(--ds-spacing-xs);
 }
 
 .mb-sm {
-	margin-bottom: var(--spacing-sm);
+	margin-bottom: var(--ds-spacing-sm);
 }
 
 .mb-md {
-	margin-bottom: var(--spacing-md);
+	margin-bottom: var(--ds-spacing-md);
 }
 
 .mb-lg {
-	margin-bottom: var(--spacing-lg);
+	margin-bottom: var(--ds-spacing-lg);
 }
 
 // --- Padding ---
 // Именование: .p-{направление?}-{токен}
-// Значения берутся из _tokens.scss (--spacing-*)
+// Значения берутся из _tokens.scss (--ds-spacing-*)
 
 .p-0 {
 	padding: 0;
 }
 
 .px-xs {
-	padding-inline: var(--spacing-xs);
+	padding-inline: var(--ds-spacing-xs);
 }
 
 .px-sm {
-	padding-inline: var(--spacing-sm);
+	padding-inline: var(--ds-spacing-sm);
 }
 
 .px-md {
-	padding-inline: var(--spacing-md);
+	padding-inline: var(--ds-spacing-md);
 }
 
 .px-lg {
-	padding-inline: var(--spacing-lg);
+	padding-inline: var(--ds-spacing-lg);
 }
 
 .px-xl {
-	padding-inline: var(--spacing-xl);
+	padding-inline: var(--ds-spacing-xl);
 }
 
 .py-xs {
-	padding-block: var(--spacing-xs);
+	padding-block: var(--ds-spacing-xs);
 }
 
 .py-sm {
-	padding-block: var(--spacing-sm);
+	padding-block: var(--ds-spacing-sm);
 }
 
 .py-md {
-	padding-block: var(--spacing-md);
+	padding-block: var(--ds-spacing-md);
 }
 
 .py-lg {
-	padding-block: var(--spacing-lg);
+	padding-block: var(--ds-spacing-lg);
 }
 
 // --- Gap ---
 // Для flex/grid контейнеров
 
 .gap-xs {
-	gap: var(--spacing-xs);
+	gap: var(--ds-spacing-xs);
 }
 
 .gap-sm {
-	gap: var(--spacing-sm);
+	gap: var(--ds-spacing-sm);
 }
 
 .gap-md {
-	gap: var(--spacing-md);
+	gap: var(--ds-spacing-md);
 }
 
 .gap-lg {
-	gap: var(--spacing-lg);
+	gap: var(--ds-spacing-lg);
 }
 
 // --- Текст ---
@@ -185,25 +185,8 @@
 
 // --- Flexbox ---
 
-.flex {
+.flex-box {
 	display: flex;
-
-	&-center {
-		align-items: center;
-		justify-content: center;
-	}
-
-	&-between {
-		justify-content: space-between;
-	}
-
-	&-direction-column {
-		flex-direction: column;
-	}
-
-	&-wrap {
-		flex-wrap: wrap;
-	}
 }
 
 .flex-grow-1 {
@@ -212,11 +195,6 @@
 
 // --- Grid ---
 
-.grid {
+.grid-box {
 	display: grid;
-
-	&-center {
-		align-items: center;
-		justify-content: center;
-	}
 }

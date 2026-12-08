@@ -16,7 +16,7 @@
 
 ## Связанные модули
 
-- [`design-system`](../design-system/SKILL.md) — новые `--c-*` / `--spacing-*`
+- [`design-system`](../design-system/SKILL.md) — новые `--ds-c-*` / `--ds-spacing-*`
 - [`references/a11y-browser-audit.md`](references/a11y-browser-audit.md)
 - [`browser-qa`](../browser-qa/SKILL.md) — проверка после полировки
 

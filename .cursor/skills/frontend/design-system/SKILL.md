@@ -23,34 +23,36 @@ assets/styles/
 
 ## Tokens (`_tokens.scss`)
 
-All values in `:root`. Categories and prefixes:
+All values in `:root`. **Namespace:** every custom property starts with `--ds-` (design system) so tokens do not clash with `@nuxt/ui` or other libraries.
 
-| Category        | Prefix | Example                                      |
-| --------------- | ------ | -------------------------------------------- |
-| Color primitive | `--c-` | `--c-blue-600`, `--c-neutral-200`            |
-| Color semantic  | `--c-` | `--c-page-bg`, `--c-text`, `--c-disabled-bg` |
+Categories and prefixes (after `--ds-`):
+
+| Category        | Prefix    | Example                                               |
+| --------------- | --------- | ----------------------------------------------------- |
+| Color primitive | `--ds-c-` | `--ds-c-blue-600`, `--ds-c-neutral-200`               |
+| Color semantic  | `--ds-c-` | `--ds-c-page-bg`, `--ds-c-text`, `--ds-c-disabled-bg` |
 
 ### Semantic vs primitive
 
-- **Primitive** — palette (`--c-blue-600`); in components **do not** use directly except in token file.
-- **Semantic** — UI role (`--c-text`, `--c-primary`, `--c-border`); in templates and `_config.scss` only `var(--c-…)`.
+- **Primitive** — palette (`--ds-c-blue-600`); in components **do not** use directly except in token file.
+- **Semantic** — UI role (`--ds-c-text`, `--ds-c-primary`, `--ds-c-border`); in templates and `_config.scss` only `var(--ds-c-…)`.
 - Do not hardcode `#hex` / `rgb()` in `.vue` / `.module.scss` — tokens only.
 - Details and dark: [`references/semantic-tokens.md`](references/semantic-tokens.md).
 
-| Font size | `--fs-` | `--fs-sm` (14px), `--fs-base` (16px), `--fs-xl` (24px) |
-| Line height | `--lh-` | `--lh-tight` (20px), `--lh-relaxed` (24px) |
-| Spacing | `--spacing-` | `--spacing-xs` (4px) … `--spacing-xl` (32px) — **8px grid** (4 only for tight inline); awesome `using-ui-stack` |
-| Radius | `--radius-` | `--radius-sm` (4px), `--radius-md` (8px) |
-| Shadow | `--shadow-` | `--shadow-sm`, `--shadow-md` |
-| Z-index | `--z-` | `--z-dropdown` (100) … `--z-tooltip` (700) |
-| Animation | `--duration-` | `--duration-fast` (150ms), `--duration-base` (300ms) |
-| Transition | `--transition-` | `--transition-base` |
+| Font size | `--ds-fs-` | `--ds-fs-sm` (14px), `--ds-fs-base` (16px), `--ds-fs-xl` (24px) |
+| Line height | `--ds-lh-` | `--ds-lh-tight` (20px), `--ds-lh-relaxed` (24px) |
+| Spacing | `--ds-spacing-` | `--ds-spacing-xs` (4px) … `--ds-spacing-xl` (32px) — **8px grid** (4 only for tight inline); awesome `using-ui-stack` |
+| Radius | `--ds-radius-` | `--ds-radius-sm` (4px), `--ds-radius-md` (8px) |
+| Shadow | `--ds-shadow-` | `--ds-shadow-sm`, `--ds-shadow-md` |
+| Z-index | `--ds-z-` | `--ds-z-dropdown` (100) … `--ds-z-tooltip` (700) |
+| Animation | `--ds-duration-` | `--ds-duration-fast` (150ms), `--ds-duration-base` (300ms) |
+| Transition | `--ds-transition-` | `--ds-transition-base` |
 
 ### Adding a new token
 
 1. Add in `:root` inside `_tokens.scss` in the right section
 2. If semantic — add override in `_dark.scss`
-3. Use: `color: var(--c-new-token);`
+3. Use: `color: var(--ds-c-new-token);`
 
 ## Dark theme (`_dark.scss`)
 
@@ -59,8 +61,8 @@ Mechanism: `[data-theme="dark"]` overrides **semantic** tokens only.
 ```scss
 // _dark.scss
 [data-theme="dark"] {
-	--c-page-bg: #121212;
-	--c-text: #e0e0e0;
+	--ds-c-page-bg: #121212;
+	--ds-c-text: #e0e0e0;
 }
 ```
 
@@ -70,8 +72,8 @@ Control from Vue: `useTheme()` → `toggleTheme()`, `setTheme("dark")`.
 
 ### Adding a new semantic token
 
-1. Add in `_tokens.scss` (“Semantic” section): `--c-border: var(--c-neutral-300);`
-2. Add override in `_dark.scss`: `--c-border: #444;`
+1. Add in `_tokens.scss` (“Semantic” section): `--ds-c-border: var(--ds-c-neutral-300);`
+2. Add override in `_dark.scss`: `--ds-c-border: #444;`
 3. Add in `@media (prefers-color-scheme: dark)` block in `_dark.scss`
 
 ## Typography (`_typography.scss`)
@@ -126,7 +128,7 @@ Keyframes + utility classes. Durations via tokens.
 ### Adding an animation
 
 1. Create `@keyframes name` in `_animations.scss`
-2. Add `.animate-name` with `animation: name var(--duration-base) ease both;`
+2. Add `.animate-name` with `animation: name var(--ds-duration-base) ease both;`
 3. Add demo on `/animations` page
 
 ## Link to components
@@ -137,8 +139,8 @@ Component configs (`_config.scss`) use tokens:
 // components/UI/MyBtn/_btn.config.scss
 $btn-variants: (
 	primary: (
-		color: var(--c-white),
-		bg: var(--c-blue-600),
+		color: var(--ds-c-white),
+		bg: var(--ds-c-blue-600),
 		// ...
 	),
 );
@@ -152,7 +154,7 @@ Mobile-first: breakpoints only from `var.scss` and mixins in `mixins/` — do no
 
 ## Toss-style polish (opt-in)
 
-Upstream `toss-style-design-system`: calm hierarchy, **one** accent, `--spacing-*` grid, grayscale + status semantics; no decorative gradients or “card in card”. Visual button/form details — `ui-ux-design` skill; here only tokens and SCSS architecture.
+Upstream `toss-style-design-system`: calm hierarchy, **one** accent, `--ds-spacing-*` grid, grayscale + status semantics; no decorative gradients or “card in card”. Visual button/form details — `ui-ux-design` skill; here only tokens and SCSS architecture.
 
 ### Design system change checklist
 

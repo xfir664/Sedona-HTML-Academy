@@ -11,12 +11,12 @@ Full patterns: **[nuxt-rules/references/pages.md](../nuxt-rules/references/pages
 
 Page in `app/pages/`. File name = URL.
 
-| File | URL |
-|------|-----|
-| `index.vue` | `/` |
-| `about.vue` | `/about` |
-| `items/index.vue` | `/items` |
-| `items/[id].vue` | `/items/:id` |
+| File              | URL          |
+| ----------------- | ------------ |
+| `index.vue`       | `/`          |
+| `about.vue`       | `/about`     |
+| `items/index.vue` | `/items`     |
+| `items/[id].vue`  | `/items/:id` |
 
 Page stays **thin**: meta + SEO + markup; fetch/filters — composable (`useItemList`, `useItemDetail`).
 
@@ -46,10 +46,10 @@ const site = useSitePublic(); // contacts/name — storefront, not hardcoded
 @use "@/assets/styles/mixins" as *;
 
 .page-name {
-	padding: var(--spacing-lg) 0;
+	padding: var(--ds-spacing-lg) 0;
 
 	&__title {
-		margin-bottom: var(--spacing-lg);
+		margin-bottom: var(--ds-spacing-lg);
 	}
 }
 </style>
@@ -97,9 +97,7 @@ New step = **new file** in `pages/…`, state — composable with `useState`. No
 Public section — link in `AppHeader` / footer (`MyNavLink`).
 
 ```typescript
-const navItems: MenuItem[] = [
-	{ label: "New page", to: "/new-page" },
-];
+const navItems: MenuItem[] = [{ label: "New page", to: "/new-page" }];
 ```
 
 ## Checklist
@@ -109,7 +107,7 @@ const navItems: MenuItem[] = [
 - [ ] `useSeoMeta()` — title, description; dynamic via getters after fetch
 - [ ] Storefront contacts — `useSitePublic()`, not Pinia
 - [ ] Logic in composable, UI in domain components
-- [ ] BEM on root, `<style scoped lang="scss">`, tokens `--spacing-*` / `--c-*`
+- [ ] BEM on root, `<style scoped lang="scss">`, tokens `--ds-spacing-*` / `--ds-c-*`
 - [ ] Typography: `.title--h1`, `.text--body` from `_typography.scss`
 - [ ] Nav link if section is in menu
 - [ ] Landing vs app area — right mode in `routeRules` (**rendering-strategies.md**)

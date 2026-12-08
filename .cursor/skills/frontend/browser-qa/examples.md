@@ -33,5 +33,5 @@
 ```markdown
 > **Поехали**
 
-По `theme-qa.md` переключил light/dark и mobile viewport; зафиксировал скрин — `--c-primary-text` на `--c-primary` ниже 4.5:1, поправлю токен в `_dark.scss`.
+По `theme-qa.md` переключил light/dark и mobile viewport; зафиксировал скрин — `--ds-c-primary-text` на `--ds-c-primary` ниже 4.5:1, поправлю токен в `_dark.scss`.
 ```

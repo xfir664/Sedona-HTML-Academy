@@ -9,11 +9,11 @@ Skill for visual component polish. Covers **appearance**, not token architecture
 
 ## Variant color palette
 
-| Variant | Role | Text | Background | Border |
-|---------|------|-------|-----|---------|
-| base | Neutral action | `--c-base-text` | `--c-base-bg` | none or `transparent` |
-| primary | Primary action (CTA) | `--c-primary-text` (white) | `--c-primary` | none |
-| secondary | Secondary / outline | `--c-primary` | `transparent` | `1px solid --c-primary` |
+| Variant   | Role                 | Text                          | Background       | Border                     |
+| --------- | -------------------- | ----------------------------- | ---------------- | -------------------------- |
+| base      | Neutral action       | `--ds-c-base-text`            | `--ds-c-base-bg` | none or `transparent`      |
+| primary   | Primary action (CTA) | `--ds-c-primary-text` (white) | `--ds-c-primary` | none                       |
+| secondary | Secondary / outline  | `--ds-c-primary`              | `transparent`    | `1px solid --ds-c-primary` |
 
 Text / background contrast — minimum **4.5:1** (WCAG AA).
 
@@ -21,45 +21,45 @@ Text / background contrast — minimum **4.5:1** (WCAG AA).
 
 All interactive elements **must** have padding:
 
-| Element | Padding |
-|---------|---------|
-| Button | `var(--spacing-sm) var(--spacing-md)` (8px 16px) |
-| Input, select, search | `var(--spacing-sm) var(--spacing-md)` (8px 16px) |
-| Link, nav link | `var(--spacing-xs) var(--spacing-sm)` (4px 8px) |
-| Pagination | `var(--spacing-xs) var(--spacing-sm)` (4px 8px) |
+| Element               | Padding                                                |
+| --------------------- | ------------------------------------------------------ |
+| Button                | `var(--ds-spacing-sm) var(--ds-spacing-md)` (8px 16px) |
+| Input, select, search | `var(--ds-spacing-sm) var(--ds-spacing-md)` (8px 16px) |
+| Link, nav link        | `var(--ds-spacing-xs) var(--ds-spacing-sm)` (4px 8px)  |
+| Pagination            | `var(--ds-spacing-xs) var(--ds-spacing-sm)` (4px 8px)  |
 
-Min touch target on mobile — **44×44px** (`min-height: var(--component-height-md)`).
+Min touch target on mobile — **44×44px** (`min-height: var(--ds-component-height-md)`).
 
 ## Border radius
 
-| Element | Radius |
-|---------|--------|
-| Button, input, select, search | `var(--radius-md)` (8px) |
-| Link, nav link, pagination | `var(--radius-sm)` (4px) |
-| Checkbox | `var(--radius-sm)` (4px) |
-| Radio | `50%` |
-| Card, dropdown | `var(--radius-md)` (8px) |
+| Element                       | Radius                      |
+| ----------------------------- | --------------------------- |
+| Button, input, select, search | `var(--ds-radius-md)` (8px) |
+| Link, nav link, pagination    | `var(--ds-radius-sm)` (4px) |
+| Checkbox                      | `var(--ds-radius-sm)` (4px) |
+| Radio                         | `50%`                       |
+| Card, dropdown                | `var(--ds-radius-md)` (8px) |
 
 ## States
 
 Every interactive element **must** have:
 
-| State | Visual |
-|-----------|--------|
-| hover | Background one step darker |
-| focus-visible | `outline: none` + `box-shadow: 0 0 0 3px var(--c-focus-ring)` |
-| active | Background two steps darker |
-| disabled | `opacity: 0.5` + `cursor: not-allowed` |
+| State         | Visual                                                           |
+| ------------- | ---------------------------------------------------------------- |
+| hover         | Background one step darker                                       |
+| focus-visible | `outline: none` + `box-shadow: 0 0 0 3px var(--ds-c-focus-ring)` |
+| active        | Background two steps darker                                      |
+| disabled      | `opacity: 0.5` + `cursor: not-allowed`                           |
 
 Focus ring — always via `box-shadow`, not `outline`.
 
 ## Typographic hierarchy
 
-| Level | Desktop | Weight | When to use |
-|---------|---------|--------|--------------------|
-| title | 24–33px | 700 | Section headings, H1–H2 |
-| subtitle | 18–23px | 600 | Subheadings, H3–H4 |
-| text | 14–16px | 400 | Body text, paragraphs |
+| Level    | Desktop | Weight | When to use             |
+| -------- | ------- | ------ | ----------------------- |
+| title    | 24–33px | 700    | Section headings, H1–H2 |
+| subtitle | 18–23px | 600    | Subheadings, H3–H4      |
+| text     | 14–16px | 400    | Body text, paragraphs   |
 
 Levels **must** differ visibly in size and weight.
 
@@ -67,19 +67,19 @@ Levels **must** differ visibly in size and weight.
 
 ### Inputs
 
-- `border: 1px solid var(--c-border)` by default
-- Focus: `border-color: var(--c-primary)` + focus ring
-- `min-height: var(--component-height-md)` (40px)
+- `border: 1px solid var(--ds-c-border)` by default
+- Focus: `border-color: var(--ds-c-primary)` + focus ring
+- `min-height: var(--ds-component-height-md)` (40px)
 
 ### Checkbox
 
-- `appearance: none`, `border: 2px solid var(--c-border)`, `border-radius: var(--radius-sm)`
-- Checked: `bg = var(--c-primary)`, `border-color = var(--c-primary)`, checkmark via `::before`
+- `appearance: none`, `border: 2px solid var(--ds-c-border)`, `border-radius: var(--ds-radius-sm)`
+- Checked: `bg = var(--ds-c-primary)`, `border-color = var(--ds-c-primary)`, checkmark via `::before`
 
 ### Radio
 
-- `appearance: none`, `border: 2px solid var(--c-border)`, `border-radius: 50%`
-- Checked: `border-color = var(--c-primary)`, dot via `::before` with `var(--c-primary)`
+- `appearance: none`, `border: 2px solid var(--ds-c-border)`, `border-radius: 50%`
+- Checked: `border-color = var(--ds-c-primary)`, dot via `::before` with `var(--ds-c-primary)`
 
 ## Consistency
 

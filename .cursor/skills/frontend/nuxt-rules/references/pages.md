@@ -4,13 +4,13 @@ Reference: canonical Nuxt layout (`app/pages/`). Page — thin layer: route, `de
 
 ## File-based routing
 
-| File | URL |
-|------|-----|
-| `pages/index.vue` | `/` |
-| `pages/about.vue` | `/about` |
-| `pages/login.vue` | `/login` |
-| `pages/items/index.vue` | `/items` |
-| `pages/items/[id].vue` | `/items/:id` |
+| File                        | URL               |
+| --------------------------- | ----------------- |
+| `pages/index.vue`           | `/`               |
+| `pages/about.vue`           | `/about`          |
+| `pages/login.vue`           | `/login`          |
+| `pages/items/index.vue`     | `/items`          |
+| `pages/items/[id].vue`      | `/items/:id`      |
 | `pages/users/[id]/edit.vue` | `/users/:id/edit` |
 
 Dynamic segments:
@@ -66,12 +66,12 @@ definePageMeta({
 
 ## Thin page principle
 
-| On page | In composable / component |
-|-------------|---------------------------|
-| `definePageMeta`, `useSeoMeta` | fetch, filters, pagination |
-| `useRoute` → param for id | `useApi` / `useApiFetch`, error handling |
-| Markup skeleton, slots | table/cards in `components/{Domain}/` |
-| Submit button `loading` | `submit()` in composable without internal `loading` — see [multi-step-state.md](./multi-step-state.md) |
+| On page                        | In composable / component                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `definePageMeta`, `useSeoMeta` | fetch, filters, pagination                                                                             |
+| `useRoute` → param for id      | `useApi` / `useApiFetch`, error handling                                                               |
+| Markup skeleton, slots         | table/cards in `components/{Domain}/`                                                                  |
+| Submit button `loading`        | `submit()` in composable without internal `loading` — see [multi-step-state.md](./multi-step-state.md) |
 
 Do not bloat `<script setup>`: if logic exceeds ~30–40 lines — `useItemList.ts` / `useItemDetail.ts`.
 
@@ -142,8 +142,7 @@ const { item, pending, error, refresh } = useItemDetail(id);
 
 useSeoMeta({
 	title: () => (item.value ? item.value.title : "Элемент"),
-	description: () =>
-		item.value?.summary ?? "Карточка элемента",
+	description: () => item.value?.summary ?? "Карточка элемента",
 });
 </script>
 
@@ -187,16 +186,16 @@ After new page — link in `AppHeader` / footer (`MyNavLink`) if section is in m
 
 ## Naming checklist
 
-| Type | File |
-|-----|------|
-| List | `{resource}/index.vue` |
-| Detail | `{resource}/[id].vue` |
+| Type        | File                       |
+| ----------- | -------------------------- |
+| List        | `{resource}/index.vue`     |
+| Detail      | `{resource}/[id].vue`      |
 | Nested edit | `{resource}/[id]/edit.vue` |
 
 - [ ] File in `app/pages/`
 - [ ] `definePageMeta` (layout / middleware) if needed
 - [ ] `useSeoMeta` (or intentional inherit from `app.vue`)
-- [ ] BEM on root, `scoped` SCSS, tokens `--spacing-*`, `--c-*`
+- [ ] BEM on root, `scoped` SCSS, tokens `--ds-spacing-*`, `--ds-c-*`
 - [ ] Heavy logic in composable, UI in domain components
 
 ## Related

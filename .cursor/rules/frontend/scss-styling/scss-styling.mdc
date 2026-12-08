@@ -8,9 +8,9 @@ alwaysApply: false
 
 ## Design tokens
 
-Tokens live in `_tokens.scss` as CSS Custom Properties (`:root { --c-blue-600: #2563eb; }`).
+Tokens live in `_tokens.scss` as CSS Custom Properties (`:root { --ds-c-blue-600: #2563eb; }`).
 
-Use in styles: `color: var(--c-blue-600);`, `padding: var(--spacing-md);`.
+Use in styles: `color: var(--ds-c-blue-600);`, `padding: var(--ds-spacing-md);`.
 
 Do NOT hardcode colors, spacing, shadows, radii — use tokens.
 

@@ -10,7 +10,7 @@
 
 токены → dark → var → mixins → fonts → **`tailwindcss` + `@nuxt/ui`** → global → common → typography → animations.
 
-Блок Nuxt UI нужен для `@nuxt/ui`; `global.scss` идёт **после**, чтобы `body` оставался на токенах Sedona (`--c-*`).
+Блок Nuxt UI нужен для `@nuxt/ui`; `global.scss` идёт **после**, чтобы `body` оставался на токенах Sedona (`--ds-c-*`).
 
 ## Файлы
 
@@ -42,7 +42,7 @@
 
 Переключатель темы в проекте **намеренно не зафиксирован**: либо токены + `data-theme` / свой composable, либо `@nuxtjs/color-mode` (+ Nuxt UI). Сравнение вариантов: [**docs/repo/theme-strategy.md**](../../../docs/repo/theme-strategy.md).
 
-`@nuxt/ui` использует свою палитру и color-mode; кастомная вёрстка на `var(--c-*)` может визуально отличаться, пока не выберете одну стратегию.
+`@nuxt/ui` использует свою палитру и color-mode; кастомная вёрстка на `var(--ds-c-*)` может визуально отличаться, пока не выберете одну стратегию.
 
 ## Шрифты
 

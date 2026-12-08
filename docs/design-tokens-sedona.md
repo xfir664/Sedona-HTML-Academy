@@ -10,20 +10,20 @@
 
 ## Цвета (семантика)
 
-| Figma             | CSS variable         |
-| ----------------- | -------------------- |
-| Texts/Texts/basic | `--c-text`           |
-| Texts/second      | `--c-text-second`    |
-| Texts/active      | `--c-text-active`    |
-| Buttons/basic     | `--c-btn-basic`      |
-| Buttons/second    | `--c-btn-second`     |
-| Buttons/select    | `--c-btn-select`     |
-| Icons/basic       | `--c-icon-basic`     |
-| Icons/second      | `--c-icon-second`    |
-| Icons/text        | `--c-icon-text`      |
-| Forms/elements-1  | `--c-form-element-1` |
-| Forms/elements-2  | `--c-form-element-2` |
-| Forms/inputs      | `--c-input-text`     |
+| Figma             | CSS variable            |
+| ----------------- | ----------------------- |
+| Texts/Texts/basic | `--ds-c-text`           |
+| Texts/second      | `--ds-c-text-second`    |
+| Texts/active      | `--ds-c-text-active`    |
+| Buttons/basic     | `--ds-c-btn-basic`      |
+| Buttons/second    | `--ds-c-btn-second`     |
+| Buttons/select    | `--ds-c-btn-select`     |
+| Icons/basic       | `--ds-c-icon-basic`     |
+| Icons/second      | `--ds-c-icon-second`    |
+| Icons/text        | `--ds-c-icon-text`      |
+| Forms/elements-1  | `--ds-c-form-element-1` |
+| Forms/elements-2  | `--ds-c-form-element-2` |
+| Forms/inputs      | `--ds-c-input-text`     |
 
 ## Типографика
 
