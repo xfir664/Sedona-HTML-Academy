@@ -164,7 +164,7 @@ Responsive line-height.
 
 ### `typography-variant($map)`
 
-Typography from SCSS map.
+Typography from SCSS map. Keys: `mob`, `tab`, `desk` (font-size), `lh-mob`, `lh-tab`, `lh-desk` (line-height), `color`, `weight`.
 
 ## Component variant config
 

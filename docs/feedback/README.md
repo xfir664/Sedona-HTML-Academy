@@ -58,14 +58,17 @@ Rules/skills для Cursor лежат в **[`.cursor/`](../../.cursor/)** у к�
 
 ## Открытые темы
 
-| Тема                                           | Файл                                                                                                             |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Правила агента: документация                   | [entries/2026-12-04-agent-documentation-rules.md](./entries/2026-12-04-agent-documentation-rules.md)             |
-| Design skills (Figma, anti-slop, Apple/Vercel) | [entries/2026-12-04-agent-design-skills.md](./entries/2026-12-04-agent-design-skills.md)                         |
-| Sprite, svgo, `@nuxt/image` (обзор)            | [entries/2026-12-04-agent-sprites-nuxt-image.md](./entries/2026-12-04-agent-sprites-nuxt-image.md)               |
-| Иконки: бенчмарк sprite vs svgo, rule/skill    | [entries/2026-12-06-agent-icons-sprite-vs-svgo.md](./entries/2026-12-06-agent-icons-sprite-vs-svgo.md)           |
-| Растр: оптимизация, `@nuxt/image`, rule/skill  | [entries/2026-12-06-agent-raster-images.md](./entries/2026-12-06-agent-raster-images.md)                         |
-| Шрифты: `@nuxt/fonts` vs `fonts.scss`          | [entries/2026-12-06-agent-fonts.md](./entries/2026-12-06-agent-fonts.md)                                         |
-| Документация `nuxt-svgo` (query, dts, SVGO)    | [entries/2026-12-06-docs-nuxt-svgo.md](./entries/2026-12-06-docs-nuxt-svgo.md)                                   |
-| Sandbox: страницы-памятки по модулям           | [entries/2026-12-06-sandbox-module-playground.md](./entries/2026-12-06-sandbox-module-playground.md)             |
-| Ленивый `import()` и `<Lazy*>` (Nuxt)          | [entries/2026-12-07-lazy-import-and-lazy-components.md](./entries/2026-12-07-lazy-import-and-lazy-components.md) |
+| Тема                                               | Файл                                                                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Правила агента: документация                       | [entries/2026-12-04-agent-documentation-rules.md](./entries/2026-12-04-agent-documentation-rules.md)             |
+| Design skills (Figma, anti-slop, Apple/Vercel)     | [entries/2026-12-04-agent-design-skills.md](./entries/2026-12-04-agent-design-skills.md)                         |
+| Sprite, svgo, `@nuxt/image` (обзор)                | [entries/2026-12-04-agent-sprites-nuxt-image.md](./entries/2026-12-04-agent-sprites-nuxt-image.md)               |
+| Иконки: бенчмарк sprite vs svgo, rule/skill        | [entries/2026-12-06-agent-icons-sprite-vs-svgo.md](./entries/2026-12-06-agent-icons-sprite-vs-svgo.md)           |
+| Растр: оптимизация, `@nuxt/image`, rule/skill      | [entries/2026-12-06-agent-raster-images.md](./entries/2026-12-06-agent-raster-images.md)                         |
+| Шрифты: `@nuxt/fonts` vs `fonts.scss`              | [entries/2026-12-06-agent-fonts.md](./entries/2026-12-06-agent-fonts.md)                                         |
+| Документация `nuxt-svgo` (query, dts, SVGO)        | [entries/2026-12-06-docs-nuxt-svgo.md](./entries/2026-12-06-docs-nuxt-svgo.md)                                   |
+| Sandbox: страницы-памятки по модулям               | [entries/2026-12-06-sandbox-module-playground.md](./entries/2026-12-06-sandbox-module-playground.md)             |
+| Ленивый `import()` и `<Lazy*>` (Nuxt)              | [entries/2026-12-07-lazy-import-and-lazy-components.md](./entries/2026-12-07-lazy-import-and-lazy-components.md) |
+| Проверить: Hermes, Shannon (пентест), OpenOutreach | [entries/2026-12-07-review-agent-outreach-services.md](./entries/2026-12-07-review-agent-outreach-services.md)   |
+| CSS/SCSS: локально vs глобально (1 vs 2+ мест)     | [entries/2026-12-08-agent-scss-css-scope.md](./entries/2026-12-08-agent-scss-css-scope.md)                       |
+| Переполнение контента: QA и поведение UI           | [entries/2026-12-08-agent-content-overflow-qa.md](./entries/2026-12-08-agent-content-overflow-qa.md)             |

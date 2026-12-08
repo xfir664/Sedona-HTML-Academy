@@ -1,7 +1,7 @@
 // ============================================================================
 // ТИПОГРАФИКА
 //
-// 1) Классы .sedona-* — 1:1 со стилями Figma (PT Sans, фиксированные px).
+// 1) Классы .type-* — 1:1 со стилями Figma (PT Sans, фиксированные px через токены).
 // 2) .title--*, .text--*, .subtitle--* — адаптивные варианты шаблона.
 // ============================================================================
 
@@ -9,64 +9,82 @@
 @use "./var.scss" as *;
 @use "./mixins" as *;
 
-// --- Figma / Sedona (desktop-first) ----------------------------------------
+// --- Figma (desktop-first, токены) -----------------------------------------
 
-@mixin sedona-type($size, $lh, $weight: var(--fw-regular), $color: var(--c-text)) {
-	margin: 0;
-	color: $color;
-	font-family: var(--font-family-base);
-	font-size: $size;
-	font-weight: $weight;
-	line-height: $lh;
+.type-h1 {
+	@include type-base(var(--fs-heading-1), var(--lh-heading-1), var(--fw-bold));
 }
 
-.sedona-h1 {
-	@include sedona-type(var(--fs-heading-1), var(--lh-heading-1), var(--fw-bold));
+.type-h2 {
+	@include type-base(var(--fs-heading-2), var(--lh-heading-2), var(--fw-bold));
 }
 
-.sedona-h2 {
-	@include sedona-type(var(--fs-heading-2), var(--lh-heading-2), var(--fw-bold));
+.type-h3 {
+	@include type-base(var(--fs-heading-3), var(--lh-heading-3), var(--fw-bold));
 }
 
-.sedona-h3 {
-	@include sedona-type(var(--fs-heading-3), var(--lh-heading-3), var(--fw-bold));
+.type-h4 {
+	@include type-base(var(--fs-heading-4), var(--lh-heading-4), var(--fw-bold));
 }
 
-.sedona-h4 {
-	@include sedona-type(var(--fs-heading-4), var(--lh-heading-4), var(--fw-bold));
+.type-text-phone {
+	@include type-base(
+		var(--fs-text-phone),
+		var(--lh-text-phone),
+		var(--fw-regular)
+	);
 }
 
-.sedona-text-phone {
-	@include sedona-type(var(--fs-text-phone), var(--lh-text-phone), var(--fw-regular));
+.type-text-basic {
+	@include type-base(
+		var(--fs-text-basic),
+		var(--lh-text-basic),
+		var(--fw-regular)
+	);
 }
 
-.sedona-text-basic {
-	@include sedona-type(var(--fs-text-basic), var(--lh-text-basic), var(--fw-regular));
+.type-text-blocks {
+	@include type-base(
+		var(--fs-text-blocks),
+		var(--lh-text-blocks),
+		var(--fw-regular)
+	);
 }
 
-.sedona-text-blocks {
-	@include sedona-type(var(--fs-text-blocks), var(--lh-text-blocks), var(--fw-regular));
+.type-text-input {
+	@include type-base(
+		var(--fs-text-input),
+		var(--lh-text-input),
+		var(--fw-regular)
+	);
 }
 
-.sedona-text-input {
-	@include sedona-type(var(--fs-text-input), var(--lh-text-input), var(--fw-regular));
+.type-text-small {
+	@include type-base(
+		var(--fs-text-small),
+		var(--lh-text-small),
+		var(--fw-regular)
+	);
 }
 
-.sedona-text-small {
-	@include sedona-type(var(--fs-text-small), var(--lh-text-small), var(--fw-regular));
+.type-text-second {
+	@include type-base(
+		var(--fs-text-basic),
+		var(--lh-text-basic),
+		var(--fw-regular),
+		var(--c-text-second)
+	);
 }
 
-.sedona-text-second {
-	@include sedona-type(var(--fs-text-basic), var(--lh-text-basic), var(--fw-regular), var(--c-text-second));
-}
+.type-btn-text-sm {
+	@include type-base(var(--fs-btn-small), var(--lh-btn-small), var(--fw-bold));
 
-.sedona-btn-text-sm {
-	@include sedona-type(var(--fs-btn-small), var(--lh-btn-small), var(--fw-bold));
 	text-transform: uppercase;
 }
 
-.sedona-btn-text-lg {
-	@include sedona-type(var(--fs-btn-big), var(--lh-btn-big), var(--fw-bold));
+.type-btn-text-lg {
+	@include type-base(var(--fs-btn-big), var(--lh-btn-big), var(--fw-bold));
+
 	text-transform: uppercase;
 }
 
@@ -77,7 +95,9 @@ $title-variants: (
 		mob: 24px,
 		tab: 28px,
 		desk: 30px,
-		lh: 1.2,
+		lh-mob: 1.2,
+		lh-tab: 1.2,
+		lh-desk: 1.2,
 		color: var(--c-text),
 		weight: 700,
 	),
@@ -85,7 +105,9 @@ $title-variants: (
 		mob: 20px,
 		tab: 24px,
 		desk: 24px,
-		lh: 1.17,
+		lh-mob: 1.17,
+		lh-tab: 1.17,
+		lh-desk: 1.17,
 		color: var(--c-primary),
 		weight: 700,
 	),
@@ -93,7 +115,9 @@ $title-variants: (
 		mob: 18px,
 		tab: 20px,
 		desk: 20px,
-		lh: 1.2,
+		lh-mob: 1.2,
+		lh-tab: 1.2,
+		lh-desk: 1.2,
 		color: var(--c-text-second),
 		weight: 700,
 	),
@@ -103,7 +127,9 @@ $subtitle-variants: (
 		mob: 18px,
 		tab: 20px,
 		desk: 24px,
-		lh: 1.17,
+		lh-mob: 1.17,
+		lh-tab: 1.17,
+		lh-desk: 1.17,
 		color: var(--c-text),
 		weight: 700,
 	),
@@ -111,7 +137,9 @@ $subtitle-variants: (
 		mob: 16px,
 		tab: 18px,
 		desk: 20px,
-		lh: 1.2,
+		lh-mob: 1.2,
+		lh-tab: 1.2,
+		lh-desk: 1.2,
 		color: var(--c-primary),
 		weight: 700,
 	),
@@ -119,7 +147,9 @@ $subtitle-variants: (
 		mob: 16px,
 		tab: 18px,
 		desk: 18px,
-		lh: 1.17,
+		lh-mob: 1.17,
+		lh-tab: 1.17,
+		lh-desk: 1.17,
 		color: var(--c-text-second),
 		weight: 400,
 	),
@@ -129,7 +159,9 @@ $text-variants: (
 		mob: 14px,
 		tab: 16px,
 		desk: 16px,
-		lh: 1.31,
+		lh-mob: 1.31,
+		lh-tab: 1.31,
+		lh-desk: 1.31,
 		color: var(--c-text),
 		weight: 400,
 	),
@@ -137,7 +169,9 @@ $text-variants: (
 		mob: 14px,
 		tab: 16px,
 		desk: 16px,
-		lh: 1.31,
+		lh-mob: 1.31,
+		lh-tab: 1.31,
+		lh-desk: 1.31,
 		color: var(--c-primary),
 		weight: 400,
 	),
@@ -145,7 +179,9 @@ $text-variants: (
 		mob: 13px,
 		tab: 14px,
 		desk: 18px,
-		lh: 1.17,
+		lh-mob: 1.17,
+		lh-tab: 1.17,
+		lh-desk: 1.17,
 		color: var(--c-text-second),
 		weight: 400,
 	),

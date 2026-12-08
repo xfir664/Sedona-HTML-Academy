@@ -5,42 +5,45 @@
 Реализация в коде:
 
 - Цвета и шкала типографики: [`app/assets/styles/_tokens.scss`](../app/assets/styles/_tokens.scss)
-- Классы `.sedona-h1` … `.sedona-btn-text-lg`: [`app/assets/styles/_typography.scss`](../app/assets/styles/_typography.scss)
+- Классы `.type-h1` … `.type-btn-text-lg` (миксин `type-base`): [`app/assets/styles/_typography.scss`](../app/assets/styles/_typography.scss)
 - Шрифт PT Sans: `nuxt.config.ts` → `@nuxt/fonts`
 
 ## Цвета (семантика)
 
-| Figma | CSS variable |
-|-------|----------------|
-| Texts/Texts/basic | `--c-text` |
-| Texts/second | `--c-text-second` |
-| Texts/active | `--c-text-active` |
-| Buttons/basic | `--c-btn-basic` |
-| Buttons/second | `--c-btn-second` |
-| Buttons/select | `--c-btn-select` |
-| Icons/basic | `--c-icon-basic` |
-| Icons/second | `--c-icon-second` |
-| Icons/text | `--c-icon-text` |
-| Forms/elements-1 | `--c-form-element-1` |
-| Forms/elements-2 | `--c-form-element-2` |
-| Forms/inputs | `--c-input-text` |
+| Figma             | CSS variable         |
+| ----------------- | -------------------- |
+| Texts/Texts/basic | `--c-text`           |
+| Texts/second      | `--c-text-second`    |
+| Texts/active      | `--c-text-active`    |
+| Buttons/basic     | `--c-btn-basic`      |
+| Buttons/second    | `--c-btn-second`     |
+| Buttons/select    | `--c-btn-select`     |
+| Icons/basic       | `--c-icon-basic`     |
+| Icons/second      | `--c-icon-second`    |
+| Icons/text        | `--c-icon-text`      |
+| Forms/elements-1  | `--c-form-element-1` |
+| Forms/elements-2  | `--c-form-element-2` |
+| Forms/inputs      | `--c-input-text`     |
 
 ## Типографика
 
-| Figma style | Класс | Token size / line-height |
-|-------------|-------|---------------------------|
-| Headings/Heading 1 | `.sedona-h1` | 60 / 78 |
-| Headings/Heading 2 | `.sedona-h2` | 30 / 36 |
-| Headings/Heading 3 | `.sedona-h3` | 24 / 28 |
-| Headings/Heading 4 | `.sedona-h4` | 20 / 24 |
-| Texts/Text basic | `.sedona-text-basic` | 22 / 26 |
-| Texts/Text blocks | `.sedona-text-blocks` | 18 / 21 |
-| Texts/Text small | `.sedona-text-small` | 16 / 21 |
-| Buttons/Button small | `.sedona-btn-text-sm` | 16 / 20, bold, uppercase |
-| Buttons/Button big | `.sedona-btn-text-lg` | 20 / 36, bold, uppercase |
+| Figma style          | Класс               | Token size / line-height |
+| -------------------- | ------------------- | ------------------------ |
+| Headings/Heading 1   | `.type-h1`          | 60 / 78                  |
+| Headings/Heading 2   | `.type-h2`          | 30 / 36                  |
+| Headings/Heading 3   | `.type-h3`          | 24 / 28                  |
+| Headings/Heading 4   | `.type-h4`          | 20 / 24                  |
+| Texts/Text basic     | `.type-text-basic`  | 22 / 26                  |
+| Texts/Text blocks    | `.type-text-blocks` | 18 / 21                  |
+| Texts/Text small     | `.type-text-small`  | 16 / 21                  |
+| Buttons/Button small | `.type-btn-text-sm` | 16 / 20, bold, uppercase |
+| Buttons/Button big   | `.type-btn-text-lg` | 20 / 36, bold, uppercase |
 
-## Сетка
+## Сетка (локально в компонентах)
 
-- `--layout-max-width`: 1200px
-- `--layout-padding-x`: 70px
-- `--header-height`: 64px
+Размеры макета не вынесены в `:root` — заданы в стилях потребителей (см. feedback про область видимости CSS):
+
+| Значение                       | Где                                        |
+| ------------------------------ | ------------------------------------------ |
+| контент 1200px, padding-x 70px | `AppHeader.vue`, `pages/catalog/index.vue` |
+| шапка 64px, логотип 140×70px   | `AppHeader.vue`                            |

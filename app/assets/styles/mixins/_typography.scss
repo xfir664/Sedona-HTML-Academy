@@ -4,23 +4,41 @@
 // Генерирует стили из SCSS map для глобальных классов .title, .text, .subtitle.
 // Используется в _typography.scss.
 //
-// Map должен содержать ключи: mob, tab, desk, lh, color, weight (опционально).
+// Map: mob, tab, desk (font-size); lh-mob, lh-tab, lh-desk (line-height);
+// color, weight (опционально).
 // ============================================================================
 
 @use "sass:map";
 @use "../var.scss" as *;
+@use "./responsive" as *;
+
+/// Фиксированная типографика из CSS-токенов (--fs-*, --lh-*, --fw-*).
+@mixin type-base(
+	$size,
+	$lh,
+	$weight: var(--fw-regular),
+	$color: var(--c-text)
+) {
+	margin: 0;
+	color: $color;
+	font-family: var(--font-family-base);
+	font-size: $size;
+	font-weight: $weight;
+	line-height: $lh;
+}
 
 @mixin typography-variant($config) {
-	font-size: map.get($config, mob);
-	line-height: map.get($config, lh);
 	color: map.get($config, color);
 	font-weight: map.get($config, weight);
 
-	@media (min-width: $breakpoint-tablet) {
-		font-size: map.get($config, tab);
-	}
-
-	@media (min-width: $breakpoint-desktop) {
-		font-size: map.get($config, desk);
-	}
+	@include responsive-font(
+		map.get($config, mob),
+		map.get($config, tab),
+		map.get($config, desk)
+	);
+	@include responsive-line-height(
+		map.get($config, lh-mob),
+		map.get($config, lh-tab),
+		map.get($config, lh-desk)
+	);
 }

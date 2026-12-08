@@ -33,7 +33,7 @@ const heroPhoto = "/img/hero/index-background.jpg";
 		</div>
 
 		<div class="main-hero__intro">
-			<h2 id="main-hero-title" class="main-hero__title sedona-h2">
+			<h2 id="main-hero-title" class="main-hero__title type-h2">
 				Седона — небольшой городок в Аризоне, заслуживающий большего!
 			</h2>
 			<p class="main-hero__subtitle">

@@ -25,10 +25,10 @@ assets/styles/
 
 All values in `:root`. Categories and prefixes:
 
-| Category | Prefix | Example |
-|-----------|---------|--------|
-| Color primitive | `--c-` | `--c-blue-600`, `--c-neutral-200` |
-| Color semantic | `--c-` | `--c-page-bg`, `--c-text`, `--c-disabled-bg` |
+| Category        | Prefix | Example                                      |
+| --------------- | ------ | -------------------------------------------- |
+| Color primitive | `--c-` | `--c-blue-600`, `--c-neutral-200`            |
+| Color semantic  | `--c-` | `--c-page-bg`, `--c-text`, `--c-disabled-bg` |
 
 ### Semantic vs primitive
 
@@ -59,8 +59,8 @@ Mechanism: `[data-theme="dark"]` overrides **semantic** tokens only.
 ```scss
 // _dark.scss
 [data-theme="dark"] {
-    --c-page-bg: #121212;
-    --c-text: #e0e0e0;
+	--c-page-bg: #121212;
+	--c-text: #e0e0e0;
 }
 ```
 
@@ -80,8 +80,24 @@ SCSS map → `typography-variant` mixin → classes `.title--base`, `.text--prim
 
 ```scss
 $title-variants: (
-    base: (mob: 18px, tab: 18px, desk: 18px, lh: 21px, color: #000),
-    primary: (mob: 23px, tab: 23px, desk: 23px, lh: 34px, color: #419516),
+	base: (
+		mob: 18px,
+		tab: 18px,
+		desk: 18px,
+		lh-mob: 21px,
+		lh-tab: 21px,
+		lh-desk: 24px,
+		color: #000,
+	),
+	primary: (
+		mob: 23px,
+		tab: 23px,
+		desk: 23px,
+		lh-mob: 30px,
+		lh-tab: 32px,
+		lh-desk: 34px,
+		color: #419516,
+	),
 );
 ```
 
@@ -95,17 +111,17 @@ $title-variants: (
 
 Keyframes + utility classes. Durations via tokens.
 
-| Keyframe | Class | Purpose |
-|----------|-------|-----------|
-| `fadeIn` | `.animate-fade-in` | Fade in |
-| `fadeOut` | `.animate-fade-out` | Fade out |
-| `slideInUp` | `.animate-slide-up` | Slide up |
-| `slideInDown` | `.animate-slide-down` | Slide down |
-| `slideInLeft` | `.animate-slide-left` | Slide left |
-| `slideInRight` | `.animate-slide-right` | Slide right |
-| `scaleIn` | `.animate-scale-in` | Scale in |
-| `skeletonPulse` | `.animate-skeleton` | Skeleton pulse |
-| `spin` | `.animate-spin` | Spin |
+| Keyframe        | Class                  | Purpose        |
+| --------------- | ---------------------- | -------------- |
+| `fadeIn`        | `.animate-fade-in`     | Fade in        |
+| `fadeOut`       | `.animate-fade-out`    | Fade out       |
+| `slideInUp`     | `.animate-slide-up`    | Slide up       |
+| `slideInDown`   | `.animate-slide-down`  | Slide down     |
+| `slideInLeft`   | `.animate-slide-left`  | Slide left     |
+| `slideInRight`  | `.animate-slide-right` | Slide right    |
+| `scaleIn`       | `.animate-scale-in`    | Scale in       |
+| `skeletonPulse` | `.animate-skeleton`    | Skeleton pulse |
+| `spin`          | `.animate-spin`        | Spin           |
 
 ### Adding an animation
 
@@ -120,11 +136,11 @@ Component configs (`_config.scss`) use tokens:
 ```scss
 // components/UI/MyBtn/_btn.config.scss
 $btn-variants: (
-    primary: (
-        color: var(--c-white),
-        bg: var(--c-blue-600),
-        // ...
-    ),
+	primary: (
+		color: var(--c-white),
+		bg: var(--c-blue-600),
+		// ...
+	),
 );
 ```
 
