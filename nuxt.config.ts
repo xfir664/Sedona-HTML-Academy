@@ -15,12 +15,10 @@ export default defineNuxtConfig({
 
 	css: ["~/assets/styles/main.scss", "~/assets/styles/nuxt-ui.css"],
 
-	// Тема: см. docs/repo/theme-strategy.md — выбор между токенами (_dark.scss / data-theme)
-	// и @nuxtjs/color-mode не зафиксирован. Для связки с _dark используйте dataValue: "theme".
+	// Тема: @nuxtjs/color-mode → класс .dark на <html>; кастомная вёрстка — _tokens-color-mode.scss
 	colorMode: {
 		preference: "light",
 		fallback: "light",
-		dataValue: "color-mode-theme",
 		disableTransition: true,
 	},
 

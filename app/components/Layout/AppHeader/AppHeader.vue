@@ -3,8 +3,20 @@ import LogoSedona from "~/assets/imgs/logo.svg?component";
 import { headerNavLinks } from "./_constants/header-nav-links";
 
 const route = useRoute();
+const colorMode = useColorMode();
 
 const favoriteCount = 12;
+
+const isLightTheme = computed(() => colorMode.value === "light");
+const isDarkTheme = computed(() => colorMode.value === "dark");
+
+function setLightTheme() {
+	colorMode.preference = "light";
+}
+
+function setDarkTheme() {
+	colorMode.preference = "dark";
+}
 </script>
 
 <template>
@@ -41,6 +53,31 @@ const favoriteCount = 12;
 			</div>
 
 			<div class="app-header__user">
+				<div
+					class="app-header__theme"
+					role="group"
+					aria-label="Тема оформления"
+				>
+					<UButton
+						icon="i-mdi-weather-sunny"
+						color="neutral"
+						size="sm"
+						:variant="isLightTheme ? 'solid' : 'ghost'"
+						:aria-pressed="isLightTheme"
+						aria-label="Светлая тема"
+						@click="setLightTheme"
+					/>
+					<UButton
+						icon="i-mdi-weather-night"
+						color="neutral"
+						size="sm"
+						:variant="isDarkTheme ? 'solid' : 'ghost'"
+						:aria-pressed="isDarkTheme"
+						aria-label="Тёмная тема"
+						@click="setDarkTheme"
+					/>
+				</div>
+
 				<div class="app-header__actions">
 					<button class="app-header__icon-btn" type="button" aria-label="Поиск">
 						<SvgoSearch class="app-header__icon" aria-hidden="true" />
@@ -153,9 +190,16 @@ const favoriteCount = 12;
 
 	&__user {
 		display: flex;
-		gap: 20px;
+		gap: 12px;
 		align-items: center;
 		min-height: 64px;
+	}
+
+	&__theme {
+		display: flex;
+		flex-shrink: 0;
+		gap: var(--ds-spacing-xs);
+		align-items: center;
 	}
 
 	&__actions {

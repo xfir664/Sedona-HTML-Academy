@@ -1,0 +1,40 @@
+// ============================================================================
+// Тёмная тема для кастомной вёрстки (--ds-*), без _dark.scss.
+// Активация: @nuxtjs/color-mode добавляет класс .dark на <html>.
+// ============================================================================
+
+.dark {
+	--ds-c-body-bg: #222;
+	--ds-c-page-bg: #121212;
+	--ds-c-disabled-bg: #2a2a2a;
+	--ds-c-input-bg: #2a2a2a;
+	--ds-c-input-bg-hover: #333;
+	--ds-c-text: #e0e0e0;
+	--ds-c-text-second: #b8b8b8;
+	--ds-c-text-active: #e8c4b0;
+	--ds-c-icon-basic: #e0e0e0;
+	--ds-c-icon-second: #8bc4de;
+	--ds-c-border: #444;
+	--ds-c-neutral-50: #1a1a1a;
+	--ds-c-neutral-100: #222;
+	--ds-c-neutral-200: #2a2a2a;
+	--ds-c-neutral-300: #333;
+	--ds-c-neutral-400: #3a3a3a;
+	--ds-c-primary: #7bb8d8;
+	--ds-c-primary-hover: #8bc4de;
+	--ds-c-primary-active: #6aaec8;
+	--ds-c-primary-light: rgb(123 184 216 / 10%);
+	--ds-c-primary-light-active: rgb(123 184 216 / 18%);
+	--ds-c-primary-text: #121212;
+	--ds-c-base-bg: #2a2a2a;
+	--ds-c-base-hover: #383838;
+	--ds-c-base-active: #444;
+	--ds-c-base-text: #e0e0e0;
+	--ds-c-btn-basic: #9a7b6c;
+	--ds-c-btn-basic-hover: #b0927f;
+	--ds-c-btn-second: #5a9fc4;
+	--ds-c-btn-second-hover: #6eb0d4;
+	--ds-c-focus-ring: rgb(123 184 216 / 50%);
+	--ds-shadow-sm: 0 1px 3px rgb(0 0 0 / 40%);
+	--ds-shadow-md: 0 4px 12px rgb(0 0 0 / 50%);
+}

@@ -39,13 +39,6 @@ const heroPhoto = "/img/hero/index-background.jpg";
 			<p class="main-hero__subtitle">
 				Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!
 			</p>
-			<UButton
-				icon="i-lucide-arrow-right"
-				color="primary"
-				size="lg"
-				class="main-hero__button"
-				>Подробнее</UButton
-			>
 		</div>
 	</section>
 </template>

@@ -7,7 +7,7 @@
 //   color: var(--ds-c-text-second);
 //   font-size: var(--ds-fs-heading-2);
 //
-// Темизация (dark mode): семантика переопределяется в _dark.scss.
+// Темизация (dark mode): семантика при классе .dark — _tokens-color-mode.scss (+ @nuxtjs/color-mode).
 //
 // Префикс --ds- (design system): наши токены не пересекаются с палитрами UI-библиотек
 // и других пакетов; имя не привязано к проекту — можно вынести в shared-пакет.
