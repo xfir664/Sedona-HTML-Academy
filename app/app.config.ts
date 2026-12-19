@@ -1,8 +1,8 @@
 export default defineAppConfig({
 	ui: {
 		colors: {
-			primary: "red",
-			light: "white",
+			primary: "basic",
+			secondary: "accent",
 		},
 		button: {
 			defaultVariants: { color: "primary", size: "md" },

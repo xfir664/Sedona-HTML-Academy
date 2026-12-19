@@ -40,6 +40,10 @@ const heroPhoto = "/img/hero/index-background.jpg";
 				Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!
 			</p>
 		</div>
+
+		<div class="main-hero__offer">
+			<MainMainHotelCard />
+		</div>
 	</section>
 </template>
 
@@ -193,6 +197,24 @@ const heroPhoto = "/img/hero/index-background.jpg";
 		margin-top: 25px;
 		font-size: var(--ds-fs-text-basic);
 		line-height: var(--ds-lh-text-basic);
+	}
+}
+
+.main-hero__offer {
+	display: flex;
+	justify-content: center;
+	padding: 0 1.25rem 2.5rem;
+}
+
+@media (width >= $breakpoint-tablet) {
+	.main-hero__offer {
+		padding-bottom: 3.5rem;
+	}
+}
+
+@media (width >= $breakpoint-desktop) {
+	.main-hero__offer {
+		padding: 0 0 3rem;
 	}
 }
 </style>

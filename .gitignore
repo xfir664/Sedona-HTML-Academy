@@ -33,6 +33,9 @@ _localScripts/*
 graphify-out/*
 !graphify-out/README.md
 
+# Skills CLI default drop (канон skills — в .cursor/skills/)
+.agents/
+
 # Server file logs (optional)
 server/logs/*
 !server/logs/README.md

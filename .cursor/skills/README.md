@@ -12,7 +12,12 @@ skills/
   backend/         # nest-rules, create-module, create-endpoint, …
   frontend/        # nuxt-rules, next-rules, auth-bff, create-component, …
   design/          # зарезервировано (пока часто .gitkeep)
+  find-skills/     # поиск и установка skills с skills.sh (README + examples)
+  founder-*/       # пакет jakeschincariol/founder-skill (бизнес-идея, не код витрины)
+  rust-anything/   # порт/миграция на Rust (erkamyaman/rust-anything)
 ```
+
+**Founder pack** (в корне `skills/`, не в `agent/`): у каждого модуля `SKILL.md` (EN, upstream) + `README.md` + `examples.md` (RU). Обзор порядка: [`founder-board/README.md`](founder-board/README.md). Установка пакета: [`find-skills/README.md`](find-skills/README.md).
 
 Каждый модуль: `SKILL.md` (EN, канон) + `README.md` + `examples.md` (RU, для людей) — см. [`../docs/authoring-rules-and-skills.md`](../docs/authoring-rules-and-skills.md).
 

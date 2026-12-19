@@ -4,7 +4,8 @@ import { sharedSvgoConfig } from "./config/svgo.shared.mjs";
 
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
-
+	ssg: false,
+	ssr: false,
 	app: {
 		head: {
 			htmlAttrs: {
