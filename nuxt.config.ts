@@ -4,7 +4,7 @@ import { sharedSvgoConfig } from "./config/svgo.shared.mjs";
 
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
-	ssg: false,
+	// SPA: без SSR на сервере. Отдельного ключа `ssg` в NuxtConfig нет — статика через `nuxt generate` / nitro.
 	ssr: false,
 	app: {
 		head: {
@@ -33,7 +33,7 @@ export default defineNuxtConfig({
 		"@pinia-orm/nuxt",
 		"nuxt-svgo",
 		"nuxt-svg-sprite-icon",
-		"auto-skeleton-vue",
+		"auto-skeleton-vue/nuxt",
 		"nuxt-swiper",
 		"magic-regexp/nuxt",
 		"@nuxtjs/color-mode",
@@ -80,10 +80,18 @@ export default defineNuxtConfig({
 
 	devtools: { enabled: true },
 
+	// Кэш геометрии AutoSkeleton в localStorage — после первого показа карточки скелетон повторяет layout (в т.ч. блок фото).
+	autoSkeleton: {
+		persist: true,
+		version: "sedona-demo-1",
+	},
+
 	// Sourcemap для CSS в dev (канон Nuxt 4). WARN css.devSourcemap (x2) может идти от модуля/Nuxt, не от этого блока.
-	dev: {
-		sourcemap: {
-			css: true,
+	vite: {
+		dev: {
+			sourcemap: {
+				css: true,
+			},
 		},
 	},
 });
