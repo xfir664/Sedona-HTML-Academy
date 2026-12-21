@@ -1,7 +1,32 @@
 // @ts-check
 import tsParser from "@typescript-eslint/parser";
 import eslintConfigPrettier from "eslint-config-prettier";
+import vueParser from "vue-eslint-parser";
 import withNuxt from "./.nuxt/eslint.config.mjs";
+
+/**
+ * `<script lang="ts">` в SFC: vue-eslint-parser + вложенный @typescript-eslint/parser.
+ * Без этого блока аннотации (`let x: number`) в .vue дают Parsing error.
+ */
+/** Стили — Stylelint (`pnpm stylelint:check`), не ESLint. Иначе .scss парсится как JS → ошибки на `@`, `:`, `$`. */
+const ignoreNonEslintSources = {
+	name: "project/ignore-non-eslint",
+	ignores: ["**/*.{scss,css,sass,less}"],
+};
+
+const vueSfcTypeScriptParse = {
+	name: "project/vue-sfc-typescript",
+	files: ["**/*.vue"],
+	languageOptions: {
+		parser: vueParser,
+		parserOptions: {
+			parser: tsParser,
+			ecmaVersion: "latest",
+			sourceType: "module",
+			extraFileExtensions: [".vue"],
+		},
+	},
+};
 
 // Парсинг TS в колокации компонентов (_constants, _interface, …) и app/scripts.
 const colocatedTypeScriptParse = {
@@ -33,6 +58,7 @@ const lineRule = max => [
 const projectLimits = [
 	{
 		name: "project/nesting-and-functions",
+		files: ["**/*.{js,mjs,cjs,ts,vue}"],
 		rules: {
 			// Ограничивает вложенность if/for/while/switch/try (в т.ч. цикл в цикле).
 			"max-depth": ["error", 4],
@@ -44,13 +70,6 @@ const projectLimits = [
 		files: ["**/*.vue"],
 		rules: {
 			// Весь SFC (script + template + style), без отдельного лимита на <style>.
-			"max-lines": lineRule(400),
-		},
-	},
-	{
-		name: "project/scss-css-file-length",
-		files: ["app/**/*.{scss,css}"],
-		rules: {
 			"max-lines": lineRule(400),
 		},
 	},
@@ -79,7 +98,9 @@ const projectLimits = [
 ];
 
 export default withNuxt(
+	ignoreNonEslintSources,
 	eslintConfigPrettier,
 	...projectLimits,
-	colocatedTypeScriptParse
+	colocatedTypeScriptParse,
+	vueSfcTypeScriptParse
 );

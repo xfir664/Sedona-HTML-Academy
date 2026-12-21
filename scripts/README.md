@@ -9,6 +9,10 @@
 - [`_localScripts/`](../_localScripts/README.md) — личные черновики (не в git).
 - [`app/scripts/`](../app/scripts/README.md) — pure-функции **runtime** приложения (импорт из UI/BFF).
 
+## Подпапки
+
+- [`git/`](git/README.md) — локальные git-алиасы (`git sw`), проверка чистого дерева.
+
 ## Примеры задач
 
 - prebuild / codegen

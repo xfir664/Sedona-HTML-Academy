@@ -14,14 +14,25 @@
 		"format:check": "prettier --check \"**/*.{js,ts,mjs,cjs,json,vue,scss,css,md}\"",
 		"lint:check": "eslint . --max-warnings 0",
 		"lint:fix": "eslint . --fix",
-		"stylelint:check": "stylelint \"app/**/*.{vue,scss,css}\""
+		"stylelint:check": "stylelint \"app/**/*.{vue,scss,css}\"",
+		"git:install-aliases": "node scripts/git/install-local-aliases.mjs",
+		"git:require-clean": "node scripts/git/require-clean.mjs"
 	},
 	"lint-staged": {
-		"*.{vue,js,ts,mjs,cjs}": [
+		"*.{js,ts,mjs,cjs}": [
 			"prettier --write",
 			"eslint --fix --no-warn-ignored"
 		],
-		"*.{json,scss,css,md}": "prettier --write"
+		"*.vue": [
+			"prettier --write",
+			"eslint --fix --no-warn-ignored",
+			"stylelint --fix"
+		],
+		"*.{scss,css}": [
+			"prettier --write",
+			"stylelint --fix"
+		],
+		"*.{json,md}": "prettier --write"
 	},
 	"dependencies": {
 		"nuxt": "^4.7.0",
@@ -61,6 +72,7 @@
 		"stylelint": "^18.1.0",
 		"stylelint-config-standard-scss": "^18.0.0",
 		"stylelint-config-standard-vue": "^2.0.0",
+		"stylelint-file-max-lines": "^1.0.0",
 		"tailwindcss": "^4.3.5"
 	},
 	"pnpm": {

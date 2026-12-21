@@ -1,0 +1,7 @@
+# Локально: pnpm run git:install-aliases (include.path ../scripts/git/project.gitconfig)
+# Не переименовываем встроенные switch/checkout — иначе рекурсия в alias.
+
+[alias]
+	require-clean = "!node \"$(git rev-parse --show-toplevel)/scripts/git/require-clean.mjs\""
+	sw = "!f() { git require-clean || exit 1; git switch \"$@\"; }; f"
+	sco = "!f() { git require-clean || exit 1; git checkout \"$@\"; }; f"

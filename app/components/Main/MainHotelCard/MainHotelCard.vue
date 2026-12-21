@@ -23,7 +23,7 @@ const ratingBadgeUi = {
 	base: "flex min-h-[2.3125rem] flex-1 items-center justify-center rounded-[4px] bg-neutral-100 px-2 py-2 font-normal uppercase leading-5 text-default",
 };
 
-let demoLoadTimer;
+let demoLoadTimer: number | undefined;
 
 onMounted(() => {
 	demoLoadTimer = window.setTimeout(() => {
@@ -43,16 +43,14 @@ onUnmounted(() => {
 		<UCard :ui="hotelCardUi">
 			<template v-if="isHotelContentPending">
 				<div class="main-hotel-card__media">
-					<USkeleton
-						class="main-hotel-card__photo h-[212px] w-full rounded-[4px]"
-					/>
+					<USkeleton class="main-hotel-card__photo h-53 w-full rounded-[4px]" />
 				</div>
 
 				<USkeleton class="h-7 w-4/5 rounded-[4px]" />
 
 				<div class="main-hotel-card__meta">
-					<USkeleton class="h-[1.3125rem] w-28 rounded-[4px]" />
-					<USkeleton class="h-[1.3125rem] w-24 rounded-[4px]" />
+					<USkeleton class="h-5.25 w-28 rounded-[4px]" />
+					<USkeleton class="h-5.25 w-24 rounded-[4px]" />
 				</div>
 
 				<div class="main-hotel-card__actions">
@@ -61,8 +59,8 @@ onUnmounted(() => {
 				</div>
 
 				<div class="main-hotel-card__rating">
-					<USkeleton class="h-[1.0625rem] min-w-0 flex-1 rounded-[4px]" />
-					<USkeleton class="h-[2.3125rem] min-w-0 flex-1 rounded-[4px]" />
+					<USkeleton class="h-4.25 min-w-0 flex-1 rounded-[4px]" />
+					<USkeleton class="h-9.25 min-w-0 flex-1 rounded-[4px]" />
 				</div>
 			</template>
 
@@ -138,7 +136,7 @@ onUnmounted(() => {
 		<AutoSkeleton
 			id="main-hotel-card-auto-skeleton-demo"
 			:loading="isHotelContentPending"
-			class="main-hotel-card__auto-skeleton block w-full max-w-[340px]"
+			class="main-hotel-card__auto-skeleton block w-full max-w-85"
 			radius="4px"
 		>
 			<UCard v-if="!isHotelContentPending" :ui="hotelCardUi">

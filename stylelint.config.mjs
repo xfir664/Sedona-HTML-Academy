@@ -1,6 +1,6 @@
 /**
- * Лимит строк в .scss/.css — ESLint `max-lines` (400) в eslint.config.mjs.
- * Вложенность селекторов — здесь (`max-nesting-depth`).
+ * Лимит строк в standalone `.scss` / `.css` — `plugin/file-max-lines` (400).
+ * Вложенность селекторов — `max-nesting-depth`. ESLint стили не линтует.
  *
  * @type {import('stylelint').Config}
  */
@@ -9,6 +9,7 @@ export default {
 		"stylelint-config-standard-scss",
 		"stylelint-config-standard-vue/scss",
 	],
+	plugins: ["stylelint-file-max-lines"],
 	rules: {
 		"selector-class-pattern": null,
 		"no-empty-source": null,
@@ -36,6 +37,22 @@ export default {
 				],
 			},
 		],
+		// Только для overrides ниже; на .vue не распространяется.
+		"plugin/file-max-lines": null,
 	},
+	overrides: [
+		{
+			files: ["app/**/*.{scss,css}"],
+			rules: {
+				"plugin/file-max-lines": [
+					400,
+					{
+						// Плагин: одно значение; близко к ESLint skipComments (пустые строки считаются).
+						ignore: "comments",
+					},
+				],
+			},
+		},
+	],
 	ignoreFiles: ["**/.nuxt/**", "**/dist/**", "**/.output/**"],
 };
