@@ -22,7 +22,6 @@ export default defineNuxtConfig({
 		fallback: "light",
 		disableTransition: true,
 	},
-
 	modules: [
 		"@nuxt/eslint",
 		"@nuxt/ui",
@@ -33,7 +32,7 @@ export default defineNuxtConfig({
 		"@pinia/nuxt",
 		"@pinia-orm/nuxt",
 		"nuxt-svgo",
-		"@nuxtjs/svg-sprite",
+		"nuxt-svg-sprite-icon",
 		"auto-skeleton-vue",
 		"nuxt-swiper",
 		"magic-regexp/nuxt",
@@ -61,18 +60,11 @@ export default defineNuxtConfig({
 	},
 
 	svgSprite: {
-		// Источники только в svg/; gen/ — вывод модуля (не сканировать вместе с input).
-		input: "~/assets/sprite/svg",
-		output: "~/assets/sprite/gen",
-		svgoConfig: sharedSvgoConfig,
+		input: "~/assets/icons",
+		output: "~/assets/sprite",
+		optimize: true,
 		// iconsPath: false ломает dev: useSprite.dev импортирует #svg-sprite-icons (баг/ограничение модуля).
 		// Чтобы скрыть витрину на проде — $production.routeRules для /_icons (редирект/404), не iconsPath: false.
-	},
-
-	$production: {
-		routeRules: {
-			"/_icons": { redirect: { to: "/", statusCode: 404 } },
-		},
 	},
 
 	svgo: {
