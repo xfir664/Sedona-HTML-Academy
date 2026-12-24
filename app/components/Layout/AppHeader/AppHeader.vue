@@ -1,104 +1,45 @@
 <script setup lang="ts">
-import LogoSedona from "~/assets/imgs/logo.svg?component";
+import MainLogo from "~/assets/imgs/logo.svg?component";
 import { headerNavLinks } from "./_constants/header-nav-links";
 
-const route = useRoute();
-const colorMode = useColorMode();
+// const route = useRoute();
+// const colorMode = useColorMode();
 
 const favoriteCount = 12;
 
-const isLightTheme = computed(() => colorMode.value === "light");
-const isDarkTheme = computed(() => colorMode.value === "dark");
+// const isLightTheme = computed(() => colorMode.value === "light");
+// const isDarkTheme = computed(() => colorMode.value === "dark");
 
-function setLightTheme() {
-	colorMode.preference = "light";
-}
+// function setLightTheme() {
+// 	colorMode.preference = "light";
+// }
 
-function setDarkTheme() {
-	colorMode.preference = "dark";
-}
+// function setDarkTheme() {
+// 	colorMode.preference = "dark";
+// }
 </script>
 
 <template>
-	<header class="app-header">
-		<div class="app-header__inner">
-			<div class="app-header__start">
-				<NuxtLink
-					class="app-header__logo"
-					to="/"
-					aria-label="Седона — на главную"
-				>
-					<LogoSedona class="app-header__logo-img" aria-hidden="true" />
-				</NuxtLink>
-
-				<nav class="app-header__nav" aria-label="Основная навигация">
-					<ul class="app-header__menu">
-						<li
-							v-for="item in headerNavLinks"
-							:key="item.label"
-							class="app-header__menu-item"
-						>
-							<NuxtLink
-								class="app-header__menu-link"
-								:class="{
-									'app-header__menu-link--active': item.isActive(route.path),
-								}"
-								:to="item.to"
-							>
-								<span class="app-header__menu-text">{{ item.label }}</span>
-							</NuxtLink>
-						</li>
-					</ul>
-				</nav>
-			</div>
-
-			<div class="app-header__user">
-				<div
-					class="app-header__theme"
-					role="group"
-					aria-label="Тема оформления"
-				>
-					<UButton
-						icon="i-mdi-weather-sunny"
-						color="neutral"
-						size="sm"
-						:variant="isLightTheme ? 'solid' : 'ghost'"
-						:aria-pressed="isLightTheme"
-						aria-label="Светлая тема"
-						@click="setLightTheme"
-					/>
-					<UButton
-						icon="i-mdi-weather-night"
-						color="neutral"
-						size="sm"
-						:variant="isDarkTheme ? 'solid' : 'ghost'"
-						:aria-pressed="isDarkTheme"
-						aria-label="Тёмная тема"
-						@click="setDarkTheme"
-					/>
-				</div>
-
-				<div class="app-header__actions">
-					<button class="app-header__icon-btn" type="button" aria-label="Поиск">
-						<SvgoSearch class="app-header__icon" aria-hidden="true" />
-					</button>
-
-					<NuxtLink
-						class="app-header__icon-btn app-header__icon-btn--favorite"
-						to="/catalog"
-						aria-label="Избранное"
-					>
-						<SvgoHeart class="app-header__icon" aria-hidden="true" />
-						<span class="app-header__badge" aria-hidden="true">
-							{{ favoriteCount > 99 ? "99+" : favoriteCount }}
-						</span>
-					</NuxtLink>
-				</div>
-
-				<NuxtLink class="app-header__cta" to="/catalog"> Хочу сюда! </NuxtLink>
-			</div>
-		</div>
-	</header>
+	<UHeader class="test">
+		<template #left>
+			<ULink to="/">
+				<MainLogo width="138" height="64" />
+			</ULink>
+		</template>
+		<UNavigationMenu class="text-base" :items="headerNavLinks" />
+		<template #right>
+			<UButton>
+				<SvgIcon name="search" width="20" height="20" />
+			</UButton>
+			<UButton>
+				<SvgIcon name="heart" width="20" height="20" />
+				<span>{{ favoriteCount }}</span>
+			</UButton>
+			<UButton>
+				<span>Хочу сюда!</span>
+			</UButton>
+		</template>
+	</UHeader>
 </template>
 
 <style scoped lang="scss">

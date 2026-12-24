@@ -9,6 +9,7 @@ useSeoMeta({
 	<div class="catalog-page">
 		<h1 class="catalog-page__title type-h1">Каталог гостиниц</h1>
 		<p class="catalog-page__lead">Страница в разработке.</p>
+		<GlobalSubscribeSection />
 	</div>
 </template>
 

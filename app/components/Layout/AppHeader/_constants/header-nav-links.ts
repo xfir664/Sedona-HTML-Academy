@@ -1,15 +1,13 @@
-import type { NavLink } from "../_interface/nav-link";
+import type { NavigationMenuItem } from "@nuxt/ui";
 
 /** Пункты главного меню header. */
-export const headerNavLinks: NavLink[] = [
+export const headerNavLinks: NavigationMenuItem[] = [
 	{
 		label: "Главная",
 		to: "/",
-		isActive: path => path === "/",
 	},
 	{
 		label: "Гостиницы",
 		to: "/catalog",
-		isActive: path => path.startsWith("/catalog"),
 	},
 ];

@@ -10,6 +10,10 @@ useSeoMeta({
 	<div>
 		<h1 class="visually-hidden">Главная страница</h1>
 		<MainMainHero />
+		<MainMainAdvantages />
+		<MainMainComfortPromo />
+		<MainMainHotelSearch />
+		<GlobalSubscribeSection />
 	</div>
 </template>
 

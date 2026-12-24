@@ -27,4 +27,7 @@
 	--color-accent-800: #406580;
 	--color-accent-900: #38556b;
 	--color-accent-950: #243647;
+
+	/* Типографика Tailwind (text-sm и др.): @theme → --text-sm, --text-sm--line-height
+	   См. docs/feedback/entries/2026-12-24-nuxt-ui-theme-overrides.md */
 }
