@@ -17,6 +17,9 @@
 	display: flex;
 	flex-direction: column;
 	background-color: var(--ds-c-page-bg);
+	color: var(--ds-c-text-base);
+	font-size: var(--ds-fs-lg);
+	line-height: var(--ds-lh-lg);
 	min-height: 100vh;
 	min-height: 100dvh;
 	max-width: $breakpoint-desktop;

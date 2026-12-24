@@ -73,3 +73,4 @@ Rules/skills для Cursor лежат в **[`.cursor/`](../../.cursor/)** у к�
 | CSS/SCSS: локально vs глобально (1 vs 2+ мест)     | [entries/2026-12-08-agent-scss-css-scope.md](./entries/2026-12-08-agent-scss-css-scope.md)                       |
 | Переполнение контента: QA и поведение UI           | [entries/2026-12-08-agent-content-overflow-qa.md](./entries/2026-12-08-agent-content-overflow-qa.md)             |
 | `_localScripts` vs `scripts/` (разовые vs проект)  | [entries/2026-12-08-local-scripts-folder-policy.md](./entries/2026-12-08-local-scripts-folder-policy.md)         |
+| Токены: цвета btn/input отдельно от `--ds-c-text-*` | [entries/2026-12-23-design-tokens-component-colors.md](./entries/2026-12-23-design-tokens-component-colors.md)   |

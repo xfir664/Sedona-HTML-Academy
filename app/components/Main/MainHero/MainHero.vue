@@ -3,6 +3,15 @@ import WelcomeSedona from "~/assets/imgs/hero/welcome.svg?component";
 import HeroDivider from "~/assets/imgs/hero/divider.svg?component";
 
 const heroPhoto = "/img/hero/index-background.jpg";
+
+const img = useImage();
+
+const heroPhotoOptimized = computed(() =>
+	img(heroPhoto, {
+		format: "webp",
+		quality: 80,
+	})
+);
 </script>
 
 <template>
@@ -39,10 +48,6 @@ const heroPhoto = "/img/hero/index-background.jpg";
 			<p class="main-hero__subtitle">
 				Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!
 			</p>
-		</div>
-
-		<div class="main-hero__offer">
-			<MainMainHotelCard />
 		</div>
 	</section>
 </template>

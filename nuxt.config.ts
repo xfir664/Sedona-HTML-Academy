@@ -18,9 +18,10 @@ export default defineNuxtConfig({
 
 	// Тема: @nuxtjs/color-mode → класс .dark на <html>; кастомная вёрстка — _tokens-color-mode.scss
 	colorMode: {
-		preference: "light",
+		preference: "system",
 		fallback: "light",
 		disableTransition: true,
+		classPrefix: "off-",
 	},
 	modules: [
 		"@nuxt/eslint",

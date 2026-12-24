@@ -1,17 +1,9 @@
-// ============================================================================
-// ТИПОГРАФИКА
-//
-// 1) Классы .type-* — 1:1 со стилями Figma (PT Sans, фиксированные px через токены).
-// 2) .title--*, .text--*, .subtitle--* — адаптивные варианты шаблона.
-// ============================================================================
-
 @use "sass:map";
 @use "./var.scss" as *;
 @use "./mixins" as *;
 
-// --- Figma (desktop-first, токены) -----------------------------------------
 
-.type-h1 {
+.ds-h1 {
 	@include type-base(
 		var(--ds-fs-heading-1),
 		var(--ds-lh-heading-1),
@@ -19,7 +11,7 @@
 	);
 }
 
-.type-h2 {
+.ds-h2 {
 	@include type-base(
 		var(--ds-fs-heading-2),
 		var(--ds-lh-heading-2),
@@ -27,7 +19,7 @@
 	);
 }
 
-.type-h3 {
+.ds-h3 {
 	@include type-base(
 		var(--ds-fs-heading-3),
 		var(--ds-lh-heading-3),
@@ -35,7 +27,7 @@
 	);
 }
 
-.type-h4 {
+.ds-h4 {
 	@include type-base(
 		var(--ds-fs-heading-4),
 		var(--ds-lh-heading-4),
@@ -43,7 +35,7 @@
 	);
 }
 
-.type-text-phone {
+.ds-text-phone {
 	@include type-base(
 		var(--ds-fs-text-phone),
 		var(--ds-lh-text-phone),
@@ -51,7 +43,7 @@
 	);
 }
 
-.type-text-basic {
+.ds-text-basic {
 	@include type-base(
 		var(--ds-fs-text-basic),
 		var(--ds-lh-text-basic),
@@ -59,7 +51,7 @@
 	);
 }
 
-.type-text-blocks {
+.ds-text-blocks {
 	@include type-base(
 		var(--ds-fs-text-blocks),
 		var(--ds-lh-text-blocks),
@@ -67,7 +59,7 @@
 	);
 }
 
-.type-text-input {
+.ds-text-input {
 	@include type-base(
 		var(--ds-fs-text-input),
 		var(--ds-lh-text-input),
@@ -75,7 +67,7 @@
 	);
 }
 
-.type-text-small {
+.ds-text-small {
 	@include type-base(
 		var(--ds-fs-text-small),
 		var(--ds-lh-text-small),
@@ -83,7 +75,7 @@
 	);
 }
 
-.type-text-second {
+.ds-text-second {
 	@include type-base(
 		var(--ds-fs-text-basic),
 		var(--ds-lh-text-basic),
@@ -92,7 +84,7 @@
 	);
 }
 
-.type-btn-text-sm {
+.ds-btn-text-sm {
 	@include type-base(
 		var(--ds-fs-btn-small),
 		var(--ds-lh-btn-small),
@@ -102,7 +94,7 @@
 	text-transform: uppercase;
 }
 
-.type-btn-text-lg {
+.ds-btn-text-lg {
 	@include type-base(
 		var(--ds-fs-btn-big),
 		var(--ds-lh-btn-big),
@@ -211,7 +203,7 @@ $text-variants: (
 	),
 );
 
-.title {
+.ds-title {
 	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $title-variants {
@@ -221,7 +213,7 @@ $text-variants: (
 	}
 }
 
-.text {
+.ds-text {
 	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $text-variants {
@@ -231,7 +223,7 @@ $text-variants: (
 	}
 }
 
-.subtitle {
+.ds-subtitle {
 	font-family: var(--ds-font-family-base);
 
 	@each $name, $config in $subtitle-variants {
