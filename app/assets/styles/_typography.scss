@@ -1,3 +1,13 @@
+// ============================================================================
+// ПОКА НЕ ИСПОЛЬЗУЕМ
+//
+// Utility-классы типографики (.ds-h*, .ds-text-*, .ds-title--*, .ds-btn-text-*)
+// в разметке не подключены. Кнопки UButton — nuxt-ui.css + app/config/ui-solid-button.ts.
+//
+// Чтобы включить: раскомментировать блок ниже и @use в main.scss.
+// ============================================================================
+
+/*
 @use "sass:map";
 @use "./var.scss" as *;
 @use "./mixins" as *;
@@ -86,8 +96,8 @@
 
 .ds-btn-text-sm {
 	@include type-base(
-		var(--ds-fs-btn-small),
-		var(--ds-lh-btn-small),
+		var(--btn-text-sm-font-size),
+		var(--btn-text-sm-line-height),
 		var(--ds-fw-bold)
 	);
 
@@ -96,8 +106,8 @@
 
 .ds-btn-text-lg {
 	@include type-base(
-		var(--ds-fs-btn-big),
-		var(--ds-lh-btn-big),
+		var(--btn-text-lg-font-size),
+		var(--btn-text-lg-line-height),
 		var(--ds-fw-bold)
 	);
 
@@ -232,3 +242,4 @@ $text-variants: (
 		}
 	}
 }
+*/

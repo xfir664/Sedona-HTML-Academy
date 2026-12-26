@@ -1,0 +1,14 @@
+---
+description: Shared identifiers — role names, not project codename (Sedona, client slug)
+alwaysApply: true
+---
+
+# Portable naming (agent)
+
+When introducing **reusable** symbols — `app.config` helpers, shared Tailwind class constants, exported UI maps, theme token names — **do not** embed the repo/product name (`Sedona`, client codename).
+
+Use **role** names: `solidUIButtonShell`, `headerNavUI`, `--btn-primary-bg`, `hotelOfferButtonUi`.
+
+Project name is fine in docs/reports, SEO, and brand assets — not in copy-pasteable config/util identifiers.
+
+Full examples and boundaries: skill [`portable-naming`](../../../skills/agent/portable-naming/SKILL.md).

@@ -8,7 +8,7 @@ Canonical labels for `## Чеклист`. **Add a new bullet here first**, then 
 - **Что сделано:** — concrete actions **this turn** only.
 - **Созданные файлы:** — paths created **this turn**; `нет` if none.
 - **Изменённые файлы:** — paths modified **this turn**; `нет` if none.
-- **Линтер:** — per [`lint-policy`](../../../../skills/agent/lint-policy/SKILL.md); `не применимо` when no runtime/test/style sources were touched.
+- **Линтер:** — per [`lint-policy`](../../../../skills/agent/lint-policy/SKILL.md): **every** applicable CLI check this turn (e.g. `pnpm lint:check` **и** `pnpm stylelint:check` при правках стилей — не только ESLint); `не применимо` when no runtime/test/style sources were touched. Several commands → one line, через `;`.
 - **Тесты:** — per [`test-policy`](../../../../skills/agent/test-policy/SKILL.md); `не применимо` when no behavioral/runtime code was touched (including pure Q&A and docs-only).
 
 ## Conditional
@@ -21,13 +21,13 @@ When the task **cannot be completed this turn** (per [`task-scope`](../../../../
 
 ### Include **Блокеры** when
 
-| Case | Examples |
-|------|-----------|
-| **External / env** | Missing env var or credential the agent must not ask for in chat; DB/service not reachable; flaky or pre-existing suite the agent must not mask |
-| **User action or decision** | Start dev server (Tier C), set secrets locally, choose between mutually exclusive options, confirm destructive step — see [`when-to-ask`](../../../../skills/agent/when-to-ask/SKILL.md) |
-| **Tooling / infra stop** | Shell Tier A command timed out or produced no progress — [`shell-policy`](../../../../skills/agent/shell-policy/SKILL.md); `git push` / `gh` failed — [`pr-policy`](../../../../skills/agent/pr-policy/SKILL.md) |
-| **Grinding-loop stop** | ~10 iterations, growing error count, or fix needs a design call — [`grinding-loop`](../../../../skills/agent/lint-policy/references/grinding-loop.md) |
-| **Mode or access** | Implementation requested in read-only mode; manual login or permission only the user has |
+| Case                        | Examples                                                                                                                                                                                                         |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **External / env**          | Missing env var or credential the agent must not ask for in chat; DB/service not reachable; flaky or pre-existing suite the agent must not mask                                                                  |
+| **User action or decision** | Start dev server (Tier C), set secrets locally, choose between mutually exclusive options, confirm destructive step — see [`when-to-ask`](../../../../skills/agent/when-to-ask/SKILL.md)                         |
+| **Tooling / infra stop**    | Shell Tier A command timed out or produced no progress — [`shell-policy`](../../../../skills/agent/shell-policy/SKILL.md); `git push` / `gh` failed — [`pr-policy`](../../../../skills/agent/pr-policy/SKILL.md) |
+| **Grinding-loop stop**      | ~10 iterations, growing error count, or fix needs a design call — [`grinding-loop`](../../../../skills/agent/lint-policy/references/grinding-loop.md)                                                            |
+| **Mode or access**          | Implementation requested in read-only mode; manual login or permission only the user has                                                                                                                         |
 
 ### Omit **Блокеры** when
 

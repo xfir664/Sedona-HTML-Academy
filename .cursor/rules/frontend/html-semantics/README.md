@@ -7,7 +7,7 @@
 ## Когда агент опирается на модуль
 
 - Правки или ревью **`.html`**, `<template>` в `.vue`, JSX с разметкой (glob в rule).
-- Секции лендинга: преимущества, фичи, FAQ, карточки.
+- Секции лендинга: преимущества, фичи, FAQ; Nuxt UI — `UPageHero` / `UPageSection` / `UPageCTA` (см. rule § Nuxt UI page semantics).
 - Замена «div-супа» на landmarks и заголовки.
 
 ## Канон

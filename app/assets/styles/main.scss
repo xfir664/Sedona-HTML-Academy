@@ -3,14 +3,14 @@
 // Подключается в nuxt.config.ts → css: ["~/assets/styles/main.scss"]
 //
 // Порядок импорта важен:
-//   1. Токены (_tokens) — CSS Custom Properties, доступны везде
+//   1. Токены (_tokens + ds-palette.css) — CSS Custom Properties
 //   2. Color mode (_tokens-color-mode) — --ds-* при классе .dark на <html>
 //   3. Переменные (var) — SCSS-брейкпоинты для @media
 //   4. Миксины (mixins/) — папка с переиспользуемыми паттернами
 //   5. Шрифты (fonts) — \@font-face
 //   6. Глобальные стили (global) — reset, body
 //   7. Утилиты (common) — .flex, .visually-hidden, .text-truncate и т.д.
-//   8. Типографика (_typography) — .title, .text, .subtitle
+//   8. Типографика (_typography) — пока отключена, см. файл
 //   9. Анимации (_animations) — keyframes + .animate-* классы
 //
 // Стили компонентов НЕ импортируются здесь — они живут в <style scoped>
@@ -23,5 +23,6 @@
 @use "@/assets/styles/fonts.scss";
 @use "@/assets/styles/global.scss";
 @use "@/assets/styles/common.scss";
-@use "@/assets/styles/_typography.scss";
+
+// @use "@/assets/styles/_typography.scss";
 @use "@/assets/styles/_animations.scss";

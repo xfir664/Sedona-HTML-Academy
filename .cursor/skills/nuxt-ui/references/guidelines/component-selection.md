@@ -127,4 +127,5 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 - Don't overuse `UCard` — plain content with spacing is often better than wrapping everything in cards
 - Use `UPageCard` instead of `UCard` when you need icon, badge, highlight, or links — it's designed for feature grids and landing pages
 - Use `UPageSection` for marketing/landing page sections, not for app UI
+- **Hero** → `UPageHero`; **CTA** → `UPageCTA` (see [`landing.md`](../layouts/landing.md)); align semantics with **`as`** (`root: 'section'`, heading level) — [`nuxt-ui-page-landmarks.md`](../../../frontend/html-semantics/references/nuxt-ui-page-landmarks.md)
 - Use `UContainer` inside `UDashboardPanel` body for consistent content width

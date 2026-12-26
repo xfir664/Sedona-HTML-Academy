@@ -23,7 +23,7 @@ Use the **exact** bullet labels from [references/items.md](references/items.md) 
 - **Что сделано:** concrete actions **this turn** only.
 - **Созданные файлы:** paths created **this turn**, or `нет`.
 - **Изменённые файлы:** paths modified **this turn**, or `нет`.
-- **Линтер:** per [`lint-policy`](../../../skills/agent/lint-policy/SKILL.md); `не применимо` when no runtime/test/style sources were touched.
+- **Линтер:** per [`lint-policy`](../../../skills/agent/lint-policy/SKILL.md) — all applicable CLI checks (e.g. ESLint + Stylelint); `не применимо` when no runtime/test/style sources were touched.
 - **Тесты:** per [`test-policy`](../../../skills/agent/test-policy/SKILL.md); `не применимо` when no behavioral/runtime code was touched (including pure Q&A and docs-only).
 
 **Conditional**

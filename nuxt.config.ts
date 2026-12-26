@@ -54,6 +54,21 @@ export default defineNuxtConfig({
 
 	image: nuxtImageConfig,
 
+	ui: {
+		theme: {
+			colors: [
+				"primary",
+				"secondary",
+				"success",
+				"info",
+				"warning",
+				"error",
+				"neutral",
+				"base",
+			],
+		},
+	},
+
 	fonts: {
 		families: [{ name: "PT Sans", weights: [400, 700] }],
 		processCSSVariables: true,

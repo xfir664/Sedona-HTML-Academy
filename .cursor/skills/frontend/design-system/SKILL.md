@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Manage project design system — tokens, colors, typography, animations, dark theme. Use when adding color, spacing, shadow, font size, animation, dark mode, or linking tokens to component config.
+description: Manage design tokens — prioritize nuxt-ui.css (--btn-*, --input-*) over _tokens.scss (--ds-*). Colors, typography, dark theme, component config.
 ---
 
 # Design system
@@ -9,7 +9,9 @@ description: Manage project design system — tokens, colors, typography, animat
 
 ```
 assets/styles/
-  _tokens.scss       — CSS Custom Properties (:root), single source of truth
+  ds-palette.css     — HEX primitives --ds-c-* (single source; rule scss-styling.mdc)
+  nuxt-ui.css        — PRIMARY: Nuxt UI @theme + component tokens (--btn-*, --input-*, …)
+  _tokens.scss       — SECONDARY: Sedona --ds-* (spacing, legacy blocks; @import ds-palette)
   _dark.scss         — semantic token overrides for dark mode
   _typography.scss   — SCSS maps + .title, .text, .subtitle classes
   _animations.scss   — @keyframes + utility .animate-* classes
@@ -21,9 +23,13 @@ assets/styles/
   main.scss          — entry (import order)
 ```
 
-## Tokens (`_tokens.scss`)
+## Token priority (read first)
 
-All values in `:root`. **Namespace:** every custom property starts with `--ds-` (design system) so tokens do not clash with `@nuxt/ui` or other libraries.
+**`nuxt-ui.css` before `_tokens.scss`** for Nuxt UI and duplicated semantics. Full policy: [`references/nuxt-ui-token-priority.md`](references/nuxt-ui-token-priority.md).
+
+## Tokens (`_tokens.scss` + `nuxt-ui.css`)
+
+Sedona values use `--ds-` in `_tokens.scss`. Nuxt UI / kit values use `--btn-*`, `--input-*`, etc. in `nuxt-ui.css` `@theme`. **Namespace `--ds-`** avoids clashing with third-party palettes; kit tokens are separate on purpose.
 
 Categories and prefixes (after `--ds-`):
 
@@ -50,9 +56,9 @@ Categories and prefixes (after `--ds-`):
 
 ### Adding a new token
 
-1. Add in `:root` inside `_tokens.scss` in the right section
-2. If semantic — add override in `_dark.scss`
-3. Use: `color: var(--ds-c-new-token);`
+1. Nuxt UI component or duplicate Sedona btn/input/select/icon → add in `nuxt-ui.css` `@theme` (and `app/config/ui-*.ts` if needed)
+2. Else → `:root` in `_tokens.scss`; semantic color → `_dark.scss`
+3. Use: `var(--btn-*)` or `var(--ds-c-*)` per priority doc — never both names for the same new feature
 
 ## Dark theme (`_dark.scss`)
 

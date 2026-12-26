@@ -14,7 +14,7 @@ description: >-
 ## Policy
 
 1. **Discover** the project's lint/check command — see [discovery.md](references/discovery.md).
-2. **Run** from the root of the repo/package where you edited files — Tier A in [`shell-policy`](../shell-policy/SKILL.md) (bounded wait, no approval per run).
+2. **Run** every applicable check from discovery (often **more than one**, e.g. ESLint + Stylelint) from the root of the repo/package where you edited files — Tier A in [`shell-policy`](../shell-policy/SKILL.md) (bounded wait, no approval per run).
 3. **Fix** all reported errors you introduced or exposed; re-run until clean or you hit a real blocker — loop rules: [grinding-loop.md](references/grinding-loop.md).
 4. **Do not** treat IDE diagnostics (`ReadLints`) as sufficient when the project defines a CLI lint/check script.
 5. **Monorepo / multi-package:** lint **each** touched package or service (per workspace rules if present).
@@ -22,7 +22,7 @@ description: >-
 
 ## Completion bar
 
-Do **not** mark an implementation task done while the official check still fails on your changes.
+Do **not** mark an implementation task done while **any** applicable official check still fails on your changes.
 
 Claim "passes" only from a run made **after** your last edit in this turn; an earlier green result does not carry over.
 
@@ -32,15 +32,17 @@ If blocked (missing deps, env, flaky CI): fix what you can, state the outcome in
 
 Every user reply includes **Линтер:** per `chat-closing-checklist`. Examples:
 
-| Situation | Value |
-|-----------|--------|
-| No code touched | `не применимо` |
-| No lint script found | `не настроен в проекте` |
-| Check passed | `` `<command>` (`<root>`) — ок `` |
-| Fixed after failures | `` `<command>` — было N, исправлено, повтор — ок `` |
-| Still failing / blocked | `` `<command>` — не завершён: <reason> `` |
+| Situation                  | Value                                                                |
+| -------------------------- | -------------------------------------------------------------------- |
+| No code touched            | `не применимо`                                                       |
+| No lint script found       | `не настроен в проекте`                                              |
+| Check passed (one command) | `` `<command>` (`<root>`) — ок ``                                    |
+| Check passed (several)     | `` `<cmd1>` — ок; `<cmd2>` — ок `` (only commands you ran this turn) |
+| One skipped (out of scope) | `` `<cmd1>` — ок; `<cmd2>` — не применимо (нет правок по glob) ``    |
+| Fixed after failures       | `` `<command>` — было N, исправлено, повтор — ок ``                  |
+| Still failing / blocked    | `` `<command>` — не завершён: <reason> ``                            |
 
-Use the **actual** command you ran (`pnpm lint:check`, `ruff check`, `dotnet format --verify-no-changes`, etc.).
+Use the **actual** commands you ran (`pnpm lint:check`, `pnpm stylelint:check`, `ruff check`, etc.). **Do not** report `lint:check` alone as “линтер ок”, if Stylelint (or another script) applied to your edits and was not run.
 
 ## Stack-specific rules
 

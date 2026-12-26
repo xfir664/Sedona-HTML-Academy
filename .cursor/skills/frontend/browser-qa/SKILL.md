@@ -1,9 +1,9 @@
 ---
 name: browser-qa
 description: >-
-  Visual and network UI checks in Cursor browser after edits — screenshots,
-  console, same-origin /api network, theme/viewport. Use after components,
-  forms, layout, styles.
+  Visual and network UI checks in Cursor browser after edits — snapshots,
+  screenshots, console, /api network. Mandatory after substantive Vue layout /
+  markup before closing the task; see rule ui-verification.
 ---
 
 # Browser QA (frontend)
@@ -12,7 +12,8 @@ Opt-in. Details: [`references/browser-verification.md`](references/browser-verif
 
 ## When
 
-- Finished UI/UX edits and need smoke before PR
+- **Finished** layout / markup / Nuxt UI slot changes in `app/` (rule `ui-verification`)
+- Finished UI/UX edits before PR
 - Suspected hydration, 422 mapping, broken `/api` proxy
 
 ## When not to apply

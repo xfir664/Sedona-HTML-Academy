@@ -1,5 +1,5 @@
 ---
-description: After edits — ESLint in this repo; do not rely on ReadLints alone
+description: After edits — ESLint + Stylelint in this repo; do not rely on ReadLints alone
 alwaysApply: true
 ---
 
@@ -7,25 +7,45 @@ alwaysApply: true
 
 After **substantive** code changes — before completing the task.
 
+## CLI checks in this repo (Nuxt client)
+
+| Script | Tool | Scope |
+|--------|------|--------|
+| `pnpm lint:check` | ESLint | `.` (TS, JS, Vue SFC script, etc.) |
+| `pnpm stylelint:check` | Stylelint | `app/**/*.{vue,scss,css}` |
+
+`lint:check` **does not** include Stylelint. After style or Vue template/class changes, **also** run `pnpm stylelint:check` (or `pnpm exec stylelint --fix` on touched paths).
+
+Optional (CI / pre-push): `pnpm format:check` — Prettier; run when you changed formatting-sensitive files and the team uses it in CI.
+
 ## When to check
 
-Runtime code, for example:
+**ESLint** (`pnpm lint:check`) — runtime code, for example:
 
 - **Nuxt:** `app/**/*.{ts,vue}`, `server/**/*.{ts,js}`
 - **Next:** `src/**/*.{ts,tsx}`, `middleware.ts`, `scripts/**/*.{ts,js,mjs}`, `tests/**/*.ts`
 - Refactors, types, shared helpers, BFF / route handlers
 
-**Skip:** `.md` only, `.scss` without TS/JSX/Vue, `.env.example`, configs without runtime code.
+**Stylelint** (`pnpm stylelint:check`) — when you touched:
+
+- `app/**/*.{vue,scss,css}` (including `app/assets/styles/nuxt-ui.css`, `_tokens.scss`, `<style>` in SFCs)
+
+**Skip both:** `.md` only, `.env.example`, configs without runtime/style targets.
 
 ## Order
 
-1. **`ReadLints`** on touched files — fast, but **insufficient** for `max-lines` / `max-lines-per-function`.
-2. Required **`pnpm lint:check`** from repo root if runtime code was touched.
-3. Fix errors and re-run `pnpm lint:check`.
-4. Autofix: `pnpm lint:fix` only on changed paths.
+1. **`ReadLints`** on touched files — fast, but **insufficient** for `max-lines` / `max-lines-per-function` and for Stylelint rules.
+2. Required **`pnpm lint:check`** from repo root when ESLint scope was touched.
+3. Required **`pnpm stylelint:check`** when style scope was touched (or targeted `stylelint --fix` on changed files).
+4. Fix errors and re-run the checks that failed.
+5. Autofix: `pnpm lint:fix` / `stylelint --fix` only on changed paths.
 
 ## Constraints
 
-- Do not lint files you did not touch.
-- Do not mark task done while `lint:check` fails.
-- Do not rely only on dev-server overlay: agent runs `lint:check` itself.
+- Do not lint files you did not touch (narrow Stylelint path when possible).
+- Do not mark task done while **`lint:check` or applicable `stylelint:check`** fails.
+- Do not rely only on dev-server overlay or `@nuxtjs/stylelint-module` on save: agent runs CLI checks itself.
+
+## Checklist
+
+Report **both** outcomes on one **Линтер:** line when both ran — per [`lint-policy`](../../../skills/agent/lint-policy/SKILL.md).

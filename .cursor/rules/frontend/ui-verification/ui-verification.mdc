@@ -1,0 +1,30 @@
+---
+description: After markup/layout in Vue — browser smoke and DOM sanity before closing the task.
+globs:
+  - app/**/*.vue
+  - app/assets/styles/**/*
+alwaysApply: false
+---
+
+# UI verification (after layout)
+
+When you **finish** substantive changes to **markup, layout, Nuxt UI slots, or styles** in `app/`, verify the **rendered result**, not only the source.
+
+## Required before «готово»
+
+1. **Dev server** — URL from `terminals_folder` logs ([`browser-verification.md`](../../../skills/frontend/browser-qa/references/browser-verification.md) § Dev-server URL). If no server — ask user to start `pnpm run dev` or note **Блокеры:** in the checklist.
+2. **Browser smoke** — skill [`browser-qa`](../../../skills/frontend/browser-qa/SKILL.md): `browser_navigate` → affected route → **`browser_snapshot`** (and screenshot if layout is fragile).
+3. **DOM sanity** (from snapshot / a11y tree):
+   - Icon-only controls: must show **icon** (graphic / `img` / meaningful name), not **only digits or label text** as the visible control.
+   - Composite UI (icon + badge): badge is **inside** the control; heart/search still present.
+   - No stray `text-primary` on header icons when design calls for `--icon-color-base`.
+
+## Nuxt UI pitfalls
+
+- **`UButton`**: custom SVG / `SvgIcon` → **`#leading`** (or `icon` prop), not default slot with nested markup; default slot is **label text**.
+- Override ghost **`text-primary`** when icons must be neutral: `color` + `:ui.base` with `text-(--icon-color-base)`.
+
+## When to skip
+
+- Copy-only, comments, or docs without runtime UI.
+- User explicitly forbids browser tools.

@@ -33,7 +33,7 @@ const heroDividerStyle = {
 		</template>
 
 		<template #title>
-			<span id="main-hero-title">
+			<span id="main-hero-title" class="test-gradient">
 				Седона — небольшой городок в Аризоне, заслуживающий большего!
 			</span>
 		</template>
@@ -41,6 +41,9 @@ const heroDividerStyle = {
 			<span id="main-hero-description">
 				Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!
 			</span>
+			<UButton label="text" color="primary" variant="solid" />
 		</template>
 	</UPageHero>
 </template>
+
+<style scoped lang="scss"></style>

@@ -1,33 +1,184 @@
+@import "./ds-palette.css";
 @import "tailwindcss";
 @import "@nuxt/ui";
 
 @theme static {
-	/* Figma Buttons/basic #756157 */
-	--color-basic-50: #f7f5f4;
-	--color-basic-100: #ebe7e5;
-	--color-basic-200: #d6ceca;
-	--color-basic-300: #b9ada7;
-	--color-basic-400: #9a8a82;
-	--color-basic-500: #756157;
-	--color-basic-600: #655449;
-	--color-basic-700: #54463d;
-	--color-basic-800: #473b34;
-	--color-basic-900: #3d332e;
-	--color-basic-950: #211b18;
+	/*
+	 * Nuxt UI maps (app.config): primary→accent, secondary→green, base→basic.
+	 * Только ступени, которые реально используются в проекте / variant-классах UI.
+	 */
+	--color-basic-500: var(--ds-c-brown-500);
+	--color-basic-600: var(--ds-c-brown-600);
+	--color-accent-400: var(--ds-c-blue-400);
+	--color-accent-500: var(--ds-c-blue-500);
+	--color-accent-550: var(--ds-c-blue-550);
+	--color-accent-600: var(--ds-c-blue-600);
+	--color-green-500: var(--ds-c-green-500);
+	--color-green-600: var(--ds-c-green-600);
+	--color-white: var(--ds-c-white);
+	--color-neutral-200: var(--ds-c-neutral-200);
 
-	/* Figma Buttons/second #82B3D3, Icons/second #83B3D3 */
-	--color-accent-50: #f2f8fc;
-	--color-accent-100: #e1eef7;
-	--color-accent-200: #c3ddef;
-	--color-accent-300: #82b3d3;
-	--color-accent-400: #83b3d3;
-	--color-accent-500: #82b3d3;
-	--color-accent-600: #5a94bc;
-	--color-accent-700: #4a7a9a;
-	--color-accent-800: #406580;
-	--color-accent-900: #38556b;
-	--color-accent-950: #243647;
+	/* Document — global.scss, layouts */
+	--page-body-bg: var(--ds-c-neutral-100);
+	--page-surface-bg: var(--ds-c-white);
+	--page-outer-shadow: 0 0 0 15px rgb(0 0 0 / 20%);
+	--font-family-base: "PT Sans", sans-serif;
+	--font-weight-regular: 400;
+	--font-weight-bold: 700;
+	--text-color-base: var(--ds-c-black);
+	--text-color-secondary: var(--ds-c-gray-dark);
+	--text-color-inverse: var(--ds-c-white);
+	--heading-font-weight: 700;
+	--heading-1-font-size: 60px;
+	--heading-1-line-height: 78px;
+	--heading-2-font-size: 30px;
+	--heading-2-line-height: 36px;
+	--heading-3-font-size: 24px;
+	--heading-3-line-height: 28px;
+	--heading-4-font-size: 20px;
+	--heading-4-line-height: 24px;
+	--text-lg-font-size: 22px;
+	--text-lg-line-height: 26px;
+	--text-md-font-size: 18px;
+	--text-md-line-height: 21px;
+	--text-sm-font-size: 16px;
+	--text-sm-line-height: 21px;
+	--text-xs-font-size: 16px;
+	--text-xs-line-height: 20px;
+	--text-body-font-size: var(--text-sm-font-size);
+	--text-body-line-height: var(--text-sm-line-height);
 
-	/* Типографика Tailwind (text-sm и др.): @theme → --text-sm, --text-sm--line-height
-	   См. docs/feedback/entries/2026-12-24-nuxt-ui-theme-overrides.md */
+	/* Focus ring (Figma): 3px #83b3d3 — inset на кнопке, outset на полях (позже) */
+	--focus-ring-size: 3px;
+	--focus-ring-color: var(--ds-c-blue-400);
+	--focus-ring-shadow-inset: inset 0 0 0 var(--focus-ring-size)
+		var(--focus-ring-color);
+	--focus-ring-shadow-outset: 0 0 0 var(--focus-ring-size)
+		var(--focus-ring-color);
+
+	/*
+	 * UButton — app.config → ui.button.compoundVariants
+	 * Typography: size sm | lg (md = sm). Colors: primary | secondary | base.
+	 */
+	--btn-text-sm-font-size: 16px;
+	--btn-text-sm-line-height: 20px;
+	--btn-text-lg-font-size: 20px;
+	--btn-text-lg-line-height: 36px;
+	--btn-white-text-active: color-mix(
+		in srgb,
+		var(--ds-c-white) 30%,
+		transparent
+	);
+
+	/* Primary */
+	--btn-primary-bg: var(--ds-c-blue-500);
+	--btn-primary-bg-hover: var(--ds-c-blue-550);
+	--btn-primary-bg-focus: var(--ds-c-blue-550);
+	--btn-primary-bg-active: var(--ds-c-blue-500);
+	--btn-primary-bg-disabled: var(--ds-c-neutral-200);
+	--btn-primary-text: var(--ds-c-white);
+	--btn-primary-text-hover: var(--ds-c-white);
+	--btn-primary-text-focus: var(--ds-c-white);
+	--btn-primary-text-active: var(--btn-white-text-active);
+	--btn-primary-text-disabled: var(--ds-c-white);
+
+	/* Secondary */
+	--btn-secondary-bg: var(--ds-c-green-500);
+	--btn-secondary-bg-hover: var(--ds-c-green-600);
+	--btn-secondary-bg-focus: var(--ds-c-green-600);
+	--btn-secondary-bg-active: var(--ds-c-green-500);
+	--btn-secondary-bg-disabled: var(--ds-c-neutral-200);
+	--btn-secondary-text: var(--ds-c-white);
+	--btn-secondary-text-hover: var(--ds-c-white);
+	--btn-secondary-text-focus: var(--ds-c-white);
+	--btn-secondary-text-active: var(--btn-white-text-active);
+	--btn-secondary-text-disabled: var(--ds-c-white);
+
+	/* Base (brown, header CTA) */
+	--btn-base-bg: var(--ds-c-brown-500);
+	--btn-base-bg-hover: var(--ds-c-brown-600);
+	--btn-base-bg-focus: var(--ds-c-brown-600);
+	--btn-base-bg-active: var(--ds-c-brown-500);
+	--btn-base-bg-disabled: var(--ds-c-neutral-200);
+	--btn-base-text: var(--ds-c-white);
+	--btn-base-text-hover: var(--ds-c-white);
+	--btn-base-text-focus: var(--ds-c-white);
+	--btn-base-text-active: var(--btn-white-text-active);
+	--btn-base-text-disabled: var(--ds-c-white);
+
+	/* SvgIcon / UIcon — semantic strokes & fills */
+	--icon-color-base: var(--ds-c-black);
+	--icon-color-primary: var(--ds-c-blue-400);
+	--icon-color-secondary: var(--ds-c-white);
+
+	/*
+	 * UInput / UFormField — app.config → ui.input (следующий шаг)
+	 * Typography, placeholder, hints; base variant bg/text by state.
+	 */
+	--input-placeholder-color: var(--ds-c-black);
+	--input-placeholder-opacity: 0.6;
+	--input-message-color: var(--ds-c-gray-dark);
+	--input-error-message-color: var(--ds-c-red-500);
+	--input-text-font-size: 18px;
+	--input-text-line-height: 24px;
+	--input-text-font-weight: 700;
+	--input-message-font-size: 16px;
+	--input-message-line-height: 20px;
+	--input-message-font-weight: 400;
+	--input-text: var(--ds-c-black);
+	--input-text-hover: var(--ds-c-black);
+	--input-text-focus: var(--ds-c-black);
+	--input-text-active: var(--ds-c-black);
+	--input-text-disabled: var(--ds-c-black);
+	--input-bg: var(--ds-c-neutral-100);
+	--input-bg-hover: var(--ds-c-neutral-300);
+	--input-bg-focus: var(--ds-c-neutral-300);
+	--input-bg-active: var(--ds-c-neutral-300);
+	--input-bg-disabled: var(--ds-c-neutral-200);
+
+	/*
+	 * USelect / USelectMenu — app.config → ui.select (следующий шаг)
+	 * Typography, border (outline), text/icon; disabled opacity.
+	 */
+	--select-text-font-size: 18px;
+	--select-text-line-height: 21px;
+	--select-text-font-weight: 400;
+	--select-bg: var(--ds-c-white);
+	--select-border: var(--ds-c-neutral-200);
+	--select-border-hover: var(--ds-c-blue-550);
+	--select-border-focus: var(--ds-c-blue-550);
+	--select-text: var(--ds-c-gray-dark);
+	--select-text-disabled: var(--ds-c-black);
+	--select-disabled-opacity: 0.3;
+	--select-icon-color: var(--ds-c-black);
+}
+
+/* Алиасы --ds-* для SCSS/layouts/dark mode (источник — @theme выше) */
+:root {
+	--ds-c-body-bg: var(--page-body-bg);
+	--ds-c-page-bg: var(--page-surface-bg);
+	--ds-shadow-page: var(--page-outer-shadow);
+	--ds-font-family-base: var(--font-family-base);
+	--ds-fw-regular: var(--font-weight-regular);
+	--ds-fw-bold: var(--font-weight-bold);
+	--ds-c-text-base: var(--text-color-base);
+	--ds-c-text-secondary: var(--text-color-secondary);
+	--ds-c-text-primary: var(--text-color-inverse);
+	--ds-fw-heading: var(--heading-font-weight);
+	--ds-fs-h1: var(--heading-1-font-size);
+	--ds-lh-h1: var(--heading-1-line-height);
+	--ds-fs-h2: var(--heading-2-font-size);
+	--ds-lh-h2: var(--heading-2-line-height);
+	--ds-fs-h3: var(--heading-3-font-size);
+	--ds-lh-h3: var(--heading-3-line-height);
+	--ds-fs-h4: var(--heading-4-font-size);
+	--ds-lh-h4: var(--heading-4-line-height);
+	--ds-fs-lg: var(--text-lg-font-size);
+	--ds-lh-lg: var(--text-lg-line-height);
+	--ds-fs-md: var(--text-md-font-size);
+	--ds-lh-md: var(--text-md-line-height);
+	--ds-fs-sm: var(--text-sm-font-size);
+	--ds-lh-sm: var(--text-sm-line-height);
+	--ds-fs-xs: var(--text-xs-font-size);
+	--ds-lh-xs: var(--text-xs-line-height);
 }

@@ -26,11 +26,11 @@ Scoped rule (same concern): [`../../../rules/frontend/html-semantics/html-semant
 
 ## Bundles
 
-| Profile | Include |
-|---------|---------|
-| Vanilla / static HTML | `frontend/rules/html-semantics` + this skill |
-| Nuxt | `util/` + `nuxt/` + **html** rule/skill on template edits |
-| Next | `util/` + `next/` + **html** rule/skill on JSX |
+| Profile               | Include                                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vanilla / static HTML | `frontend/rules/html-semantics` + this skill                                                                                                                      |
+| Nuxt                  | `util/` + `nuxt/` + **html** rule/skill; storefront sections → [nuxt-ui-page-landmarks.md](references/nuxt-ui-page-landmarks.md) (`UPageHero`, `UPageSection`, …) |
+| Next                  | `util/` + `next/` + **html** rule/skill on JSX                                                                                                                    |
 
 ## References
 

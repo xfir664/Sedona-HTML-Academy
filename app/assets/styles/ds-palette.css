@@ -1,0 +1,19 @@
+/* Примитивы палитры — единственный источник HEX; :root */
+:root {
+	--ds-c-blue-400: #83b3d3;
+	--ds-c-blue-500: #82b3d3;
+	--ds-c-blue-550: #68a2ca;
+	--ds-c-blue-600: #3f5e72;
+	--ds-c-gray-dark: #333;
+	--ds-c-brown-500: #756157;
+	--ds-c-brown-550: #756257;
+	--ds-c-brown-600: #615048;
+	--ds-c-green-500: #7db54f;
+	--ds-c-green-600: #6c9e42;
+	--ds-c-red-500: #ff5757;
+	--ds-c-neutral-100: #f2f2f2;
+	--ds-c-neutral-200: #e5e5e5;
+	--ds-c-neutral-300: #e6e6e6;
+	--ds-c-black: #000;
+	--ds-c-white: #fff;
+}

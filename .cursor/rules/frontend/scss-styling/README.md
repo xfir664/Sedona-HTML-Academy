@@ -2,11 +2,11 @@
 
 ## Зачем
 
-CSS Custom Properties из `_tokens.scss`, брейкпоинты в `var.scss`, миксин `responsive`, `_config.scss` + `@each` для вариантов UI; без хардкода цветов и отступов.
+HEX-палитра — `ds-palette.css`; семантика — `_tokens.scss` + `nuxt-ui.css`. Брейкпоинты в `var.scss`, миксин `responsive`, `_config.scss` + `@each` для вариантов UI; без хардкода цветов и отступов.
 
 ## Когда агент опирается на модуль
 
-- Правки **`**/*.scss`** — glob rule, **alwaysApply: false**.
+- Правки **`**/*.scss`**, **`app/assets/styles/*.css`** — glob rule, **alwaysApply: false**.
 - Новые варианты кнопок/инпутов, адаптив, тёмная тема в компоненте.
 
 ## Канон

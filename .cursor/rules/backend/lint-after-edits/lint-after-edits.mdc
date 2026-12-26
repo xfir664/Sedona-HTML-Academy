@@ -17,8 +17,8 @@ After **substantial** code changes — before finishing the task.
 ## Order
 
 1. **`ReadLints`** on touched files — fast, but **not enough** for `max-lines` / `max-lines-per-function`.
-2. Required **`pnpm lint:check`** from the repository root if runtime/test code was touched.
-3. Fix errors and re-run `pnpm lint:check`.
+2. Required **`pnpm lint:check`** from the repository root if runtime/test code was touched (and any other lint scripts from `package.json` if this package defines them — see [`lint-policy`](../../../skills/agent/lint-policy/SKILL.md) discovery).
+3. Fix errors and re-run until all applicable checks pass.
 4. Autofix: `pnpm lint:fix` only on changed paths.
 
 ## Limits

@@ -1,7 +1,7 @@
 // ============================================================================
 // GLOBAL — reset и базовые стили body.
-// Цвета берутся из CSS Custom Properties (определены в _tokens.scss).
-// Брейкпоинты — из SCSS-переменных (var.scss), т.к. @media не поддерживает var().
+// Токены страницы/типографики — app/assets/styles/nuxt-ui.css (@theme).
+// Примитивы палитры — _tokens.scss. Брейкпоинты — var.scss (@media).
 // ============================================================================
 
 // Не @use "./var.scss" as var — namespace «var» перехватывает CSS-функцию var(--token).
@@ -24,12 +24,12 @@ img {
 body {
 	height: 100%;
 	margin: 0;
-	background-color: var(--ds-c-body-bg);
-	color: var(--ds-c-text-base);
-	font-family: var(--ds-font-family-base);
-	font-size: var(--ds-fs-text-small);
-	font-weight: var(--ds-fw-regular);
-	line-height: var(--ds-lh-text-small);
+	background-color: var(--page-body-bg);
+	color: var(--text-color-base);
+	font-family: var(--font-family-base);
+	font-size: var(--text-body-font-size);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--text-body-line-height);
 
 	& > #__nuxt {
 		height: 100%;

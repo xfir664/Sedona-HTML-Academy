@@ -39,3 +39,18 @@ Details and decision tree: skill [`html-semantics`](../../../skills/frontend/htm
 - **Nuxt / Vue:** same tags in `<template>`; layout components — see [`nuxt-rules`](../../../skills/frontend/html-semantics/SKILL.md) + this rule.
 - **Next / React:** `main` in layout; see [`next-rules`](../../../skills/frontend/html-semantics/SKILL.md).
 - A11y after edits: [`ui-ux-design`](../../../skills/frontend/html-semantics/SKILL.md), [`browser-qa`](../../../skills/frontend/html-semantics/SKILL.md).
+
+## Nuxt UI — page semantics (storefront)
+
+On **public / marketing** pages, prefer Nuxt UI **Page** components when the block matches the pattern (not for dashboard/app UI):
+
+| Block | Component |
+| ----- | ----------- |
+| Hero | `UPageHero` |
+| Section with headline | `UPageSection` |
+| CTA band | `UPageCTA` |
+| Feature grid | `UPageGrid` + `UPageCard` |
+
+Set **`as`** (e.g. `root: 'section'`, `title: 'h2'`) so landmarks/headings stay correct — see `MainHero.vue`. Do not use `UPageSection` for arbitrary app panels.
+
+Details: [`nuxt-ui-page-landmarks.md`](../../../skills/frontend/html-semantics/references/nuxt-ui-page-landmarks.md) · [`component-selection`](../../../skills/nuxt-ui/references/guidelines/component-selection.md) § Layout containers · skill [`nuxt-ui`](../../../skills/nuxt-ui/SKILL.md).

@@ -1,18 +1,31 @@
 ---
-description: Conventions for SCSS files — tokens, mixins, variables
-globs: "**/*.scss"
+description: SCSS/CSS styles — ds-palette, tokens, mixins, variants
+globs:
+  - "**/*.scss"
+  - "app/assets/styles/*.css"
 alwaysApply: false
 ---
 
 # SCSS Conventions
 
-## Design tokens
+## Palette primitives (`ds-palette.css`)
 
-Tokens live in `_tokens.scss` as CSS Custom Properties (`:root { --ds-c-blue-600: #2563eb; }`).
+**File:** `app/assets/styles/ds-palette.css` — **единственный** источник HEX для `--ds-c-blue-*`, `--ds-c-brown-*`, neutrals, black/white.
 
-Use in styles: `color: var(--ds-c-blue-600);`, `padding: var(--ds-spacing-md);`.
+- Подключается через `@import "./ds-palette.css"` в `_tokens.scss` и `nuxt-ui.css`.
+- **Не** копировать эти переменные в `_tokens.scss`, `nuxt-ui.css` или компоненты.
+- Новый примитив → только в `ds-palette.css`; семантика (`--btn-*`, `--ds-c-btn-*`) ссылается на `var(--ds-c-*)`.
 
-Do NOT hardcode colors, spacing, shadows, radii — use tokens.
+## Design tokens (dual system)
+
+**Priority:** `app/assets/styles/nuxt-ui.css` → then `app/assets/styles/_tokens.scss`.
+
+- **Nuxt UI layer** (`nuxt-ui.css`): `@theme` + `:root` — `--btn-*`, `--input-*`, `--select-*`, `--icon-color-*`, `--page-*`, `--text-*`, `--focus-ring-*`. Use for Nuxt UI components, `app.config` / `:ui`, Tailwind `text-(--btn-primary-bg)`.
+- **Sedona layer** (`_tokens.scss`): `--ds-*` — spacing, radius, shadows, full styleguide, dark overrides in `_dark.scss`. Use when **no** matching token exists in `nuxt-ui.css`.
+
+If the **same meaning** exists in both (e.g. `--btn-base-bg` and `--ds-c-btn-base-bg`), **only** the `nuxt-ui.css` name in new or edited code.
+
+Do NOT hardcode colors, spacing, shadows, radii — use tokens. Details: [`nuxt-ui-token-priority.md`](../../../skills/frontend/design-system/references/nuxt-ui-token-priority.md).
 
 ## Breakpoints
 

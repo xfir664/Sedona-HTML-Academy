@@ -7,6 +7,9 @@ import { headerNavLinks } from "./_constants/header-nav-links";
 
 const favoriteCount = 12;
 
+const favoriteAriaLabel =
+	favoriteCount > 0 ? `Избранное, ${favoriteCount}` : "Избранное";
+
 // const isLightTheme = computed(() => colorMode.value === "light");
 // const isDarkTheme = computed(() => colorMode.value === "dark");
 
@@ -17,26 +20,91 @@ const favoriteCount = 12;
 // function setDarkTheme() {
 // 	colorMode.preference = "dark";
 // }
+
+const beforeClass =
+	"data-[active]:before:content-[''] [active]:before:absolute data-[active]:before:z-0 data-[active]:before:inset-y-auto data-[active]:before:top-auto data-[active]:before:bottom-[-1px] data-[active]:before:h-[2px] data-[active]:before:w-full data-[active]:before:max-w-[calc(100%-32px)] data-[active]:before:rounded-none data-[active]:before:bg-(--ds-c-brown-500) data-[active]:before:left-[50%] data-[active]:before:translate-x-[-50%]";
+
+const headerNavUI = {
+	item: "p-[0]",
+	link:
+		"relative w-auto px-[16px] py-[20px] text-[20px] leading-[24px] font-bold " +
+		"text-(--ds-c-text-base) hover:opacity-60 focus-visible:opacity-60 active:opacity-30 " +
+		"transition-all duration-300 bg-transparent" +
+		beforeClass,
+	linkLabel: "relative w-fit shrink-0",
+};
+
+const headerIconUI = {
+	base:
+		"gap-0 px-[12px] py-[22px] text-(--icon-color-base) hover:bg-transparent focus-visible:bg-transparent active:bg-transparent " +
+		"rounded-none hover:opacity-60 focus-visible:opacity-60 active:opacity-30 focus-visible:opacity-60 " +
+		"transition-all duration-300 ease-in-out",
+	leadingIcon: "size-auto shrink-0 overflow-visible p-0",
+	label: "sr-only",
+};
+
+const headerFavoriteBadgeClass =
+	"pointer-events-none absolute left-[8px] top-[-11px] z-1 flex size-[20px] items-center justify-center " +
+	"rounded-full bg-green-500 p-[5px] pl-[4px] text-[10px] leading-[10px] font-normal text-(--icon-color-secondary)";
 </script>
 
 <template>
-	<UHeader class="test">
+	<UHeader>
 		<template #left>
-			<ULink to="/">
-				<MainLogo width="138" height="64" />
+			<ULink
+				class="main-logo hover:opacity-60 focus-visible:opacity-60 active:opacity-30 transition-all duration-300 ease-in-out"
+				to="/"
+			>
+				<MainLogo width="140" height="70" />
 			</ULink>
+			<UNavigationMenu :ui="headerNavUI" :items="headerNavLinks" />
 		</template>
-		<UNavigationMenu class="text-base" :items="headerNavLinks" />
 		<template #right>
-			<UButton>
-				<SvgIcon name="search" width="20" height="20" />
-			</UButton>
-			<UButton>
-				<SvgIcon name="heart" width="20" height="20" />
-				<span>{{ favoriteCount }}</span>
-			</UButton>
-			<UButton>
-				<span>Хочу сюда!</span>
+			<div class="flex items-center gap-0">
+				<UButton
+					:ui="headerIconUI"
+					variant="ghost"
+					color="neutral"
+					aria-label="Поиск"
+				>
+					<template #leading>
+						<SvgIcon
+							class="text-(--icon-color-base)"
+							name="search"
+							width="20"
+							height="20"
+						/>
+					</template>
+				</UButton>
+				<UButton
+					:ui="headerIconUI"
+					variant="ghost"
+					color="neutral"
+					:aria-label="favoriteAriaLabel"
+				>
+					<template #leading>
+						<span
+							class="relative inline-flex size-[20px] shrink-0 items-center justify-center overflow-visible"
+						>
+							<SvgIcon
+								class="block text-(--icon-color-base)"
+								name="heart"
+								width="20"
+								height="20"
+							/>
+							<span v-if="favoriteCount > 0" :class="headerFavoriteBadgeClass">
+								{{ favoriteCount }}
+							</span>
+						</span>
+					</template>
+				</UButton>
+			</div>
+			<UButton
+				class="w-[160px]"
+				color="base"
+				variant="solid"
+				label="Хочу сюда!"
+			>
 			</UButton>
 		</template>
 	</UHeader>
@@ -45,198 +113,7 @@ const favoriteCount = 12;
 <style scoped lang="scss">
 @use "@/assets/styles/var.scss" as *;
 
-.app-header {
-	position: relative;
-	z-index: var(--ds-z-sticky);
-	background-color: var(--ds-c-page-bg);
-	font-family: var(--ds-font-family-base);
-
-	&__inner {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		max-width: 1200px;
-		min-height: 64px;
-		margin: 0 auto;
-		padding: 0 70px;
-	}
-
-	&__start {
-		display: flex;
-		gap: 30px;
-		align-items: flex-start;
-		min-height: 64px;
-	}
-
-	&__logo {
-		display: block;
-		flex-shrink: 0;
-		width: 138px;
-		height: 64px;
-		margin-bottom: -2px;
-	}
-
-	&__logo-img {
-		display: block;
-		width: 140px;
-		height: 70px;
-		max-width: none;
-	}
-
-	&__nav {
-		display: flex;
-		align-items: center;
-	}
-
-	&__menu {
-		display: flex;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	&__menu-item {
-		display: flex;
-	}
-
-	&__menu-link {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 20px 16px;
-		color: var(--ds-c-text);
-		font-size: var(--ds-fs-heading-4);
-		font-weight: var(--ds-fw-bold);
-		line-height: var(--ds-lh-heading-4);
-		text-decoration: none;
-		text-transform: capitalize;
-	}
-
-	&__menu-text {
-		position: relative;
-		display: block;
-		white-space: nowrap;
-	}
-
-	&__menu-link--active .app-header__menu-text::after {
-		position: absolute;
-		top: calc(100% + 1px);
-		left: 0;
-		width: 100%;
-		height: 2px;
-		background-color: var(--ds-c-text-active);
-		content: "";
-	}
-
-	&__user {
-		display: flex;
-		gap: 12px;
-		align-items: center;
-		min-height: 64px;
-	}
-
-	&__theme {
-		display: flex;
-		flex-shrink: 0;
-		gap: var(--ds-spacing-xs);
-		align-items: center;
-	}
-
-	&__actions {
-		display: flex;
-		align-items: center;
-	}
-
-	&__icon-btn {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 22px 12px;
-		border: none;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-		text-decoration: none;
-
-		&--favorite {
-			padding-right: 12px;
-		}
-	}
-
-	&__icon {
-		display: block;
-		width: 20px;
-		height: 20px;
-		color: var(--ds-c-icon-basic);
-	}
-
-	&__badge {
-		position: absolute;
-		top: 11px;
-		right: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 20px;
-		height: 20px;
-		border-radius: 10px;
-		background-color: var(--ds-c-icon-text);
-		color: var(--ds-c-white);
-		font-size: 10px;
-		font-weight: 400;
-		line-height: 10px;
-	}
-
-	&__cta {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 160px;
-		min-height: var(--ds-component-height-sm);
-		padding: 8px 50px;
-		border-radius: var(--ds-radius-sm);
-		background-color: var(--ds-c-btn-basic);
-		color: var(--ds-c-white);
-		font-size: var(--ds-fs-btn-small);
-		font-weight: var(--ds-fw-bold);
-		line-height: var(--ds-lh-btn-small);
-		text-align: center;
-		text-decoration: none;
-		text-transform: uppercase;
-		white-space: nowrap;
-
-		&:hover {
-			background-color: var(--ds-c-btn-basic-hover);
-		}
-	}
-
-	@media (max-width: #{$breakpoint-desktop - 1px}) {
-		&__inner {
-			padding: 0 var(--ds-spacing-md);
-		}
-
-		&__start {
-			gap: var(--ds-spacing-md);
-		}
-	}
-
-	@media (max-width: #{$breakpoint-tablet - 1px}) {
-		&__inner {
-			flex-wrap: wrap;
-			gap: var(--ds-spacing-sm);
-		}
-
-		&__menu-link {
-			padding: 12px 10px;
-			font-size: var(--ds-fs-sm);
-		}
-
-		&__cta {
-			width: auto;
-			padding-inline: var(--ds-spacing-lg);
-		}
-	}
+.main-logo {
+	margin-bottom: -6px;
 }
 </style>

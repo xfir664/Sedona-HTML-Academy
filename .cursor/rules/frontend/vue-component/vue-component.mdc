@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Vue Component Conventions
 
-Semantic tags in `<template>` (landmarks, headings, lists): [`html/rules/html-semantics`](../html-semantics/html-semantics.mdc) + skill [`html-semantics`](../../../skills/frontend/html-semantics/SKILL.md).
+Semantic tags in `<template>` (landmarks, headings, lists): [`html-semantics`](../html-semantics/html-semantics.mdc) + skill [`html-semantics`](../../../skills/frontend/html-semantics/SKILL.md). Storefront blocks: prefer `UPageHero` / `UPageSection` / `UPageCTA` per that rule § Nuxt UI page semantics.
 
 **Composition API only:** `<script setup lang="ts">`. Do not add new components on `export default { data(), methods }` / Options API `defineComponent`. `provide/inject` — rarely; prefer composables (`create-composable`, `references/composables.md`).
 
