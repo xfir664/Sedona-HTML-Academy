@@ -76,3 +76,4 @@ Rules/skills для Cursor лежат в **[`.cursor/`](../../.cursor/)** у к�
 | Токены: цвета btn/input отдельно от `--ds-c-text-*`     | [entries/2026-12-23-design-tokens-component-colors.md](./entries/2026-12-23-design-tokens-component-colors.md)   |
 | Nuxt UI: rule/skill — выбор компонентов при вёрстке     | [entries/2026-12-24-agent-nuxt-ui-rules-skill.md](./entries/2026-12-24-agent-nuxt-ui-rules-skill.md)             |
 | Nuxt UI: override темы, `:ui`, `nuxt-ui.css`, `text-sm` | [entries/2026-12-24-nuxt-ui-theme-overrides.md](./entries/2026-12-24-nuxt-ui-theme-overrides.md)                 |
+| Nuxt UI: `UPageHero`, `#top`, merge, `title: () => …`   | [entries/2026-12-26-nuxt-ui-page-hero-ui-slots.md](./entries/2026-12-26-nuxt-ui-page-hero-ui-slots.md)           |

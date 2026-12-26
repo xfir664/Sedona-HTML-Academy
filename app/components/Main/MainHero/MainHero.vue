@@ -7,16 +7,17 @@ const img = useImage();
 const heroPhoto = "/img/hero/index-background.jpg";
 
 const heroVisualStyle = computed(() => ({
-	backgroundImage: `url("${img(heroPhoto, { format: "webp", quality: 80 })}")`,
-	backgroundPosition: "center",
-	backgroundSize: "cover",
+	backgroundImage: `url("${HeroDividerUrl}"), url("${img(heroPhoto, { format: "webp", quality: 80 })}")`,
+	backgroundPosition: "bottom, center",
+	backgroundSize: "100% 57px, cover",
+	backgroundRepeat: "no-repeat",
 }));
 
-const heroDividerStyle = {
-	backgroundImage: `url("${HeroDividerUrl}")`,
-	backgroundPosition: "center",
-	backgroundRepeat: "no-repeat",
-	backgroundSize: "100% 100%",
+const heroUI = {
+	root: "pb-[90px]",
+	container: "py-0 sm:py-0 lg:py-0 px-0 sm:px-0 lg:px-0 gap-0 sm:gap-y-0",
+	wrapper: "pt-[69px]",
+	header: "flex flex-col items-center gap-[25px] text-center",
 };
 </script>
 
@@ -24,24 +25,20 @@ const heroDividerStyle = {
 	<UPageHero
 		:as="{ root: 'section', title: 'h2' }"
 		aria-labelledby="main-hero-title"
+		:ui="heroUI"
+		title="Седона — небольшой городок в Аризоне, заслуживающий большего!"
+		description="Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!"
 	>
 		<template #top>
-			<div :style="heroVisualStyle">
+			<div
+				class="pt-[51px] pb-[82px] flex justify-center"
+				:style="heroVisualStyle"
+			>
 				<WelcomeSedona width="458" height="352" aria-hidden="true" />
-				<div :style="heroDividerStyle" aria-hidden="true" />
 			</div>
 		</template>
-
-		<template #title>
-			<span id="main-hero-title" class="test-gradient">
-				Седона — небольшой городок в Аризоне, заслуживающий большего!
-			</span>
-		</template>
 		<template #description>
-			<span id="main-hero-description">
-				Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!
-			</span>
-			<UButton label="text" color="primary" variant="solid" />
+			<p>Рассмотрим причины, по которым Седона круче, чем Гранд-Каньон!</p>
 		</template>
 	</UPageHero>
 </template>

@@ -5,6 +5,8 @@
 **Автор:** команда / feedback  
 **Область:** client | docs
 
+**См. также:** [2026-12-26-nuxt-ui-page-hero-ui-slots.md](./2026-12-26-nuxt-ui-page-hero-ui-slots.md) — `UPageHero`, слот `#top`, `pageHero.container`, `title: () => …`.
+
 ## Контекст
 
 При вёрстке [`AppHeader`](../../../app/components/Layout/AppHeader/AppHeader.vue) на `UHeader` столкнулись с:
