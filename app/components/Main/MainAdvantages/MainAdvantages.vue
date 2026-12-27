@@ -3,10 +3,22 @@ import { advantagesItems } from "./_constants/advantages-items";
 
 const advantagesItemsUi = {
 	root: "ring-[transparent] rounded-none",
-	container: () => "px-0 py-0 flex items-center",
+	container: () => {
+		const baseClass = "px-0 py-0 flex items-center";
+		if (specialClassCount % 2 === 1) {
+			return `${baseClass} flex-row-reverse`;
+		}
+		return baseClass;
+	},
 	wrapper: () => "",
 	title: () => "",
 	description: () => "",
+};
+
+let specialClassCount = 0;
+
+const upSpecialClassCount = () => {
+	specialClassCount++;
 };
 </script>
 
@@ -25,10 +37,11 @@ const advantagesItemsUi = {
 				class="item"
 				:class="[item.isSpecial ? 'special' : '']"
 			>
+				{{ item.isSpecial ? upSpecialClassCount() : "" }}
 				<p class="visually-hidden">{{ index + 1 }}</p>
 				<template #body>
 					<div
-						:class="`py-[102px] px-[85px] max-w-[400px] flex item-center flex-col gap-[62px] text-center`"
+						:class="'py-[102px] px-[85px] max-w-[400px] flex item-center flex-col gap-[62px] text-center'"
 					>
 						<h3
 							class="text-(length:--heading-3-font-size) leading-(--heading-3-line-height) font-bold uppercase"
