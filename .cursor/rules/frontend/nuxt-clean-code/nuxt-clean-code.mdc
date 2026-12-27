@@ -20,8 +20,10 @@ File name in `utils/` = function name: `formatDate.ts` → `export function form
 
 ## Colocation (Nuxt)
 
+Block folders (`_constants`, `_interface`, `_funcs`, …): **[`app-colocation`](../app-colocation/app-colocation.mdc)** + [`docs/app/components-structure.md`](../../../../docs/app/components-structure.md). Do **not** use flat `fields.ts` / `*.types.ts` in the block root when `_…` folders apply.
+
 - UI: `app/components/UI/MyName/`.
-- Feature component with local files (`fields.ts`, `scripts/useX.ts`, `_config.scss`): folder `…/ProductCard/ProductCard.vue` + neighbors.
+- Feature / page block: `…/BlockName/BlockName.vue` + private `_…` only as needed.
 - While everything is one SFC — **do not** create a folder for its own sake.
 - One `.vue` = one component.
 

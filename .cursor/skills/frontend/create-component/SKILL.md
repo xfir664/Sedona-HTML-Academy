@@ -22,17 +22,19 @@ Single file in `app/components/Layout/` or `State/` — **no** nested `AppHeader
 ### Domain / feature component
 
 While everything is in one SFC — one file (`Catalog/ProductCard.vue`).  
-If local files appear only for it — same folder scheme:
+When local files appear only for this block — folder + private `_…` (canonical: **`docs/app/components-structure.md`**, rule **`app-colocation`**):
 
 ```
 app/components/Catalog/ProductCard/
 ├── ProductCard.vue
-├── productCardFields.ts   # only for this component
-└── scripts/
-    └── useProductCard.ts  # only for this component
+├── _constants/              # static data (kebab-case *.ts)
+├── _interface/                # interfaces
+├── _funcs/                    # pure helpers (kebab-case subfolders)
+└── _composables/useProductCard/
 ```
 
-`scripts/` and sibling `.ts` — **only** for this component; with 2+ consumers — move to `app/composables/` / `app/utils/`.
+Reference: `app/components/Layout/AppHeader/`, `app/components/Main/MainAdvantages/`.  
+With **2+** consumers — `app/composables/`, `app/scripts/`, `app/utils/` per doc tables.
 
 ## Step 1 — SCSS config `_name.config.scss`
 

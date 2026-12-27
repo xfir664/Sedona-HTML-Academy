@@ -52,9 +52,9 @@ Do **not** add imports for Nuxt/Vue APIs (`ref`, `computed`, `watch`, …) — a
 | **UI** (`My*`) | `app/components/UI/MyName/MyName.vue` | **Always** a directory + `_<short>.config.scss` for variants (`_btn.config.scss`, …) |
 | **Layout** (`App*`) | `app/components/Layout/AppHeader.vue` | Single `.vue` until sibling files exist only for this component |
 | **State** (`App*`) | `app/components/State/AppModal.vue` | Same — single file; modal shell already in `AppModal` |
-| **Feature** | `app/components/Catalog/ProductCard.vue` | Single SFC until local `fields.ts`, `scripts/`, `_*.config.scss` appear |
+| **Feature** | `app/components/Catalog/ProductCard.vue` | Single SFC until block-only `_constants/`, `_interface/`, `_funcs/`, etc. appear |
 
-Once files exist **only** for this component — folder named after the component (like UI). Do not put single-use code in `app/utils/`.
+Once files exist **only** for this component — folder named after the component (like UI). Private `_…` layout: [`app-colocation`](../app-colocation/app-colocation.mdc), `docs/app/components-structure.md`. Do not put single-use code in `app/utils/`.
 
 Components **without** variant maps (Tabs, Table, Modal…) — styles on CSS Custom Properties in scoped SCSS, without `_*.config.scss`.
 

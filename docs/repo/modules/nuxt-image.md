@@ -13,6 +13,28 @@
 
 Внешние домены **обязательно** в `image.domains` (добавить в `nuxtImageConfig` при CDN).
 
+В Sedona задано `dir: 'assets/imgs'` — IPX читает растр из `app/assets/imgs/`, не только из `public/`.
+
+### IPX и `app/assets` (важно)
+
+**`@nuxt/image` не принимает «как есть» путь import из `app/assets`.**  
+`import cover from "~/assets/imgs/cover.jpg"` в билде даёт URL `/_nuxt/assets/imgs/cover.jpg`. Если передать его в `useImage(cover)` или `<NuxtImg :src="cover" />`, IPX запросит `/_ipx/.../_nuxt/assets/...` и вернёт **`IPX_FILE_NOT_FOUND`**.
+
+Рабочие варианты:
+
+1. **Логический путь при `image.dir`** — файл лежит в `app/assets/imgs/`, в API передаём путь от корня этого каталога:
+
+   ```ts
+   const img = useImage();
+   img("/hero/index-background.jpg", { format: "webp", quality: 80 });
+   ```
+
+2. **Файл в `public/`** — `src="/img/hero/photo.jpg"` (без import).
+
+3. **Без IPX** — import + обычный `<img :src="cover">`.
+
+Разделение с `nuxt-svgo` (public не для `?component`): [assets.md](../../app/assets.md#nuxtimage-ipx-и-nuxt-svgo-разные-папки).
+
 ## Примеры
 
 ```vue
@@ -26,13 +48,14 @@
 		loading="lazy"
 	/>
 
-	<!-- src из import -->
-	<NuxtImg :src="cover" width="800" sizes="sm:100vw md:50vw" />
+	<!-- IPX: путь относительно image.dir (app/assets/imgs в Sedona) -->
+	<NuxtImg
+		src="/hero/index-background.jpg"
+		width="800"
+		sizes="sm:100vw md:50vw"
+		alt="Описание"
+	/>
 </template>
-
-<script setup lang="ts">
-import cover from "~/assets/imgs/img.jpg";
-</script>
 ```
 
 `NuxtPicture` — когда нужны `<picture>` и art direction.

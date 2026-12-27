@@ -4,7 +4,7 @@ import HeroDividerUrl from "~/assets/imgs/hero/divider.svg?url_encode";
 
 const img = useImage();
 
-const heroPhoto = "/img/hero/index-background.jpg";
+const heroPhoto = "/imgs/hero/index-background.jpg";
 
 const heroVisualStyle = computed(() => ({
 	backgroundImage: `url("${HeroDividerUrl}"), url("${img(heroPhoto, { format: "webp", quality: 80 })}")`,

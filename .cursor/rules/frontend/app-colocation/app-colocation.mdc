@@ -1,0 +1,47 @@
+---
+description: Colocation and folder structure for app/components blocks and app/scripts (_constants, _interface, _funcs)
+globs: app/components/**,app/scripts/**
+alwaysApply: false
+---
+
+# App colocation (components & scripts)
+
+**Source of truth** — read before new/moved files under `app/components/**` or `app/scripts/**`:
+
+| Doc | Scope |
+|-----|--------|
+| [`docs/app/components-structure.md`](../../../../docs/app/components-structure.md) | Route zones, blocks, `_…` private folders |
+| [`docs/app/colocation-naming.md`](../../../../docs/app/colocation-naming.md) | kebab-case functions, `useName/` composables |
+| [`docs/app/scripts-structure.md`](../../../../docs/app/scripts-structure.md) | `app/scripts/`, block `_funcs/` |
+| [`docs/app/composables-and-stores-structure.md`](../../../../docs/app/composables-and-stores-structure.md) | Colocated composables / Pinia |
+
+Shared **2+ consumers** policy: [`clean-code-core`](../clean-code-core/clean-code-core.mdc).
+
+## Block folder (section / Layout with siblings)
+
+```
+BlockName/
+├── BlockName.vue
+├── _constants/       # static lists, keys (kebab-case *.ts)
+├── _interface/       # interface — view-models, item shapes
+├── _types/           # type aliases, unions (optional)
+├── _funcs/           # pure helpers — one kebab-case folder per function
+├── _composables/     # useName/useName.ts (block-only)
+├── _components/      # private child SFCs (manual import)
+└── _styles/          # block SCSS partials
+```
+
+**Live examples:** `app/components/Layout/AppHeader/`, `app/components/Main/MainAdvantages/`.
+
+## Rules
+
+1. **Do not** put block-only constants/types as loose `fields.ts`, `advantages-items.ts`, or `*.types.ts` in the block root — use `_constants/` and `_interface/` (or `_types/` only).
+2. **Do not** create empty `_…` folders or metadata scaffolding “for later”.
+3. **`_funcs/`:** `parse-query-to-filters/parse-query-to-filters.ts` (`export function parseQueryToFilters`), not a single `parseQuery.ts` in `_funcs/` root.
+4. **While one SFC is enough** — one file in the block folder; add `_…` only when splitting (see `vue-component` § Component folder).
+5. **2+ consumers** — move to `app/utils/`, `app/composables/`, `app/scripts/`, `app/components/global/`, or `app/types/` / `app/interface/` per doc tables.
+
+## Layout / UI
+
+- **UI `My*`:** always `UI/MyName/` + `_*.config.scss`.
+- **Layout `App*`:** single `Layout/AppName.vue` until siblings exist only for that component → `Layout/AppName/AppName.vue` + `_…`.

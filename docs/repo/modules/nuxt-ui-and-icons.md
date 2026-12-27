@@ -26,6 +26,8 @@ SVG из `app/assets/icons/` как компоненты:
 
 `nuxt.config`: `svgo.autoImportPath: "~/assets/icons"`.
 
+**`public/` плагин не обрабатывает.** Query `?component` / `?url_encode` работает только при import с диска под `app/assets/` (например `~/assets/imgs/logo.svg?component`). Импорт вида `"/imgs/logo.svg?component"` из `public/` не превращается в Vue-компонент. Подробнее: [assets.md § IPX и svgo](../../app/assets.md#nuxtimage-ipx-и-nuxt-svgo-разные-папки).
+
 ## `@nuxtjs/svg-sprite`
 
 Иконки в `app/assets/sprite/svg/` → спрайт в `gen/`. Config: `svgSprite.input: "~/assets/sprite/svg"`.

@@ -16,6 +16,7 @@
 
 ## Связанные модули
 
+- [`app-colocation`](../app-colocation/README.md) — `_constants` / `_interface` / `_funcs`, `docs/app/*`.
 - [`nuxt-project`](../nuxt-project/README.md) — page vs composable vs store.
 - [`create-composable`](../../../skills/frontend/create-composable/SKILL.md), [`create-component`](../../../skills/frontend/create-component/SKILL.md).
 - [`vue-component`](../vue-component/README.md) — тонкий SFC.
